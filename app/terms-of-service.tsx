@@ -6,7 +6,7 @@ import { Text } from "@/components/ui/text";
 const sections = [
   {
     title: "Using the app",
-    body: "You may use Quiet Verse Mobile for personal, lawful Bible reading and study. You are responsible for how you use the app and for ensuring that any files you import or share are lawful for you to use.",
+    body: "You may use Firman Hidup Kekal for personal, lawful Bible reading and study. You are responsible for how you use the app and for ensuring that any files you import or share are lawful for you to use.",
   },
   {
     title: "Bible files and other content",
@@ -34,12 +34,12 @@ export default function TermsOfService() {
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pb-12 pt-10 web:mx-auto web:w-full web:max-w-3xl web:px-10">
       <View className="mb-8">
-        <Text className="mb-3 text-xs font-semibold uppercase tracking-[3px] text-primary">Quiet Verse Mobile</Text>
+        <Text className="mb-3 text-xs font-semibold uppercase tracking-[3px] text-primary">Firman Hidup Kekal</Text>
         <Text accessibilityRole="header" className="text-h1 leading-tight text-foreground">Terms of Service</Text>
         <Text className="mt-3 text-base leading-7 text-muted-foreground">A few clear expectations for using the app.</Text>
       </View>
       <View className="mb-6 rounded-2xl border border-border bg-card p-5">
-        <Text className="text-base leading-7 text-card-foreground">By using Quiet Verse Mobile, you agree to use it lawfully and respect the terms that apply to content you import or access.</Text>
+        <Text className="text-base leading-7 text-card-foreground">By using Firman Hidup Kekal, you agree to use it lawfully and respect the terms that apply to content you import or access.</Text>
       </View>
       {sections.map((section) => (
         <View key={section.title} className="mb-7">

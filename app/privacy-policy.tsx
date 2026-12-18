@@ -6,7 +6,7 @@ import { Text } from "@/components/ui/text";
 const sections = [
   {
     title: "Information we collect",
-    body: "Quiet Verse Mobile does not require an account and does not send your reading history, bookmarks, imported Bible files, or memorization progress to us. We do not operate an app backend. These items are stored on your device or, on the web, in your browser’s local storage.",
+    body: "Firman Hidup Kekal does not require an account and does not send your reading history, bookmarks, imported Bible files, or memorization progress to us. We do not operate an app backend. These items are stored on your device or, on the web, in your browser’s local storage.",
   },
   {
     title: "Network connections",
@@ -26,7 +26,7 @@ const sections = [
   },
   {
     title: "Contact",
-    body: "For privacy questions about Quiet Verse Mobile, contact the app developer through the contact details provided with the app’s Google Play listing.",
+    body: "For privacy questions about Firman Hidup Kekal, contact the app developer through the contact details provided with the app’s Google Play listing.",
   },
 ];
 
@@ -34,12 +34,12 @@ export default function PrivacyPolicy() {
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pb-12 pt-10 web:mx-auto web:w-full web:max-w-3xl web:px-10">
       <View className="mb-8">
-        <Text className="mb-3 text-xs font-semibold uppercase tracking-[3px] text-primary">Quiet Verse Mobile</Text>
+        <Text className="mb-3 text-xs font-semibold uppercase tracking-[3px] text-primary">Firman Hidup Kekal</Text>
         <Text accessibilityRole="header" className="text-h1 leading-tight text-foreground">Privacy policy</Text>
         <Text className="mt-3 text-base leading-7 text-muted-foreground">A plain-language summary of how the app handles information.</Text>
       </View>
       <View className="mb-6 rounded-2xl border border-border bg-card p-5">
-        <Text className="text-base leading-7 text-card-foreground">Quiet Verse Mobile is designed to work without an account. Your personal reading activity stays on your device.</Text>
+        <Text className="text-base leading-7 text-card-foreground">Firman Hidup Kekal is designed to work without an account. Your personal reading activity stays on your device.</Text>
       </View>
       {sections.map((section) => (
         <View key={section.title} className="mb-7">
