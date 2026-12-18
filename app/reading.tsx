@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Platform, ScrollView, StyleSheet, View } from "react-native";
 
 import { InlineVerse } from "@/components/reader/InlineVerse";
 import { Action, Masthead, ReaderFooter, ReaderMenu, ReaderScreen } from "@/components/reader/ReaderUI";
@@ -15,11 +15,13 @@ import {
 } from "@/lib/bible/mySword";
 import { copyText, shareText } from "@/lib/bible/platform";
 import { currentEdition, useReader, type Bookmark } from "@/lib/bible/readerStore";
+import { makeVerseDeepLink, parseIncomingVerseLink, parseVerseDeepLink } from "@/lib/bible/deepLinks";
 import { useTheme } from "@/theming/ThemeProvider";
 
 export default function Reading() {
   const router = useRouter();
-  const { mode } = useLocalSearchParams<{ mode?: string }>();
+  const { mode, book: linkedBook, chapter: linkedChapter, verse: linkedVerse, verseEnd: linkedVerseEnd } =
+    useLocalSearchParams<{ mode?: string; book?: string; chapter?: string; verse?: string; verseEnd?: string }>();
   const studying = mode === "study";
   const { theme } = useTheme();
   const edition = useReader(currentEdition);
@@ -42,6 +44,8 @@ export default function Reading() {
   const [retry, setRetry] = useState(0);
   const [result, setResult] = useState<{ key: string; chapter: Chapter | null } | null>(null);
   const pendingBookmark = useRef<Bookmark | null>(null);
+  const pendingVerse = useRef<{ book: number; chapter: number; verse: number; verseEnd: number } | null>(null);
+  const handledDeepLink = useRef("");
   const title = passageName(passage);
   const passageKey = edition.id + ":" + passage.book + ":" + passage.chapter;
   const chapter = result?.key === passageKey ? result.chapter : undefined;
@@ -54,7 +58,11 @@ export default function Reading() {
 
   useEffect(() => {
     const bookmarkToRestore = pendingBookmark.current;
-    if (
+    const verseToRestore = pendingVerse.current;
+    if (verseToRestore?.book === passage.book && verseToRestore.chapter === passage.chapter) {
+      setSelectedRange({ start: verseToRestore.verse, end: verseToRestore.verseEnd });
+      pendingVerse.current = null;
+    } else if (
       bookmarkToRestore?.book === passage.book &&
       bookmarkToRestore.chapter === passage.chapter
     ) {
@@ -81,6 +89,32 @@ export default function Reading() {
     };
   }, [edition.id, passage, passageKey, retry, status]);
 
+  useEffect(() => {
+    if (status !== "ready") return;
+    const queryReference = linkedBook && linkedChapter && linkedVerse
+      ? { book: Number(linkedBook), chapter: Number(linkedChapter), verse: Number(linkedVerse), verseEnd: Number(linkedVerseEnd ?? linkedVerse) }
+      : null;
+    const webHash = Platform.OS === "web" && "location" in globalThis
+      ? (globalThis as { location?: { hash?: string } }).location?.hash ?? ""
+      : "";
+    const webReference = webHash
+      ? parseIncomingVerseLink(webHash)
+      : null;
+    const reference = queryReference && Object.values(queryReference).every(Number.isFinite)
+      ? queryReference
+      : webReference ?? parseVerseDeepLink(webHash);
+    if (!reference) return;
+    const key = `${reference.book}.${reference.chapter}.${reference.verse}-${reference.verseEnd}`;
+    if (handledDeepLink.current === key) return;
+    handledDeepLink.current = key;
+    pendingVerse.current = reference;
+    openPassage({ book: reference.book, chapter: reference.chapter });
+    if (passage.book === reference.book && passage.chapter === reference.chapter) {
+      setSelectedRange({ start: reference.verse, end: reference.verseEnd });
+      pendingVerse.current = null;
+    }
+  }, [linkedBook, linkedChapter, linkedVerse, linkedVerseEnd, openPassage, passage.book, passage.chapter, status]);
+
   function selectVerse(number: number) {
     setActionMessage("");
     setCrossReferenceVerse(number);
@@ -102,7 +136,8 @@ export default function Reading() {
     const end = Math.max(selectedRange.start, selectedRange.end);
     const verses = chapter.verses.filter((verse) => verse.number >= start && verse.number <= end);
     const reference = title + ":" + start + (end > start ? "–" + end : "");
-    const text = verses.map((verse) => verse.text).join(" ") + "\n\n" + reference + " (" + edition.abbreviation + ")";
+    const link = makeVerseDeepLink({ book: passage.book, chapter: passage.chapter, verse: start, verseEnd: end });
+    const text = verses.map((verse) => verse.text).join(" ") + "\n\n" + reference + " (" + edition.abbreviation + ")\n" + link;
     try {
       if (action === "copy") {
         await copyText(text);

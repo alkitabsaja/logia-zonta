@@ -7,6 +7,14 @@ module.exports = {
       backgroundColor: "#364D37"
     },
     package: "com.dennyhalim.kitabsuciliteral",
+    intentFilters: [
+    {
+      action: "VIEW",
+      autoVerify: true,
+      data: [{ scheme: "https", host: "kitabsuci.alkitabiah.org", pathPrefix: "/" }],
+      category: ["BROWSABLE", "DEFAULT"]
+    }],
+
     versionCode: 18
   },
   assetBundlePatterns: ["**/*"],
