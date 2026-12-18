@@ -9,3 +9,5 @@
 - Let readers load MySword Bible downloads from a user-provided online catalog and switch editions after import.
 - Add offline composable chapter-count reading plans with device-saved daily completion.
 - Add daily verse memorization with a default schedule, verse copying, offline schedule downloads, and on-device progress.
+- Add a public privacy policy route for app store submission.
+- Add a public Terms of Service route for app store submission.

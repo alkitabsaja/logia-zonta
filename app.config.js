@@ -15,12 +15,13 @@ module.exports = {
       category: ["BROWSABLE", "DEFAULT"]
     }],
 
-    versionCode: 18
+
+    versionCode: 19
   },
   assetBundlePatterns: ["**/*"],
   experiments: { typedRoutes: true, tsconfigPaths: true },
   icon: "./assets/images/icon.png",
-  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "18" },
+  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "19" },
   name: appName,
   extra: { appName },
   orientation: "portrait",
@@ -56,7 +57,7 @@ module.exports = {
   scheme: "logia-zonta",
   slug: "firman-hidup-kekal",
   userInterfaceStyle: "automatic",
-  version: "1.0.18",
+  version: "1.0.19",
   web: { bundler: "metro", output: "single", favicon: "./assets/images/favicon.png" },
   platforms: ["ios", "android", "web"],
   description:

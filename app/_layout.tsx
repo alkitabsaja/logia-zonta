@@ -144,6 +144,8 @@ function RootContent() {
           <Stack.Screen name="plans" options={{ title: "Reading plans" }} />
           <Stack.Screen name="memorize" options={{ title: "Memorize verses" }} />
           <Stack.Screen name="today" options={{ title: "Today" }} />
+          <Stack.Screen name="privacy-policy" options={{ title: "Privacy policy" }} />
+          <Stack.Screen name="terms-of-service" options={{ title: "Terms of Service" }} />
         </Stack>
         {updateWaiting ? (
           <View className="absolute bottom-5 left-4 right-4 z-50 flex-row items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-3 shadow-lg web:mx-auto web:max-w-xl">

@@ -5,6 +5,8 @@ Quiet Verse is a small Bible reader for Android and iPhone. The bundled Kitab Su
 ## App structure
 
 - Expo Router opens the reader at /reading. /passage and /library handle navigation and editions.
+- The public privacy policy is available at /privacy-policy for sharing with app store listings.
+- The public Terms of Service is available at /terms-of-service.
 - The reader uses the source file’s paragraph breaks and hides study annotations. The bundled KSL retains its original Strong’s tags.
 - Native builds use Expo SQLite and the app’s local documents directory. The web preview uses SQLite in WebAssembly and browser storage. The browser can read the bundled edition after loading the app and its assets.
 - The Linen and Ink theme uses bundled PT Serif and DM Sans fonts and follows the system’s light or dark appearance.
