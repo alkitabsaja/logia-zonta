@@ -1,0 +1,11 @@
+- Ship Reading mode with the bundled tagged KJV and MySword paragraph breaks. Add Study mode later with its dictionary downloaded on first use.
+- Replace the default bundled edition with the project’s tagged KSLn Indonesian MySword module; retain imported editions on user devices.
+- Use the full MySword Strong dictionary for in-chapter study. Save it on-device after first-use download on native or manual import on web.
+- Temporarily bundle the KSL New Testament while the wider edition is updated.
+- Use the repository's Indonesian Vox Antiqua Strong module as the bundled offline study dictionary.
+- Add offline TSKe cross-references for available New Testament passages, with unavailable book links clearly marked and the source module offered as a free download.
+- Online Bible editions remember their source and Last-Modified date so the library can offer newer downloads.
+- Bundle the newer KSL New Testament export and check its GitHub file revision for updates in the Bible library.
+- Let readers load MySword Bible downloads from a user-provided online catalog and switch editions after import.
+- Add offline composable chapter-count reading plans with device-saved daily completion.
+- Add daily verse memorization with a default schedule, verse copying, offline schedule downloads, and on-device progress.

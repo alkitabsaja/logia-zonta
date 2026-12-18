@@ -1,0 +1,383 @@
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
+
+import { InlineVerse } from "@/components/reader/InlineVerse";
+import { Action, Masthead, ReaderFooter, ReaderMenu, ReaderScreen } from "@/components/reader/ReaderUI";
+import { Text } from "@/components/ui/text";
+import { StudyPanel, type WordSelection } from "@/components/reader/StudyPanel";
+import { cn } from "@/lib/utils";
+import {
+  listPassages,
+  loadChapter,
+  passageName,
+  type Chapter,
+} from "@/lib/bible/mySword";
+import { copyText, shareText } from "@/lib/bible/platform";
+import { currentEdition, useReader, type Bookmark } from "@/lib/bible/readerStore";
+import { useTheme } from "@/theming/ThemeProvider";
+
+export default function Reading() {
+  const router = useRouter();
+  const { mode } = useLocalSearchParams<{ mode?: string }>();
+  const studying = mode === "study";
+  const { theme } = useTheme();
+  const edition = useReader(currentEdition);
+  const passage = useReader((state) => state.passage);
+  const history = useReader((state) => state.history);
+  const bookmarks = useReader((state) => state.bookmarks);
+  const fontScale = useReader((state) => state.fontScale);
+  const books = useReader((state) => state.books);
+  const openPassage = useReader((state) => state.openPassage);
+  const saveBookmark = useReader((state) => state.saveBookmark);
+  const removeBookmark = useReader((state) => state.removeBookmark);
+  const setFontScale = useReader((state) => state.setFontScale);
+  const status = useReader((state) => state.status);
+  const message = useReader((state) => state.message);
+  const initialize = useReader((state) => state.initialize);
+  const [wordSelection, setWordSelection] = useState<WordSelection | null>(null);
+  const [selectedRange, setSelectedRange] = useState<{ start: number; end: number } | null>(null);
+  const [crossReferenceVerse, setCrossReferenceVerse] = useState<number | null>(null);
+  const [actionMessage, setActionMessage] = useState("");
+  const [retry, setRetry] = useState(0);
+  const [result, setResult] = useState<{ key: string; chapter: Chapter | null } | null>(null);
+  const pendingBookmark = useRef<Bookmark | null>(null);
+  const title = passageName(passage);
+  const passageKey = edition.id + ":" + passage.book + ":" + passage.chapter;
+  const chapter = result?.key === passageKey ? result.chapter : undefined;
+  const passages = useMemo(() => listPassages(books), [books]);
+  const index = passages.findIndex(
+    ({ book, chapter: number }) => book === passage.book && number === passage.chapter,
+  );
+  const previous = index > 0 ? passages[index - 1] : undefined;
+  const next = index >= 0 ? passages[index + 1] : undefined;
+
+  useEffect(() => {
+    const bookmarkToRestore = pendingBookmark.current;
+    if (
+      bookmarkToRestore?.book === passage.book &&
+      bookmarkToRestore.chapter === passage.chapter
+    ) {
+      setSelectedRange({ start: bookmarkToRestore.start, end: bookmarkToRestore.end });
+      pendingBookmark.current = null;
+    } else {
+      setSelectedRange(null);
+    }
+    setWordSelection(null);
+    setCrossReferenceVerse(null);
+    setActionMessage("");
+    if (status !== "ready") return;
+    let active = true;
+    setResult(null);
+    void loadChapter(edition.id, passage)
+      .then((data) => {
+        if (active) setResult({ key: passageKey, chapter: data });
+      })
+      .catch(() => {
+        if (active) setResult({ key: passageKey, chapter: null });
+      });
+    return () => {
+      active = false;
+    };
+  }, [edition.id, passage, passageKey, retry, status]);
+
+  function selectVerse(number: number) {
+    setActionMessage("");
+    setCrossReferenceVerse(number);
+    setWordSelection(null);
+    if (studying) {
+      setSelectedRange({ start: number, end: number });
+      return;
+    }
+    setSelectedRange((current) => {
+      if (!current) return { start: number, end: number };
+      if (current.start === current.end && current.start === number) return null;
+      return { start: current.start, end: number };
+    });
+  }
+
+  async function runVerseAction(action: "copy" | "share") {
+    if (!selectedRange || !chapter) return;
+    const start = Math.min(selectedRange.start, selectedRange.end);
+    const end = Math.max(selectedRange.start, selectedRange.end);
+    const verses = chapter.verses.filter((verse) => verse.number >= start && verse.number <= end);
+    const reference = title + ":" + start + (end > start ? "–" + end : "");
+    const text = verses.map((verse) => verse.text).join(" ") + "\n\n" + reference + " (" + edition.abbreviation + ")";
+    try {
+      if (action === "copy") {
+        await copyText(text);
+        setActionMessage("Verse copied.");
+      } else {
+        const outcome = await shareText(text);
+        setActionMessage(outcome === "copied" ? "Verse copied for sharing." : "");
+      }
+    } catch {
+      setActionMessage(
+        action === "copy" ? "Could not copy the verse." : "Could not share the verse.",
+      );
+    }
+  }
+
+  function toggleBookmark() {
+    if (!selectedRange) return;
+    const start = Math.min(selectedRange.start, selectedRange.end);
+    const end = Math.max(selectedRange.start, selectedRange.end);
+    const bookmark: Bookmark = { book: passage.book, chapter: passage.chapter, start, end };
+    const alreadySaved = bookmarks.some(
+      (item) =>
+        item.book === bookmark.book &&
+        item.chapter === bookmark.chapter &&
+        item.start === bookmark.start &&
+        item.end === bookmark.end,
+    );
+    if (alreadySaved) {
+      removeBookmark(bookmark);
+      setActionMessage("Bookmark removed.");
+    } else {
+      saveBookmark(bookmark);
+      setActionMessage("Bookmark saved.");
+    }
+  }
+
+  function openBookmark(bookmark: Bookmark) {
+    if (bookmark.book === passage.book && bookmark.chapter === passage.chapter) {
+      pendingBookmark.current = null;
+      setSelectedRange({ start: bookmark.start, end: bookmark.end });
+      return;
+    }
+    pendingBookmark.current = bookmark;
+    openPassage({ book: bookmark.book, chapter: bookmark.chapter });
+  }
+
+  const hasTags = useMemo(
+    () =>
+      chapter?.paragraphs.some((paragraph) =>
+        paragraph.some((verse) => verse.words.some((word) => word.codes.length > 0)),
+      ) ?? false,
+    [chapter],
+  );
+  const hasText = Boolean(chapter && chapter.paragraphs.length);
+
+  return (
+    <ReaderScreen>
+      <Masthead>
+        <ReaderMenu
+          title={title}
+          edition={edition.abbreviation}
+          studying={studying}
+          fontScale={fontScale}
+          onFontScaleChange={setFontScale}
+          history={history}
+          bookmarks={bookmarks}
+          passageLabel={passageName}
+          bookmarkLabel={(item) =>
+            passageName(item) + ":" + item.start + (item.end > item.start ? "–" + item.end : "")
+          }
+          onOpenHistoryPassage={(item) => openPassage(item)}
+          onOpenBookmark={openBookmark}
+          onRemoveBookmark={removeBookmark}
+          onChoosePassage={() => router.push("/passage")}
+          onLibrary={() => router.push("/library")}
+          onSearch={() => router.push("/search")}
+          onReadingPlans={() => router.push("/plans")}
+          onMemorize={() => router.push("/memorize")}
+          onToday={() => router.push("/today")}
+          onStudyMode={() => {
+            setSelectedRange(null);
+            setWordSelection(null);
+            router.setParams({ mode: studying ? "reading" : "study" });
+          }}
+        />
+        <Action
+          label={title}
+          accessibilityLabel={title + ", choose book and chapter"}
+          accessibilityHint="Opens the passage picker"
+          trail="ChevronDown"
+          className="min-w-0 flex-1 justify-start px-0"
+          textClassName="shrink text-h2 text-foreground"
+          onPress={() => router.push("/passage")}
+        />
+        <Action
+          icon="ChevronLeft"
+          accessibilityLabel="Previous chapter"
+          disabled={!previous}
+          onPress={() => previous && openPassage(previous)}
+        />
+        <Action
+          icon="ChevronRight"
+          accessibilityLabel="Next chapter"
+          disabled={!next}
+          onPress={() => next && openPassage(next)}
+        />
+      </Masthead>
+      {status === "loading" || (status === "ready" && chapter === undefined) ? (
+        <View className="flex-1 items-center justify-center gap-3 px-7">
+          <ActivityIndicator color={theme.colors.primary} />
+          <Text className="text-caption text-muted-foreground">Opening Bible…</Text>
+        </View>
+      ) : status === "error" || !hasText ? (
+        <View className="flex-1 items-center justify-center gap-3 px-7">
+          <Text className="text-center text-h2 text-foreground">
+            {status === "error" ? message : "This passage is unavailable."}
+          </Text>
+          <View className="flex-row gap-2">
+            <Action
+              label="Try again"
+              variant="soft"
+              onPress={() =>
+                status === "error" ? void initialize() : setRetry((count) => count + 1)
+              }
+            />
+            <Action
+              label="Choose passage"
+              variant="primary"
+              disabled={status === "error"}
+              onPress={() => router.push("/passage")}
+            />
+          </View>
+        </View>
+      ) : (
+        <ScrollView
+          key={passageKey}
+          className="flex-1"
+          contentContainerClassName="gap-4 px-7 pb-8 pt-5"
+          showsVerticalScrollIndicator={false}
+        >
+          {message ? (
+            <Text accessibilityLiveRegion="polite" className="text-caption text-muted-foreground">
+              {message}
+            </Text>
+          ) : null}
+          {chapter?.title ? (
+            <Text className="text-subtitle text-muted-foreground">{chapter.title}</Text>
+          ) : null}
+          {chapter?.paragraphs.map((paragraph, paragraphIndex) => (
+            <Text
+              key={paragraphIndex}
+              className={cn(
+                "text-body leading-[30px] text-foreground",
+                edition.rightToLeft && "text-right",
+              )}
+              style={[
+                edition.rightToLeft ? styles.rightToLeft : undefined,
+                { fontSize: 19 * fontScale, lineHeight: 30 * fontScale },
+              ]}
+            >
+              {paragraph.map((verse, partIndex) => (
+                <InlineVerse
+                  key={partIndex}
+                  verse={verse}
+                  reference={title + ":" + verse.number}
+                  selected={Boolean(
+                    selectedRange &&
+                      verse.number >= Math.min(selectedRange.start, selectedRange.end) &&
+                      verse.number <= Math.max(selectedRange.start, selectedRange.end),
+                  )}
+                  spaced={partIndex > 0}
+                  onSelect={() => selectVerse(verse.number)}
+                  activeWord={wordSelection?.word}
+                  onStudyWord={
+                    studying
+                      ? (word) =>
+                          {
+                          setCrossReferenceVerse(null);
+                          setSelectedRange(null);
+                          setWordSelection({
+                            word,
+                            reference: title + (verse.number > 0 ? ":" + verse.number : ""),
+                          });
+                          }
+                      : undefined
+                  }
+                />
+              ))}
+            </Text>
+          ))}
+        </ScrollView>
+      )}
+      {studying ? (
+        <StudyPanel
+          selected={wordSelection}
+          hasTags={hasTags}
+          crossReference={
+            crossReferenceVerse === null
+              ? null
+              : { ...passage, verse: crossReferenceVerse }
+          }
+          books={books}
+          onOpenPassage={openPassage}
+          onCloseCrossReference={() => {
+            setCrossReferenceVerse(null);
+            setSelectedRange(null);
+          }}
+          onCloseWord={() => setWordSelection(null)}
+        />
+      ) : null}
+      {!studying && selectedRange ? (
+        <ReaderFooter>
+          <View className="mb-2 flex-row items-center justify-between">
+            <Text className="text-h4 text-foreground">
+              {title}:{Math.min(selectedRange.start, selectedRange.end)}
+              {selectedRange.start !== selectedRange.end
+                ? "–" + Math.max(selectedRange.start, selectedRange.end)
+                : ""}
+            </Text>
+            <Text className="text-caption text-muted-foreground">{edition.abbreviation}</Text>
+          </View>
+          <Text className="mb-2 text-caption text-muted-foreground">
+            Tap another verse to extend the selection.
+          </Text>
+          <View className="flex-row gap-2">
+            <Action
+              icon="Copy"
+              label="Copy"
+              variant="soft"
+              className="flex-1"
+              onPress={() => void runVerseAction("copy")}
+            />
+            <Action
+              icon="Share2"
+              label="Share"
+              variant="primary"
+              className="flex-1"
+              onPress={() => void runVerseAction("share")}
+            />
+            <Action
+              icon="Bookmark"
+              label={bookmarks.some(
+                (item) =>
+                  item.book === passage.book &&
+                  item.chapter === passage.chapter &&
+                  item.start === Math.min(selectedRange.start, selectedRange.end) &&
+                  item.end === Math.max(selectedRange.start, selectedRange.end),
+              ) ? "Saved" : "Save"}
+              variant="soft"
+              className="flex-1"
+              onPress={toggleBookmark}
+            />
+            <Action
+              icon="X"
+              accessibilityLabel="Clear selection"
+              onPress={() => {
+                setSelectedRange(null);
+                setActionMessage("");
+              }}
+            />
+          </View>
+          {actionMessage ? (
+            <Text
+              accessibilityLiveRegion="polite"
+              className="mt-2 text-caption text-muted-foreground"
+            >
+              {actionMessage}
+            </Text>
+          ) : null}
+        </ReaderFooter>
+      ) : null}
+    </ReaderScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  rightToLeft: { writingDirection: "rtl" },
+});

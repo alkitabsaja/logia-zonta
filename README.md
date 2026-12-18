@@ -1,0 +1,25 @@
+# Quiet Verse Mobile
+
+Quiet Verse is a small Bible reader for Android and iPhone. The bundled Kitab Suci Literal (KSL) New Testament opens offline and contains 27 books, Matthew through Revelation. The passage picker selects a book and chapter, and tapping a verse reveals Copy and Share. The Bible library imports compatible MySword SQLite Bible files from the device, including ZIP and gzip downloads, or from a build-configured online catalog. Set EXPO_PUBLIC_BIBLE_CATALOG_URL to a plain-text one-URL-per-line list or JSON catalog. Tapping an online Bible downloads, validates, saves, and opens it. The library checks GitHub revisions or Last-Modified dates and offers an update when a newer copy is available. Encrypted editions open in MySword. The app remembers the selected edition and passage locally.
+
+## App structure
+
+- Expo Router opens the reader at /reading. /passage and /library handle navigation and editions.
+- The reader uses the source file’s paragraph breaks and hides study annotations. The bundled KSL retains its original Strong’s tags.
+- Native builds use Expo SQLite and the app’s local documents directory. The web preview uses SQLite in WebAssembly and browser storage. The browser can read the bundled edition after loading the app and its assets.
+- The Linen and Ink theme uses bundled PT Serif and DM Sans fonts and follows the system’s light or dark appearance.
+- The published web app can be installed as a PWA. It caches the app shell and files as they load, so previously opened content remains available offline. While open, it checks the server for a newer build every six hours and offers a refresh when one is ready. Install and offline support require the published HTTPS web app; the development preview does not register the service worker.
+
+Study mode underlines tagged words in the full chapter. Tap a word for a definition from the bundled Indonesian Strong dictionary. Tap a verse to browse its Treasury of Scripture Knowledge Expanded (TSKe) cross-references. Both modules work offline; Study mode also offers their files for free download. Cross-references to books absent from the selected Bible are listed but unavailable until an edition with those books is imported. See `assets/bibles/SOURCES.md` for source and attribution details.
+
+Reading plans are available from the reader menu. Choose one or combine the New Testament, Old Testament, and whole-Bible presets. The daily chapters follow a simple sequential chapter count and the completion marks are saved on the device. A selected Bible must contain the full section for that plan to calculate readings. The Today screen in the reader menu brings the active daily verse and today's plan chapters together.
+
+Verse memorization is available from the reader menu. The first themed schedule loads by default; readers can choose another list, copy or practice the date’s verse using the active Bible edition, and save learned marks on the device. The schedule index and selected schedule are saved for offline use; the screen checks the online index when opened so newly added lists appear.
+
+No account, backend, or environment variables are required.
+
+## Source and distribution
+
+The bundled KSL module comes from the project owner’s [interlinear-bible repository](https://github.com/dennyhalim/interlinear-bible). See [the asset record](assets/bibles/SOURCES.md) for its source revision and metadata, and [MySword’s format documentation](https://www.mysword.info/modules-format) for the module format. Font licenses are in assets/fonts.
+
+Use Draftbit Publishing to make native testing builds and submit to Google Play or the App Store.
