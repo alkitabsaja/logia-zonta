@@ -5,12 +5,12 @@ module.exports = {
       backgroundColor: "#364D37"
     },
     package: "com.quietversemobile.app",
-    versionCode: 16
+    versionCode: 17
   },
   assetBundlePatterns: ["**/*"],
   experiments: { typedRoutes: true, tsconfigPaths: true },
   icon: "./assets/images/icon.png",
-  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "16" },
+  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "17" },
   name: "Logia Zonta",
   orientation: "portrait",
   plugins: [
@@ -45,7 +45,7 @@ module.exports = {
   scheme: "logia-zonta",
   slug: "firman-hidup-kekal",
   userInterfaceStyle: "automatic",
-  version: "1.0.16",
+  version: "1.0.17",
   web: { bundler: "metro", output: "single", favicon: "./assets/images/favicon.png" },
   platforms: ["ios", "android", "web"],
   description:

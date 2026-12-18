@@ -1,11 +1,10 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Keyboard, Pressable, ScrollView, View } from "react-native";
+import { ActivityIndicator, FlatList, Keyboard, Pressable, ScrollView, View } from "react-native";
 
 import { Action, Masthead, ReaderScreen } from "@/components/reader/ReaderUI";
 import { Text } from "@/components/ui/text";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import {
   passageName,
   searchVerses,
@@ -123,20 +122,20 @@ export default function Search() {
           </Text>
           <Action label={showOptions ? "Hide options" : "Search options"} icon={showOptions ? "ChevronUp" : "SlidersHorizontal"} variant="plain" className="min-h-8 px-2" textClassName="text-caption" onPress={() => setShowOptions((value) => !value)} />
         </View>
-        {showOptions ? <View className="gap-2 rounded-lg border border-border bg-card p-3">
-          <Select value={{ value: scope, label: scopes.find((item) => item.id === scope)?.label ?? "This chapter" }} onValueChange={(option) => option && setScope(option.value as VerseSearchScope)}>
-            <SelectTrigger accessibilityLabel="Search area"><Text className="text-sm text-foreground">{scopes.find((item) => item.id === scope)?.label ?? "This chapter"}</Text></SelectTrigger>
-            <SelectContent>{scopes.map((item) => <SelectItem key={item.id} label={item.label} value={item.id}>{item.label}</SelectItem>)}</SelectContent>
-          </Select>
-          <View className="flex-row gap-2">
-            <Select value={{ value: mode, label: mode === "phrase" ? "Exact phrase" : "All words" }} onValueChange={(option) => option && setMode(option.value as VerseSearchMode)}>
-              <SelectTrigger className="flex-1" accessibilityLabel="Match type"><Text className="text-sm text-foreground">{mode === "phrase" ? "Exact phrase" : "All words"}</Text></SelectTrigger>
-              <SelectContent>
-                <SelectItem label="All words" value="all-words">All words</SelectItem>
-                <SelectItem label="Exact phrase" value="phrase">Exact phrase</SelectItem>
-              </SelectContent>
-            </Select>
-            <Action label={wholeWord ? "Whole word: on" : "Whole word: off"} accessibilityState={{ selected: wholeWord }} variant={wholeWord ? "soft" : "outline"} className="min-h-10 px-3" textClassName="text-caption" onPress={() => setWholeWord((value) => !value)} />
+        {showOptions ? <View className="gap-3 rounded-lg border border-border bg-card p-3">
+          <View className="gap-2">
+            <Text className="text-caption text-muted-foreground">Search in</Text>
+            <View className="flex-row flex-wrap gap-2">
+              {scopes.map((item) => <Action key={item.id} label={item.label} accessibilityState={{ selected: scope === item.id }} variant={scope === item.id ? "soft" : "outline"} className="min-h-9 min-w-0 rounded-full px-3" textClassName="text-caption" onPress={() => setScope(item.id)} />)}
+            </View>
+          </View>
+          <View className="gap-2">
+            <Text className="text-caption text-muted-foreground">Match</Text>
+            <View className="flex-row flex-wrap gap-2">
+              <Action label="All words" accessibilityState={{ selected: mode === "all-words" }} variant={mode === "all-words" ? "soft" : "outline"} className="min-h-9 min-w-0 rounded-full px-3" textClassName="text-caption" onPress={() => setMode("all-words")} />
+              <Action label="Exact phrase" accessibilityState={{ selected: mode === "phrase" }} variant={mode === "phrase" ? "soft" : "outline"} className="min-h-9 min-w-0 rounded-full px-3" textClassName="text-caption" onPress={() => setMode("phrase")} />
+              <Action label={wholeWord ? "Whole word" : "Whole word off"} accessibilityState={{ selected: wholeWord }} variant={wholeWord ? "soft" : "outline"} className="min-h-9 min-w-0 rounded-full px-3" textClassName="text-caption" onPress={() => setWholeWord((value) => !value)} />
+            </View>
           </View>
         </View> : null}
         <Text className="text-caption text-muted-foreground">
@@ -151,7 +150,25 @@ export default function Search() {
                   : "Searching this edition"}
         </Text>
       </View>
-      <ScrollView className="flex-1" contentContainerClassName="gap-2 px-6 pb-8">
+      {submittedQuery && !loading && !error && results.length ? <FlatList
+        className="flex-1"
+        contentContainerClassName="gap-2 px-6 pb-8"
+        data={results}
+        keyExtractor={(result, index) => `${result.book}:${result.chapter}:${result.verse}:${index}`}
+        ListHeaderComponent={<Text className="pb-1 text-caption text-muted-foreground">{results.length} {results.length === 1 ? "match" : "matches"}</Text>}
+        renderItem={({ item: result }) => (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => openResult(result)}
+            className="rounded-lg border border-border bg-card p-4 active:opacity-70"
+          >
+            <Text className="mb-1 text-button text-primary">
+              {passageName(result)}:{result.verse}
+            </Text>
+            <Text className="text-body leading-6 text-foreground">{result.text}</Text>
+          </Pressable>
+        )}
+      /> : <ScrollView className="flex-1" contentContainerClassName="gap-2 px-6 pb-8">
         {!submittedQuery ? (
           <View className="gap-3 rounded-lg bg-card px-5 py-5">
             {searchHistory.length ? <>
@@ -176,25 +193,6 @@ export default function Search() {
           <Text accessibilityLiveRegion="polite" className="py-8 text-center text-body text-destructive">
             {error}
           </Text>
-        ) : results.length ? (
-          <>
-            <Text className="pb-1 text-caption text-muted-foreground">
-              {results.length === 100 ? "Showing the first 100 matches" : `${results.length} ${results.length === 1 ? "match" : "matches"}`}
-            </Text>
-            {results.map((result, index) => (
-              <Pressable
-                key={`${result.book}:${result.chapter}:${result.verse}:${index}`}
-                accessibilityRole="button"
-                onPress={() => openResult(result)}
-                className="rounded-lg border border-border bg-card p-4 active:opacity-70"
-              >
-                <Text className="mb-1 text-button text-primary">
-                  {passageName(result)}:{result.verse}
-                </Text>
-                <Text className="text-body leading-6 text-foreground">{result.text}</Text>
-              </Pressable>
-            ))}
-          </>
         ) : (
           <View className="items-center gap-2 rounded-lg bg-card px-6 py-10">
             <Text className="text-h3 text-foreground">No matches found</Text>
@@ -203,7 +201,7 @@ export default function Search() {
             </Text>
           </View>
         )}
-      </ScrollView>
+      </ScrollView>}
     </ReaderScreen>
   );
 }

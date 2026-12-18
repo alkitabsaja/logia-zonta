@@ -475,7 +475,6 @@ export async function searchVerses(
       if (mode === "phrase") return text.includes(terms.join(" ").toLocaleLowerCase());
       return terms.every((word) => wholeWord ? boundaryMatch(word.toLocaleLowerCase()) : text.includes(word.toLocaleLowerCase()));
     })
-    .slice(0, 100)
     .map((row) => ({ book: row.book, chapter: row.chapter, verse: row.verse, text: plainText(row.scripture) }))
     .filter((row) => row.text.length > 0);
 }
