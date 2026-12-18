@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, View, type PressableProps, type StyleProp, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Constants from "expo-constants";
 
 import { Text } from "@/components/ui/text";
 import LucideIcon, { type IconName } from "@/lib/icons/LucideIcon";
@@ -37,8 +38,6 @@ export function Masthead({ children }: { children: ReactNode }) {
 }
 
 type ReaderMenuProps = {
-  title: string;
-  edition: string;
   studying: boolean;
   fontScale: number;
   onFontScaleChange: (fontScale: number) => void;
@@ -49,7 +48,6 @@ type ReaderMenuProps = {
   onOpenHistoryPassage: (passage: Passage) => void;
   onOpenBookmark: (bookmark: Bookmark) => void;
   onRemoveBookmark: (bookmark: Bookmark) => void;
-  onChoosePassage: () => void;
   onLibrary: () => void;
   onSearch: () => void;
   onStudyMode: () => void;
@@ -62,8 +60,6 @@ type DrawerTab = "menu" | "history" | "bookmarks";
 
 /** A compact reader-first navigation drawer. */
 export function ReaderMenu({
-  title,
-  edition,
   studying,
   fontScale,
   onFontScaleChange,
@@ -74,7 +70,6 @@ export function ReaderMenu({
   onOpenHistoryPassage,
   onOpenBookmark,
   onRemoveBookmark,
-  onChoosePassage,
   onLibrary,
   onSearch,
   onStudyMode,
@@ -118,7 +113,9 @@ export function ReaderMenu({
             >
             <View className="mb-5 flex-row items-center justify-between">
               <View>
-                <Text className="text-h2 text-card-foreground">Quiet Verse</Text>
+                <Text className="text-h2 text-card-foreground">
+                  {Constants.expoConfig?.extra?.appName ?? "Firman Hidup Kekal"}
+                </Text>
                 <Text className="mt-0.5 text-caption text-muted-foreground">Your reading space</Text>
               </View>
               <Action icon="X" accessibilityLabel="Close reader menu" onPress={close} />
@@ -143,15 +140,6 @@ export function ReaderMenu({
             {tab === "menu" ? (
               <ScrollView className="flex-1" contentContainerClassName="gap-2 pb-4" showsVerticalScrollIndicator>
               <View className="gap-2">
-                <Text className="mb-1 px-1 text-caption text-muted-foreground">Now reading</Text>
-                <DrawerItem
-                  icon="BookOpen"
-                  label={title}
-                  detail={edition}
-                  onPress={() => run(() => undefined)}
-                />
-                <DrawerItem icon="Compass" label="Choose a passage" onPress={() => run(onChoosePassage)} />
-                <View className="my-3 h-px bg-border" />
                 <DrawerItem icon="Sun" label="Today" detail="Verse and reading" onPress={() => run(onToday)} />
                 <DrawerItem icon="Library" label="Bible library" onPress={() => run(onLibrary)} />
                 <DrawerItem icon="Search" label="Search the Bible" onPress={() => run(onSearch)} />

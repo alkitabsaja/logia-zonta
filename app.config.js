@@ -1,17 +1,20 @@
+const appName = "Firman Hidup Kekal";
+
 module.exports = {
   android: {
     adaptiveIcon: {
       foregroundImage: "./assets/images/adaptive-icon.png",
       backgroundColor: "#364D37"
     },
-    package: "com.quietversemobile.app",
-    versionCode: 17
+    package: "com.dennyhalim.kitabsuciliteral",
+    versionCode: 18
   },
   assetBundlePatterns: ["**/*"],
   experiments: { typedRoutes: true, tsconfigPaths: true },
   icon: "./assets/images/icon.png",
-  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "17" },
-  name: "Logia Zonta",
+  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "18" },
+  name: appName,
+  extra: { appName },
   orientation: "portrait",
   plugins: [
   "expo-font",
@@ -45,7 +48,7 @@ module.exports = {
   scheme: "logia-zonta",
   slug: "firman-hidup-kekal",
   userInterfaceStyle: "automatic",
-  version: "1.0.17",
+  version: "1.0.18",
   web: { bundler: "metro", output: "single", favicon: "./assets/images/favicon.png" },
   platforms: ["ios", "android", "web"],
   description:

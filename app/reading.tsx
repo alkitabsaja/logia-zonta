@@ -162,8 +162,6 @@ export default function Reading() {
     <ReaderScreen>
       <Masthead>
         <ReaderMenu
-          title={title}
-          edition={edition.abbreviation}
           studying={studying}
           fontScale={fontScale}
           onFontScaleChange={setFontScale}
@@ -176,7 +174,6 @@ export default function Reading() {
           onOpenHistoryPassage={(item) => openPassage(item)}
           onOpenBookmark={openBookmark}
           onRemoveBookmark={removeBookmark}
-          onChoosePassage={() => router.push("/passage")}
           onLibrary={() => router.push("/library")}
           onSearch={() => router.push("/search")}
           onReadingPlans={() => router.push("/plans")}

@@ -27,6 +27,9 @@ expo-env.d.ts
 .draftbit/static-build/
 .prettier-cache
 draftbit-component-preview.tsx
+test-results/
+playwright-report/
+coverage/
 .yarn/*
 !.yarn/releases/
 !.yarn/releases/**
@@ -43,6 +46,3 @@ draftbit-component-preview.tsx
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
-test-results/
-playwright-report/
-coverage/
