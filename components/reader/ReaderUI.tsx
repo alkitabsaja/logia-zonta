@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Constants from "expo-constants";
 
 import { Text } from "@/components/ui/text";
+import { getAppVersionLabel } from "@/lib/appVersion";
 import LucideIcon, { type IconName } from "@/lib/icons/LucideIcon";
 import { cn } from "@/lib/utils";
 import type { Passage } from "@/lib/bible/mySword";
@@ -224,7 +225,9 @@ export function ReaderMenu({
                 <View className="h-2 w-2 rounded-full bg-primary" />
                 <Text className="text-caption text-muted-foreground">Offline Bible reader</Text>
               </View>
-              <Text className="mt-2 px-1 text-[10px] text-muted-foreground">Version 1.0.13</Text>
+              <Text className="mt-2 px-1 text-[10px] text-muted-foreground">
+                Version {getAppVersionLabel(Constants.nativeApplicationVersion, Constants.expoConfig?.version)}
+              </Text>
             </View>
             </View>
           </View>
