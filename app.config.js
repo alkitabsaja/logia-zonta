@@ -20,7 +20,7 @@ module.exports = {
   },
   assetBundlePatterns: ["**/*"],
   experiments: { typedRoutes: true, tsconfigPaths: true },
-  icon: "./assets/images/icon.png",
+  icon: "./assets/firmanhidupkekal.jpg",
   ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "4" },
   name: appName,
   extra: { appName },
