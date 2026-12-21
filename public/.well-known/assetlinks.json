@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dennyhalim.kitabsuciliteral",
+      "sha256_cert_fingerprints": [
+        "50:79:9B:E0:A5:D6:19:77:93:C4:BB:FD:00:3E:00:C9:18:D9:0E:26:BC:F9:03:70:B6:B8:3D:51:1F:6C:67:9B",
+        "50:59:94:E0:10:EC:25:24:0B:79:21:40:D1:11:6B:E5:E6:B6:8A:DF:27:D4:A0:50:A0:B2:41:99:A2:91:8F:0C",
+        "1F:D5:51:DF:F5:32:D4:AA:4E:9E:C7:96:BF:EC:97:88:35:C1:C0:82:0C:3C:14:54:3F:79:E5:A4:DF:38:90:83"
+      ]
+    }
+  }
+]

@@ -16,12 +16,12 @@ module.exports = {
     }],
 
 
-    versionCode: 3
+    versionCode: 4
   },
   assetBundlePatterns: ["**/*"],
   experiments: { typedRoutes: true, tsconfigPaths: true },
   icon: "./assets/images/icon.png",
-  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "3" },
+  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "4" },
   name: appName,
   extra: { appName },
   orientation: "portrait",
@@ -34,6 +34,7 @@ module.exports = {
       enableShrinkResourcesInReleaseBuilds: true
     }
   }],
+
 
   "expo-font",
   "expo-asset",
@@ -66,7 +67,7 @@ module.exports = {
   scheme: "logia-zonta",
   slug: "firman-hidup-kekal",
   userInterfaceStyle: "automatic",
-  version: "1.0.3",
+  version: "1.0.4",
   web: { bundler: "metro", output: "static", favicon: "./assets/images/favicon.png" },
   platforms: ["ios", "android", "web"],
   description:
