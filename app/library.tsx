@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, View } from "react-native";
+import { Linking } from "react-native";
 
 import {
   AlertDialog,
@@ -17,13 +18,20 @@ import { Text } from "@/components/ui/text";
 import LucideIcon from "@/lib/icons/LucideIcon";
 import { bundledBible, type Edition } from "@/lib/bible/mySword";
 import { currentEdition, useReader } from "@/lib/bible/readerStore";
-import { downloadCrossReferenceCopy } from "@/lib/bible/platform";
+import { downloadCrossReferenceCopy, readModuleRevision, saveModuleRevision } from "@/lib/bible/platform";
 import {
   downloadRemoteBible,
+  downloadRemoteModule,
+  bundledStrongDictionaryRevision,
+  bundledTskeRevision,
+  remoteFileRevision,
+  strongDictionaryUrl,
+  tskeModuleUrl,
   isRemoteBibleNewer,
   loadBibleCatalog,
   type RemoteBible,
 } from "@/lib/bible/remoteCatalog";
+import { updateDictionary } from "@/lib/bible/strongDictionary";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/theming/ThemeProvider";
 
@@ -58,6 +66,9 @@ export default function BibleLibrary() {
   const [updateCheckFailedUrls, setUpdateCheckFailedUrls] = useState<string[]>([]);
   const [updatesAvailable, setUpdatesAvailable] = useState<string[]>([]);
   const [remoteBusyUrl, setRemoteBusyUrl] = useState("");
+  const [moduleUpdates, setModuleUpdates] = useState({ strong: false, tske: false });
+  const [moduleCheckFailed, setModuleCheckFailed] = useState(false);
+  const [moduleUpdateBusy, setModuleUpdateBusy] = useState(false);
   const [catalogError, setCatalogError] = useState("");
   const [openAfterReplace, setOpenAfterReplace] = useState(false);
   const [dialog, setDialog] = useState<
@@ -149,6 +160,16 @@ export default function BibleLibrary() {
 
   useEffect(() => {
     void loadRemoteBibles();
+    void Promise.all([
+      remoteFileRevision(strongDictionaryUrl),
+      remoteFileRevision(tskeModuleUrl),
+      readModuleRevision("strong-dictionary-v3"),
+    ]).then(([strong, tske, installedStrong]) => {
+      setModuleUpdates({
+        strong: Boolean(strong && strong !== (installedStrong ?? bundledStrongDictionaryRevision)),
+        tske: Boolean(tske && tske !== bundledTskeRevision),
+      });
+    }).catch(() => setModuleCheckFailed(true));
   }, []);
 
   async function openReading() {
@@ -295,6 +316,23 @@ export default function BibleLibrary() {
     }
   }
 
+  async function updateStrongDictionary() {
+    if (moduleUpdateBusy) return;
+    setModuleUpdateBusy(true);
+    setError("");
+    try {
+      const revision = await remoteFileRevision(strongDictionaryUrl);
+      await updateDictionary(await downloadRemoteModule(strongDictionaryUrl));
+      if (revision) await saveModuleRevision("strong-dictionary-v3", revision);
+      setModuleUpdates((current) => ({ ...current, strong: false }));
+      setMessage("The Strong dictionary was updated for Study mode.");
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "The Strong dictionary could not be updated.");
+    } finally {
+      setModuleUpdateBusy(false);
+    }
+  }
+
   return (
     <ReaderScreen>
       <Masthead>
@@ -381,16 +419,25 @@ export default function BibleLibrary() {
                   Study resource
                 </Text>
                 <Text className="text-caption leading-5 text-muted-foreground">
-                  Download the free TSKe cross-reference module for use in compatible Bible apps.
+                  TSKe cross-references are checked against the source module. Download the free module for compatible Bible apps.
                 </Text>
               </View>
               <Action
-                label="Download free TSKe module"
+                label={moduleCheckFailed ? "Check unavailable · Download TSKe module" : moduleUpdates.tske ? "Update TSKe module" : "Download free TSKe module"}
                 icon="Download"
                 variant="soft"
                 className="self-start"
-                onPress={() => void downloadCrossReferences()}
+                onPress={() => void (moduleUpdates.tske ? Linking.openURL(tskeModuleUrl) : downloadCrossReferences())}
               />
+              <View className="gap-1">
+                <Text className="text-h4 text-foreground">Strong dictionary</Text>
+                <Text className="text-caption leading-5 text-muted-foreground">
+                  {moduleCheckFailed ? "Update status is unavailable right now." : moduleUpdates.strong ? "A newer Indonesian Strong dictionary is available." : "The bundled Indonesian Strong dictionary is up to date."}
+                </Text>
+              </View>
+              {moduleUpdates.strong ? (
+                <Action label={moduleUpdateBusy ? "Updating…" : "Update Strong dictionary"} icon={moduleUpdateBusy ? undefined : "Download"} variant="primary" className="self-start" disabled={moduleUpdateBusy} onPress={() => void updateStrongDictionary()} />
+              ) : null}
             </View>
           </View>
         }

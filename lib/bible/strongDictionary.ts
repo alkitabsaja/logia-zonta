@@ -63,6 +63,20 @@ async function installDictionary(source: Uint8Array) {
   database = db;
 }
 
+export async function updateDictionary(source: Uint8Array) {
+  const bytes = unpackModule(source, "dictionary");
+  const replacement = await openDictionary(bytes);
+  try {
+    await saveBible(dictionaryId, bytes);
+  } catch {
+    await replacement.close();
+    throw new Error("The dictionary update could not be saved. Check your available storage and try again.");
+  }
+  const previous = database;
+  database = replacement;
+  if (previous) await previous.close();
+}
+
 export function prepareDictionary(): Promise<boolean> {
   if (database) return Promise.resolve(true);
   if (pending) return pending;

@@ -13,6 +13,11 @@ export interface PickedBible {
   remoteRevision?: string;
 }
 
+export interface ModuleRevisionStorage {
+  readModuleRevision(id: string): Promise<string | null>;
+  saveModuleRevision(id: string, revision: string): Promise<void>;
+}
+
 export type CrossReferencePassage = { book: number; chapter: number; verse: number };
 export type CrossReference = CrossReferencePassage & { label: string };
 

@@ -7,7 +7,7 @@
 - Online Bible editions remember their source and Last-Modified date so the library can offer newer downloads.
 - Bundle the newer KSL New Testament export and check its GitHub file revision for updates in the Bible library.
 - Let readers load MySword Bible downloads from a user-provided online catalog and switch editions after import.
-- Add offline composable chapter-count reading plans with device-saved daily completion.
+- Add offline composable reading plans with saved chapter progress and New Testament-first whole-Bible schedules.
 - Add daily verse memorization with a default schedule, verse copying, offline schedule downloads, and on-device progress.
 - Add a public privacy policy route for app store submission.
 - Add a public Terms of Service route for app store submission.

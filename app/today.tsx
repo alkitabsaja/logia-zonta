@@ -20,16 +20,15 @@ export default function Today() {
   const cachedSchedules = useReader((state) => state.dailyVerseScheduleCache);
   const cachedSelectedSchedule = selectedUrl ? cachedSchedules[selectedUrl] ?? "" : "";
   const plans = useReader((state) => state.readingPlans);
-  const startDates = useReader((state) => state.readingPlanStarts);
-  const completed = useReader((state) => state.completedPlanDays);
+  const progress = useReader((state) => state.readingPlanProgress);
   const openPassage = useReader((state) => state.openPassage);
-  const completePlanDay = useReader((state) => state.completePlanDay);
+  const advanceReadingPlan = useReader((state) => state.advanceReadingPlan);
   const cacheSchedule = useReader((state) => state.cacheDailyVerseSchedule);
   const [schedule, setSchedule] = useState("");
   const [verseText, setVerseText] = useState("");
   const [loadingVerse, setLoadingVerse] = useState(false);
   const [verseError, setVerseError] = useState("");
-  const daily = getDailyPlans(books, plans, startDates, new Date(), completed);
+  const daily = getDailyPlans(books, plans, progress, new Date());
   const verse = useMemo(() => schedule ? getScheduledVerse(schedule, books) : null, [schedule, books]);
 
   useEffect(() => {
@@ -127,21 +126,25 @@ export default function Today() {
         <View className="gap-3">
           <View className="flex-row items-end justify-between gap-3">
             <View className="flex-1">
-              <Text className="text-h3 text-foreground">Today’s reading</Text>
-              <Text className="mt-1 text-caption text-muted-foreground">From your selected reading plans</Text>
+              <Text className="text-h3 text-foreground">Your current reading</Text>
+              <Text className="mt-1 text-caption text-muted-foreground">Mark each reading done to move to the next chapters</Text>
             </View>
-            {daily.length ? <Text className="text-caption text-muted-foreground">{daily.filter(({ done }) => done).length}/{daily.length} done</Text> : null}
           </View>
-          {daily.map(({ plan, passages, done, completionKey }) => (
+          {daily.map(({ plan, passages, completedChapters, totalChapters, waitingForEdition }) => (
             <View key={plan.id} className="gap-3 rounded-xl border border-border bg-card p-4">
               <View className="flex-row items-center justify-between gap-3">
                 <View className="flex-1">
                   <Text className="text-h5 text-card-foreground">{plan.title}</Text>
                   <Text className="mt-1 text-caption text-muted-foreground">{plan.description}</Text>
                 </View>
-                <Action icon="Check" label={done ? "Done" : "Mark done"} variant={done ? "soft" : "outline"} className="min-h-9 px-2" onPress={() => completePlanDay(completionKey)} />
               </View>
-              {passages.length ? <View className="flex-row flex-wrap gap-2">{passages.map((passage) => <Action key={passage.book + ":" + passage.chapter} icon="BookOpen" label={passageName(passage)} variant="soft" onPress={() => { openPassage(passage, true); router.replace("/reading"); }} />)}</View> : <Text className="text-sm leading-6 text-muted-foreground">No chapters scheduled today. Take a moment to reflect.</Text>}
+              <Text className="text-caption text-muted-foreground">Chapter {Math.min(completedChapters + 1, totalChapters)} of {totalChapters}</Text>
+              {passages.length ? (
+                <>
+                  <View className="flex-row flex-wrap gap-2">{passages.map((passage) => <Action key={passage.book + ":" + passage.chapter} icon="BookOpen" label={passageName(passage)} variant="soft" onPress={() => { openPassage(passage, true); router.replace("/reading"); }} />)}</View>
+                  <Action label={`Mark done · next ${passages.length === 1 ? "chapter" : `${passages.length} chapters`}`} icon="Check" variant="primary" onPress={() => advanceReadingPlan(plan.id, passages.length)} />
+                </>
+              ) : <Text className="text-sm leading-6 text-muted-foreground">{waitingForEdition ? "You’ve finished the New Testament portion. Import a full Bible edition to continue with the Old Testament." : completedChapters >= totalChapters ? "You’ve reached the end of this plan. Well read." : "No chapters scheduled today."}</Text>}
             </View>
           ))}
           {!daily.length ? (

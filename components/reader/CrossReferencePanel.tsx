@@ -5,6 +5,7 @@ import { Action, ReaderFooter } from "@/components/reader/ReaderUI";
 import { Text } from "@/components/ui/text";
 import { listPassages, passageName, type Book, type Passage } from "@/lib/bible/mySword";
 import {
+  crossReferenceTarget,
   loadCrossReferences,
   type CrossReference,
 } from "@/lib/bible/tskeCrossReferences";
@@ -18,7 +19,7 @@ export function CrossReferencePanel({
 }: {
   passage: Passage & { verse: number };
   books: Book[];
-  onOpenPassage: (passage: Passage) => void;
+  onOpenPassage: (passage: Passage & { verse: number }) => void;
   onClose: () => void;
 }) {
   const { theme } = useTheme();
@@ -88,12 +89,7 @@ export function CrossReferencePanel({
                 label={reference.label}
                 variant="soft"
                 disabled={!availablePassages.has(reference.book + ":" + reference.chapter)}
-                onPress={() =>
-                  onOpenPassage({
-                    book: reference.book,
-                    chapter: reference.chapter,
-                  })
-                }
+                onPress={() => onOpenPassage(crossReferenceTarget(reference))}
               />
             ))}
           </ScrollView>

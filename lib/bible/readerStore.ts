@@ -13,6 +13,7 @@ import {
   type Passage,
 } from "./mySword";
 import type { PickedBible } from "./platform.types";
+import { DEFAULT_READING_PLAN_IDS, localDateKey } from "./readingPlans";
 import {
   pickBible,
   readBible,
@@ -39,7 +40,7 @@ type Preferences = {
   readingPlans: string[];
   readingPlanStartDate: string;
   readingPlanStarts: Record<string, string>;
-  completedPlanDays: string[];
+  readingPlanProgress: Record<string, number>;
   dailyVerseListUrl: string;
   memorizedDailyVerses: string[];
   dailyVerseListIndex: string;
@@ -57,7 +58,7 @@ type ReaderState = Preferences & {
   openPassage: (passage: Passage, recordHistory?: boolean) => void;
   setFontScale: (fontScale: number) => void;
   setReadingPlans: (readingPlans: string[]) => void;
-  completePlanDay: (key: string) => void;
+  advanceReadingPlan: (planId: string, chapterCount: number) => void;
   setDailyVerseListUrl: (url: string) => void;
   setDailyVerseListIndex: (source: string) => void;
   cacheDailyVerseSchedule: (url: string, source: string) => void;
@@ -84,8 +85,8 @@ function findPassage(books: Book[], preferred: Passage): Passage {
   return { book: first.id, chapter: first.chapters[0] };
 }
 
-function preferencesOf({ editions, editionId, passage, history, bookmarks, fontScale, readingPlans, readingPlanStartDate, readingPlanStarts, completedPlanDays, dailyVerseListUrl, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory }: Preferences): Preferences {
-  return { editions, editionId, passage, history, bookmarks, fontScale, readingPlans, readingPlanStartDate, readingPlanStarts, completedPlanDays, dailyVerseListUrl, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory };
+function preferencesOf({ editions, editionId, passage, history, bookmarks, fontScale, readingPlans, readingPlanStartDate, readingPlanStarts, readingPlanProgress, dailyVerseListUrl, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory }: Preferences): Preferences {
+  return { editions, editionId, passage, history, bookmarks, fontScale, readingPlans, readingPlanStartDate, readingPlanStarts, readingPlanProgress, dailyVerseListUrl, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory };
 }
 
 export const MIN_READER_FONT_SCALE = 0.8;
@@ -147,10 +148,10 @@ export const useReader = create<ReaderState>((set, get) => ({
   history: [],
   bookmarks: [],
   fontScale: 1,
-  readingPlans: [],
-  readingPlanStartDate: new Date().toISOString().slice(0, 10),
+  readingPlans: DEFAULT_READING_PLAN_IDS,
+  readingPlanStartDate: localDateKey(),
   readingPlanStarts: {},
-  completedPlanDays: [],
+  readingPlanProgress: {},
   dailyVerseListUrl: "",
   memorizedDailyVerses: [],
   dailyVerseListIndex: "",
@@ -174,10 +175,10 @@ export const useReader = create<ReaderState>((set, get) => ({
     let history: Passage[] = [];
     let bookmarks: Bookmark[] = [];
     let fontScale = 1;
-    let readingPlans: string[] = [];
-    let readingPlanStartDate = new Date().toISOString().slice(0, 10);
+    let readingPlans: string[] = [...DEFAULT_READING_PLAN_IDS];
+    let readingPlanStartDate = localDateKey();
     let readingPlanStarts: Record<string, string> = {};
-    let completedPlanDays: string[] = [];
+    let readingPlanProgress: Record<string, number> = {};
     let dailyVerseListUrl = "";
     let memorizedDailyVerses: string[] = [];
     let dailyVerseListIndex = "";
@@ -195,8 +196,13 @@ export const useReader = create<ReaderState>((set, get) => ({
         if (saved.readingPlanStarts && typeof saved.readingPlanStarts === "object" && !Array.isArray(saved.readingPlanStarts)) {
           readingPlanStarts = Object.fromEntries(Object.entries(saved.readingPlanStarts).filter((entry): entry is [string, string] => typeof entry[1] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry[1])));
         }
+        if (readingPlans.length === 0 && Object.keys(readingPlanStarts).length === 0) {
+          readingPlans = [...DEFAULT_READING_PLAN_IDS];
+        }
         for (const id of readingPlans) readingPlanStarts[id] ??= readingPlanStartDate;
-        if (Array.isArray(saved.completedPlanDays)) completedPlanDays = saved.completedPlanDays.filter((id): id is string => typeof id === "string").slice(-500);
+        if (saved.readingPlanProgress && typeof saved.readingPlanProgress === "object" && !Array.isArray(saved.readingPlanProgress)) {
+          readingPlanProgress = Object.fromEntries(Object.entries(saved.readingPlanProgress).filter((entry): entry is [string, number] => typeof entry[1] === "number" && Number.isInteger(entry[1]) && entry[1] >= 0));
+        }
         if (typeof saved.dailyVerseListUrl === "string" && (saved.dailyVerseListUrl === "" || /^https:\/\/alkitabsaja\.github\.io\/assets\/[\w-]+\.list$/.test(saved.dailyVerseListUrl))) dailyVerseListUrl = saved.dailyVerseListUrl;
         if (Array.isArray(saved.memorizedDailyVerses)) memorizedDailyVerses = saved.memorizedDailyVerses.filter((key): key is string => typeof key === "string").slice(-500);
         if (typeof saved.dailyVerseListIndex === "string" && saved.dailyVerseListIndex.length <= 50000) dailyVerseListIndex = saved.dailyVerseListIndex;
@@ -255,9 +261,10 @@ export const useReader = create<ReaderState>((set, get) => ({
     } catch {
       // Storage can be disabled in private or embedded browsers. Reading can continue.
     }
+    for (const id of readingPlans) readingPlanStarts[id] ??= readingPlanStartDate;
     try {
       const books = await loadBooks(editionId);
-      set({ editions, editionId, passage: findPassage(books, passage), history, bookmarks, fontScale, readingPlans, readingPlanStartDate, readingPlanStarts, completedPlanDays, dailyVerseListUrl, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory, books, status: "ready" });
+      set({ editions, editionId, passage: findPassage(books, passage), history, bookmarks, fontScale, readingPlans, readingPlanStartDate, readingPlanStarts, readingPlanProgress, dailyVerseListUrl, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory, books, status: "ready" });
     } catch {
       if (editionId !== bundledBible.id) {
         try {
@@ -310,11 +317,14 @@ export const useReader = create<ReaderState>((set, get) => ({
     void persist(get()).catch(() => undefined);
   },
 
-  completePlanDay(key) {
-    const completedPlanDays = get().completedPlanDays.includes(key)
-      ? get().completedPlanDays.filter((entry) => entry !== key)
-      : [...get().completedPlanDays, key].slice(-500);
-    set({ completedPlanDays });
+  advanceReadingPlan(planId, chapterCount) {
+    const count = Number.isInteger(chapterCount) ? Math.max(0, chapterCount) : 0;
+    if (count === 0) return;
+    const readingPlanProgress = {
+      ...get().readingPlanProgress,
+      [planId]: (get().readingPlanProgress[planId] ?? 0) + count,
+    };
+    set({ readingPlanProgress });
     void persist(get()).catch(() => undefined);
   },
 
@@ -427,7 +437,7 @@ export const useReader = create<ReaderState>((set, get) => ({
         readingPlans: state.readingPlans,
         readingPlanStartDate: state.readingPlanStartDate,
         readingPlanStarts: state.readingPlanStarts,
-        completedPlanDays: state.completedPlanDays,
+        readingPlanProgress: state.readingPlanProgress,
         dailyVerseListUrl: state.dailyVerseListUrl,
         memorizedDailyVerses: state.memorizedDailyVerses,
         dailyVerseListIndex: state.dailyVerseListIndex,
@@ -458,7 +468,7 @@ export const useReader = create<ReaderState>((set, get) => ({
     const books = deletingCurrent ? await loadBooks(bundledBible.id) : state.books;
     const editionId = deletingCurrent ? bundledBible.id : state.editionId;
     const passage = deletingCurrent ? findPassage(books, state.passage) : state.passage;
-    const next = { editions, editionId, passage, history: state.history, bookmarks: state.bookmarks, fontScale: state.fontScale, readingPlans: state.readingPlans, readingPlanStartDate: state.readingPlanStartDate, readingPlanStarts: state.readingPlanStarts, completedPlanDays: state.completedPlanDays, dailyVerseListUrl: state.dailyVerseListUrl, memorizedDailyVerses: state.memorizedDailyVerses, dailyVerseListIndex: state.dailyVerseListIndex, dailyVerseScheduleCache: state.dailyVerseScheduleCache, searchHistory: state.searchHistory };
+    const next = { editions, editionId, passage, history: state.history, bookmarks: state.bookmarks, fontScale: state.fontScale, readingPlans: state.readingPlans, readingPlanStartDate: state.readingPlanStartDate, readingPlanStarts: state.readingPlanStarts, readingPlanProgress: state.readingPlanProgress, dailyVerseListUrl: state.dailyVerseListUrl, memorizedDailyVerses: state.memorizedDailyVerses, dailyVerseListIndex: state.dailyVerseListIndex, dailyVerseScheduleCache: state.dailyVerseScheduleCache, searchHistory: state.searchHistory };
     const bytes = await readBible(edition.id);
     await removeBible(edition.id);
     try {

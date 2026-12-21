@@ -3,6 +3,10 @@ import type { BibleDatabase } from "./platform.types";
 
 export type CrossReference = { book: number; chapter: number; verse: number; label: string };
 
+export function crossReferenceTarget(reference: CrossReference) {
+  return { book: reference.book, chapter: reference.chapter, verse: reference.verse };
+}
+
 let database: BibleDatabase | undefined;
 let opening: Promise<BibleDatabase> | undefined;
 

@@ -16,12 +16,12 @@ module.exports = {
     }],
 
 
-    versionCode: 4
+    versionCode: 21
   },
   assetBundlePatterns: ["**/*"],
   experiments: { typedRoutes: true, tsconfigPaths: true },
   icon: "./assets/firmanhidupkekal.jpg",
-  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "4" },
+  ios: { supportsTablet: true, bundleIdentifier: "com.quietversemobile.app", buildNumber: "21" },
   name: appName,
   extra: { appName },
   orientation: "portrait",
@@ -67,9 +67,10 @@ module.exports = {
   scheme: "logia-zonta",
   slug: "firman-hidup-kekal",
   userInterfaceStyle: "automatic",
-  version: "1.0.4",
+  version: "1.0.21",
   web: { bundler: "metro", output: "static", favicon: "./assets/images/favicon.png" },
   platforms: ["ios", "android", "web"],
   description:
-  "Bible Study. The Words of Eternal Life, Inspired,  inerrant, infallible, absolute truth.\nAlkitab Indonesia, Kitab Suci Literal translated from Masoretic Text and Textus Receptus."
+  "Bible Study. The Words of Eternal Life, Inspired,  inerrant, infallible, absolute truth.\nAlkitab Indonesia, Kitab Suci Literal translated from Masoretic Text and Textus Receptus.",
+  splash: { image: "./assets/images/adaptive-icon.png", resizeMode: "native" }
 };

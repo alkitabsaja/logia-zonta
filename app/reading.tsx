@@ -43,10 +43,16 @@ export default function Reading() {
   const [actionMessage, setActionMessage] = useState("");
   const [retry, setRetry] = useState(0);
   const [result, setResult] = useState<{ key: string; chapter: Chapter | null } | null>(null);
+  const readingScrollView = useRef<ScrollView>(null);
+  const paragraphMeasurements = useRef<Record<number, {
+    top?: number;
+    lines?: readonly { text: string; y: number }[];
+  }>>({});
   const pendingBookmark = useRef<Bookmark | null>(null);
   const pendingVerse = useRef<{ book: number; chapter: number; verse: number; verseEnd: number } | null>(null);
+  const pendingCrossReferenceVerse = useRef<number | null>(null);
   const handledDeepLink = useRef("");
-  const deepLinkScrollTarget = useRef("");
+  const verseScrollTarget = useRef("");
   const title = passageName(passage);
   const passageKey = edition.id + ":" + passage.book + ":" + passage.chapter;
   const chapter = result?.key === passageKey ? result.chapter : undefined;
@@ -58,8 +64,10 @@ export default function Reading() {
   const next = index >= 0 ? passages[index + 1] : undefined;
 
   useEffect(() => {
+    paragraphMeasurements.current = {};
     const bookmarkToRestore = pendingBookmark.current;
     const verseToRestore = pendingVerse.current;
+    const crossReferenceToRestore = pendingCrossReferenceVerse.current;
     if (verseToRestore?.book === passage.book && verseToRestore.chapter === passage.chapter) {
       setSelectedRange({ start: verseToRestore.verse, end: verseToRestore.verseEnd });
       pendingVerse.current = null;
@@ -72,8 +80,9 @@ export default function Reading() {
     } else {
       setSelectedRange(null);
     }
+    setCrossReferenceVerse(crossReferenceToRestore);
+    pendingCrossReferenceVerse.current = null;
     setWordSelection(null);
-    setCrossReferenceVerse(null);
     setActionMessage("");
     if (status !== "ready") return;
     let active = true;
@@ -108,7 +117,7 @@ export default function Reading() {
     const key = `${reference.book}.${reference.chapter}.${reference.verse}-${reference.verseEnd}`;
     if (handledDeepLink.current === key) return;
     handledDeepLink.current = key;
-    deepLinkScrollTarget.current = `${edition.id}:${reference.book}:${reference.chapter}:${reference.verse}`;
+    verseScrollTarget.current = `${edition.id}:${reference.book}:${reference.chapter}:${reference.verse}`;
     pendingVerse.current = reference;
     openPassage({ book: reference.book, chapter: reference.chapter });
     if (passage.book === reference.book && passage.chapter === reference.chapter) {
@@ -118,9 +127,15 @@ export default function Reading() {
   }, [linkedBook, linkedChapter, linkedVerse, linkedVerseEnd, openPassage, passage.book, passage.chapter, status]);
 
   useEffect(() => {
-    if (Platform.OS !== "web" || !chapter || !selectedRange) return;
+    if (!chapter || !selectedRange) return;
     const targetKey = `${passageKey}:${selectedRange.start}`;
-    if (deepLinkScrollTarget.current !== targetKey) return;
+    if (verseScrollTarget.current !== targetKey) return;
+    if (Platform.OS !== "web") {
+      chapter.paragraphs.forEach((paragraph, paragraphIndex) =>
+        scrollNativeVerseIntoView(paragraph, paragraphIndex),
+      );
+      return;
+    }
     const documentRef = (globalThis as typeof globalThis & { document?: Document }).document;
     const element = documentRef?.querySelector<HTMLElement>(`[data-verse-number="${selectedRange.start}"]`);
     if (!element) return;
@@ -138,8 +153,59 @@ export default function Reading() {
     } else {
       element.scrollIntoView({ block: "center", behavior: "auto" });
     }
-    deepLinkScrollTarget.current = "";
+    verseScrollTarget.current = "";
   }, [chapter, edition.id, passageKey, selectedRange]);
+
+  function openCrossReference(reference: { book: number; chapter: number; verse: number }) {
+    const target = { book: reference.book, chapter: reference.chapter };
+    pendingVerse.current = { ...target, verse: reference.verse, verseEnd: reference.verse };
+    pendingCrossReferenceVerse.current = reference.verse;
+    verseScrollTarget.current = `${edition.id}:${reference.book}:${reference.chapter}:${reference.verse}`;
+    setWordSelection(null);
+    if (target.book === passage.book && target.chapter === passage.chapter) {
+      setSelectedRange({ start: reference.verse, end: reference.verse });
+      setCrossReferenceVerse(reference.verse);
+      pendingVerse.current = null;
+      pendingCrossReferenceVerse.current = null;
+      return;
+    }
+    openPassage(target);
+  }
+
+  function scrollNativeVerseIntoView(
+    paragraph: Chapter["paragraphs"][number],
+    paragraphIndex: number,
+    lines?: readonly { text: string; y: number }[],
+  ) {
+    if (Platform.OS === "web" || !selectedRange) return;
+    const measurement = paragraphMeasurements.current[paragraphIndex] ?? {};
+    if (lines) measurement.lines = lines;
+    paragraphMeasurements.current[paragraphIndex] = measurement;
+    const targetKey = `${passageKey}:${selectedRange.start}`;
+    if (verseScrollTarget.current !== targetKey) return;
+    const measuredLines = measurement.lines;
+    const paragraphTop = measurement.top;
+    if (!measuredLines || paragraphTop === undefined) return;
+    const targetPartIndex = paragraph.findIndex((part) => part.number === selectedRange.start);
+    if (targetPartIndex < 0) return;
+    const targetOffset = paragraph.slice(0, targetPartIndex).reduce(
+      (offset, part, index) =>
+        offset + (index > 0 ? 1 : 0) + (part.showNumber ? String(part.number).length + 1 : 0) + part.text.length,
+      0,
+    );
+    let lineOffset = 0;
+    const targetLine = measuredLines.find((line, index) => {
+      const isTargetLine = targetOffset < lineOffset + line.text.length || index === measuredLines.length - 1;
+      lineOffset += line.text.length;
+      return isTargetLine;
+    });
+    if (!targetLine) return;
+    readingScrollView.current?.scrollTo({
+      y: Math.max(0, paragraphTop + targetLine.y - 24),
+      animated: true,
+    });
+    verseScrollTarget.current = "";
+  }
 
   function selectVerse(number: number) {
     setActionMessage("");
@@ -296,6 +362,7 @@ export default function Reading() {
         </View>
       ) : (
         <ScrollView
+          ref={readingScrollView}
           key={passageKey}
           className="flex-1"
           contentContainerClassName="gap-4 px-7 pb-8 pt-5"
@@ -320,6 +387,15 @@ export default function Reading() {
                 edition.rightToLeft ? styles.rightToLeft : undefined,
                 { fontSize: 19 * fontScale, lineHeight: 30 * fontScale },
               ]}
+              onLayout={(event) => {
+                const measurement = paragraphMeasurements.current[paragraphIndex] ?? {};
+                measurement.top = event.nativeEvent.layout.y;
+                paragraphMeasurements.current[paragraphIndex] = measurement;
+                scrollNativeVerseIntoView(paragraph, paragraphIndex);
+              }}
+              onTextLayout={(event) =>
+                scrollNativeVerseIntoView(paragraph, paragraphIndex, event.nativeEvent.lines)
+              }
             >
               {paragraph.map((verse, partIndex) => (
                 <InlineVerse
@@ -363,7 +439,7 @@ export default function Reading() {
               : { ...passage, verse: crossReferenceVerse }
           }
           books={books}
-          onOpenPassage={openPassage}
+          onOpenPassage={openCrossReference}
           onCloseCrossReference={() => {
             setCrossReferenceVerse(null);
             setSelectedRange(null);

@@ -136,7 +136,7 @@ export async function readBible(id: string): Promise<Uint8Array> {
 }
 
 export async function saveBible(id: string, bytes: Uint8Array) {
-  await withBibleStore("readwrite", (store) => store.add(bytes, id));
+  await withBibleStore("readwrite", (store) => store.put(bytes, id));
 }
 
 export async function removeBible(id: string) {
@@ -149,6 +149,14 @@ export async function readPreferences() {
 
 export async function savePreferences(value: string) {
   globalThis.localStorage.setItem(preferencesKey, value);
+}
+
+export async function readModuleRevision(id: string) {
+  return globalThis.localStorage.getItem("quiet-verse-module-revision:" + id);
+}
+
+export async function saveModuleRevision(id: string, revision: string) {
+  globalThis.localStorage.setItem("quiet-verse-module-revision:" + id, revision);
 }
 
 export async function copyText(text: string) {

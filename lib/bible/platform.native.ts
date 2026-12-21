@@ -92,6 +92,7 @@ export async function readBible(id: string): Promise<Uint8Array> {
 export async function saveBible(id: string, bytes: Uint8Array) {
   directory().create({ idempotent: true, intermediates: true });
   const file = new File(directory(), id + ".sqlite");
+  if (file.exists) file.delete();
   file.create();
   try {
     file.write(bytes);
@@ -116,6 +117,18 @@ export async function savePreferences(value: string) {
   const file = new File(directory(), "reader.json");
   if (!file.exists) file.create();
   file.write(value);
+}
+
+export async function readModuleRevision(id: string) {
+  const file = new File(directory(), id + ".revision");
+  return file.exists ? file.text() : null;
+}
+
+export async function saveModuleRevision(id: string, revision: string) {
+  directory().create({ idempotent: true, intermediates: true });
+  const file = new File(directory(), id + ".revision");
+  if (!file.exists) file.create();
+  file.write(revision);
 }
 
 export async function copyText(text: string) {

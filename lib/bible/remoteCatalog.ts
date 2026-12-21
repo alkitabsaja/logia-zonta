@@ -2,6 +2,11 @@ import { maxBibleBytes } from "./platform.types";
 import type { PickedBible } from "./platform.types";
 
 export type RemoteBible = { name: string; url: string };
+export const strongDictionaryUrl = "https://raw.githubusercontent.com/dennyhalim/interlinear-bible/main/exported/id_strong.dct.mybible.zip";
+export const tskeModuleUrl = "https://raw.githubusercontent.com/dennyhalim/interlinear-bible/main/sources/tske.cmt.mybible.zip";
+export const bundledStrongDictionaryRevision = "d1cabe0c1b2a2363a15fea3b1f95c7f6bd709983";
+export const bundledTskeRevision = "69f81e1844d45ee40d0434b4d84c92e4f1fe3c67";
+
 
 function githubContentsApiUrl(rawUrl: string) {
   const parsed = new URL(rawUrl);
@@ -19,6 +24,20 @@ async function githubFileRevision(url: string) {
   if (!response.ok) throw new Error("The Bible version could not be checked.");
   const metadata = (await response.json()) as { sha?: unknown };
   return typeof metadata.sha === "string" ? metadata.sha : null;
+}
+
+export async function remoteFileRevision(url: string) {
+  return githubFileRevision(url);
+}
+
+export async function downloadRemoteModule(url: string) {
+  let response: Response;
+  try {
+    response = await fetch(url);
+  } catch {
+    throw new Error("The module could not be downloaded. Check your connection and try again.");
+  }
+  return readResponse(response);
 }
 
 function validUrl(value: unknown): value is string {

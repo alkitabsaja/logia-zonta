@@ -34,7 +34,7 @@ export function StudyPanel({
   hasTags: boolean;
   crossReference: (Passage & { verse: number }) | null;
   books: import("@/lib/bible/mySword").Book[];
-  onOpenPassage: (passage: Passage) => void;
+  onOpenPassage: (passage: Passage & { verse: number }) => void;
   onCloseCrossReference: () => void;
   onCloseWord: () => void;
 }) {
