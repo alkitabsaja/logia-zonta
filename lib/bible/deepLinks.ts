@@ -34,3 +34,9 @@ export function parseIncomingVerseLink(path: string): VerseReference | null {
   if (hashIndex < 0) return null;
   return parseVerseDeepLink(path.slice(hashIndex + 1));
 }
+
+export function readerRouteFromIncomingLink(path: string) {
+  const verse = parseIncomingVerseLink(path);
+  if (!verse) return null;
+  return `/reading?book=${verse.book}&chapter=${verse.chapter}&verse=${verse.verse}&verseEnd=${verse.verseEnd}`;
+}

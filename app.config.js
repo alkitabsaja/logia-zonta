@@ -26,6 +26,15 @@ module.exports = {
   extra: { appName },
   orientation: "portrait",
   plugins: [
+  [
+  "expo-build-properties",
+  {
+    android: {
+      enableMinifyInReleaseBuilds: true,
+      enableShrinkResourcesInReleaseBuilds: true
+    }
+  }],
+
   "expo-font",
   "expo-asset",
   "expo-video",

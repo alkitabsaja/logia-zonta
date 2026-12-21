@@ -46,6 +46,7 @@ export default function Reading() {
   const pendingBookmark = useRef<Bookmark | null>(null);
   const pendingVerse = useRef<{ book: number; chapter: number; verse: number; verseEnd: number } | null>(null);
   const handledDeepLink = useRef("");
+  const deepLinkScrollTarget = useRef("");
   const title = passageName(passage);
   const passageKey = edition.id + ":" + passage.book + ":" + passage.chapter;
   const chapter = result?.key === passageKey ? result.chapter : undefined;
@@ -107,6 +108,7 @@ export default function Reading() {
     const key = `${reference.book}.${reference.chapter}.${reference.verse}-${reference.verseEnd}`;
     if (handledDeepLink.current === key) return;
     handledDeepLink.current = key;
+    deepLinkScrollTarget.current = `${edition.id}:${reference.book}:${reference.chapter}:${reference.verse}`;
     pendingVerse.current = reference;
     openPassage({ book: reference.book, chapter: reference.chapter });
     if (passage.book === reference.book && passage.chapter === reference.chapter) {
@@ -114,6 +116,30 @@ export default function Reading() {
       pendingVerse.current = null;
     }
   }, [linkedBook, linkedChapter, linkedVerse, linkedVerseEnd, openPassage, passage.book, passage.chapter, status]);
+
+  useEffect(() => {
+    if (Platform.OS !== "web" || !chapter || !selectedRange) return;
+    const targetKey = `${passageKey}:${selectedRange.start}`;
+    if (deepLinkScrollTarget.current !== targetKey) return;
+    const documentRef = (globalThis as typeof globalThis & { document?: Document }).document;
+    const element = documentRef?.querySelector<HTMLElement>(`[data-verse-number="${selectedRange.start}"]`);
+    if (!element) return;
+    let scrollContainer = element.parentElement;
+    while (scrollContainer && documentRef) {
+      const canScroll = scrollContainer.scrollHeight > scrollContainer.clientHeight;
+      const overflowY = documentRef.defaultView?.getComputedStyle(scrollContainer).overflowY;
+      if (canScroll && (overflowY === "auto" || overflowY === "scroll")) break;
+      scrollContainer = scrollContainer.parentElement;
+    }
+    if (scrollContainer && documentRef) {
+      const verseTop = element.getBoundingClientRect().top;
+      const containerTop = scrollContainer.getBoundingClientRect().top;
+      scrollContainer.scrollTop += verseTop - containerTop - 28;
+    } else {
+      element.scrollIntoView({ block: "center", behavior: "auto" });
+    }
+    deepLinkScrollTarget.current = "";
+  }, [chapter, edition.id, passageKey, selectedRange]);
 
   function selectVerse(number: number) {
     setActionMessage("");

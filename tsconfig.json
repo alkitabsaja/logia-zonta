@@ -5,8 +5,12 @@
     "jsx": "react-jsx",
     "allowJs": true,
     "paths": {
-      "@/*": ["./*"],
-      "~/*": ["./*"]
+      "@/*": [
+        "./*"
+      ],
+      "~/*": [
+        "./*"
+      ]
     }
   },
   "include": [
@@ -17,5 +21,14 @@
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
     "nativewind-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "babel.config.js",
+    "metro.config.js",
+    "jest.config.js",
+    "android",
+    "ios",
+    "@draftbit/push-notifications"
   ]
 }

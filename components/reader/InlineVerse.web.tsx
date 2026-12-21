@@ -17,6 +17,7 @@ export function InlineVerse({
     <>
       {spaced ? " " : ""}
       <span
+        data-verse-number={verse.number > 0 ? verse.number : undefined}
         role={selectable ? "button" : undefined}
         tabIndex={selectable ? 0 : undefined}
         aria-label={selectable ? reference + ". " + verse.text : undefined}
