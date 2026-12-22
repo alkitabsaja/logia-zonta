@@ -13,7 +13,6 @@ import {
   type Passage,
 } from "./mySword";
 import type { PickedBible } from "./platform.types";
-import type { VerseReference } from "./deepLinks";
 import { DEFAULT_READING_PLAN_IDS, localDateKey } from "./readingPlans";
 import {
   pickBible,
@@ -55,11 +54,8 @@ type ReaderState = Preferences & {
   books: Book[];
   status: "loading" | "ready" | "error";
   message: string;
-  verseTarget: { reference: VerseReference; request: number } | null;
   initialize: () => Promise<void>;
   openPassage: (passage: Passage, recordHistory?: boolean) => void;
-  openVerse: (reference: VerseReference, recordHistory?: boolean) => void;
-  clearVerseTarget: (request: number) => void;
   setFontScale: (fontScale: number) => void;
   setReadingPlans: (readingPlans: string[]) => void;
   advanceReadingPlan: (planId: string, chapterCount: number) => void;
@@ -97,7 +93,6 @@ export const MIN_READER_FONT_SCALE = 0.8;
 export const MAX_READER_FONT_SCALE = 1.6;
 
 let preferenceWrites: Promise<unknown> = Promise.resolve();
-let verseTargetRequest = 0;
 let pendingImport: { edition: Edition; bytes: Uint8Array } | undefined;
 
 function normalizeFileName(name: string) {
@@ -165,7 +160,6 @@ export const useReader = create<ReaderState>((set, get) => ({
   books: [],
   status: "loading",
   message: "",
-  verseTarget: null,
 
   async initialize() {
     set({ status: "loading", message: "" });
@@ -372,18 +366,6 @@ export const useReader = create<ReaderState>((set, get) => ({
       : get().history;
     set({ passage, history, message: "" });
     void persist(get()).catch(() => undefined);
-  },
-
-  openVerse(reference, recordHistory = false) {
-    const passage = { book: reference.book, chapter: reference.chapter };
-    if (!hasPassage(get().books, passage)) return;
-    get().openPassage(passage, recordHistory);
-    verseTargetRequest += 1;
-    set({ verseTarget: { reference, request: verseTargetRequest } });
-  },
-
-  clearVerseTarget(request) {
-    if (get().verseTarget?.request === request) set({ verseTarget: null });
   },
 
   saveBookmark(bookmark) {

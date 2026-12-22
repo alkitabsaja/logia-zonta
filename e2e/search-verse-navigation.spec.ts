@@ -16,4 +16,6 @@ test("opening a search result selects and scrolls to its verse", async ({ page }
   const targetVerse = page.getByRole("button", { name: new RegExp(`^${reference.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.`) });
   await expect(targetVerse).toBeVisible();
   await expect(targetVerse).toBeInViewport();
+  await page.waitForTimeout(300);
+  await expect(targetVerse).toHaveAttribute("aria-pressed", "true");
 });

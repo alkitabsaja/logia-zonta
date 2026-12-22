@@ -13,6 +13,7 @@ import {
   type VerseSearchScope,
 } from "@/lib/bible/mySword";
 import { currentEdition, useReader } from "@/lib/bible/readerStore";
+import { readerHrefForVerse } from "@/lib/bible/deepLinks";
 import { useTheme } from "@/theming/ThemeProvider";
 
 const scopes: { id: VerseSearchScope; label: string }[] = [
@@ -28,7 +29,7 @@ export default function Search() {
   const { theme } = useTheme();
   const edition = useReader(currentEdition);
   const passage = useReader((state) => state.passage);
-  const openVerse = useReader((state) => state.openVerse);
+  const openPassage = useReader((state) => state.openPassage);
   const searchHistory = useReader((state) => state.searchHistory);
   const addSearchHistory = useReader((state) => state.addSearchHistory);
   const [scope, setScope] = useState<VerseSearchScope>("all");
@@ -76,13 +77,13 @@ export default function Search() {
   }
 
   function openResult(result: VerseSearchResult) {
-    openVerse({
+    openPassage({ book: result.book, chapter: result.chapter }, true);
+    router.push(readerHrefForVerse({
       book: result.book,
       chapter: result.chapter,
       verse: result.verse,
       verseEnd: result.verse,
-    }, true);
-    router.push("/reading");
+    }));
   }
 
   function renderHighlightedText(text: string) {
