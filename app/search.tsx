@@ -13,6 +13,7 @@ import {
   type VerseSearchScope,
 } from "@/lib/bible/mySword";
 import { currentEdition, useReader } from "@/lib/bible/readerStore";
+import { readerHrefForVerse } from "@/lib/bible/deepLinks";
 import { useTheme } from "@/theming/ThemeProvider";
 
 const scopes: { id: VerseSearchScope; label: string }[] = [
@@ -31,7 +32,7 @@ export default function Search() {
   const openPassage = useReader((state) => state.openPassage);
   const searchHistory = useReader((state) => state.searchHistory);
   const addSearchHistory = useReader((state) => state.addSearchHistory);
-  const [scope, setScope] = useState<VerseSearchScope>("chapter");
+  const [scope, setScope] = useState<VerseSearchScope>("all");
   const [mode, setMode] = useState<VerseSearchMode>("all-words");
   const [wholeWord, setWholeWord] = useState(false);
   const [query, setQuery] = useState("");
@@ -77,7 +78,28 @@ export default function Search() {
 
   function openResult(result: VerseSearchResult) {
     openPassage({ book: result.book, chapter: result.chapter }, true);
-    router.push("/reading");
+    router.push(readerHrefForVerse({
+      book: result.book,
+      chapter: result.chapter,
+      verse: result.verse,
+      verseEnd: result.verse,
+    }));
+  }
+
+  function renderHighlightedText(text: string) {
+    const terms = (mode === "phrase" ? [submittedQuery] : submittedQuery.split(/\s+/))
+      .map((term) => term.trim())
+      .filter(Boolean)
+      .sort((left, right) => right.length - left.length);
+    if (!terms.length) return text;
+    const escapedTerms = terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const matcher = new RegExp(`(${escapedTerms.join("|")})`, "gi");
+    const highlight = { backgroundColor: theme.colors.secondary };
+    return text.split(matcher).map((part, index) =>
+      terms.some((term) => part.toLocaleLowerCase() === term.toLocaleLowerCase())
+        ? <Text key={`${index}:${part}`} style={highlight}>{part}</Text>
+        : part,
+    );
   }
 
   return (
@@ -165,7 +187,7 @@ export default function Search() {
             <Text className="mb-1 text-button text-primary">
               {passageName(result)}:{result.verse}
             </Text>
-            <Text className="text-body leading-6 text-foreground">{result.text}</Text>
+            <Text className="text-body leading-6 text-foreground">{renderHighlightedText(result.text)}</Text>
           </Pressable>
         )}
       /> : <ScrollView className="flex-1" contentContainerClassName="gap-2 px-6 pb-8">

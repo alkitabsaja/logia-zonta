@@ -11,6 +11,13 @@ const osisBooks = [
 
 export type VerseReference = Passage & { verse: number; verseEnd: number };
 
+let readerLinkSequence = 0;
+
+function nextReaderLinkRequest() {
+  readerLinkSequence += 1;
+  return `${Date.now().toString(36)}-${readerLinkSequence.toString(36)}`;
+}
+
 export function makeVerseDeepLink(reference: VerseReference) {
   const book = osisBooks[reference.book - 1];
   if (!book) return "";
@@ -38,5 +45,22 @@ export function parseIncomingVerseLink(path: string): VerseReference | null {
 export function readerRouteFromIncomingLink(path: string) {
   const verse = parseIncomingVerseLink(path);
   if (!verse) return null;
-  return `/reading?book=${verse.book}&chapter=${verse.chapter}&verse=${verse.verse}&verseEnd=${verse.verseEnd}`;
+  return readerRouteForVerse(verse);
+}
+
+export function readerRouteForVerse(verse: VerseReference) {
+  return `/reading?book=${verse.book}&chapter=${verse.chapter}&verse=${verse.verse}&verseEnd=${verse.verseEnd}&request=${nextReaderLinkRequest()}`;
+}
+
+export function readerHrefForVerse(verse: VerseReference) {
+  return {
+    pathname: "/reading" as const,
+    params: {
+      book: String(verse.book),
+      chapter: String(verse.chapter),
+      verse: String(verse.verse),
+      verseEnd: String(verse.verseEnd),
+      request: nextReaderLinkRequest(),
+    },
+  };
 }

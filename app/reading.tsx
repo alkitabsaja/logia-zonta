@@ -20,8 +20,8 @@ import { useTheme } from "@/theming/ThemeProvider";
 
 export default function Reading() {
   const router = useRouter();
-  const { mode, book: linkedBook, chapter: linkedChapter, verse: linkedVerse, verseEnd: linkedVerseEnd } =
-    useLocalSearchParams<{ mode?: string; book?: string; chapter?: string; verse?: string; verseEnd?: string }>();
+  const { mode, book: linkedBook, chapter: linkedChapter, verse: linkedVerse, verseEnd: linkedVerseEnd, request: linkedRequest } =
+    useLocalSearchParams<{ mode?: string; book?: string; chapter?: string; verse?: string; verseEnd?: string; request?: string }>();
   const studying = mode === "study";
   const { theme } = useTheme();
   const edition = useReader(currentEdition);
@@ -114,7 +114,7 @@ export default function Reading() {
       ? queryReference
       : webReference ?? parseVerseDeepLink(webHash);
     if (!reference) return;
-    const key = `${reference.book}.${reference.chapter}.${reference.verse}-${reference.verseEnd}`;
+    const key = `${reference.book}.${reference.chapter}.${reference.verse}-${reference.verseEnd}:${linkedRequest ?? "external"}`;
     if (handledDeepLink.current === key) return;
     handledDeepLink.current = key;
     verseScrollTarget.current = `${edition.id}:${reference.book}:${reference.chapter}:${reference.verse}`;
@@ -124,7 +124,7 @@ export default function Reading() {
       setSelectedRange({ start: reference.verse, end: reference.verseEnd });
       pendingVerse.current = null;
     }
-  }, [linkedBook, linkedChapter, linkedVerse, linkedVerseEnd, openPassage, passage.book, passage.chapter, status]);
+  }, [linkedBook, linkedChapter, linkedVerse, linkedVerseEnd, linkedRequest, openPassage, passage.book, passage.chapter, status]);
 
   useEffect(() => {
     if (!chapter || !selectedRange) return;

@@ -177,7 +177,7 @@ export function ReaderMenu({
               </ScrollView>
             ) : tab === "history" ? (
               history.length ? (
-                <ScrollView className="-mx-2" contentContainerClassName="gap-1 px-2 pb-3">
+                <ScrollView className="-mx-2 flex-1" contentContainerClassName="gap-1 px-2 pb-3">
                   {history.map((item) => (
                     <DrawerItem
                       key={item.book + ":" + item.chapter}
@@ -195,7 +195,7 @@ export function ReaderMenu({
                 />
               )
             ) : bookmarks.length ? (
-              <ScrollView className="-mx-2" contentContainerClassName="gap-1 px-2 pb-3">
+              <ScrollView className="-mx-2 flex-1" contentContainerClassName="gap-1 px-2 pb-3">
                 {bookmarks.map((item) => (
                   <View key={item.book + ":" + item.chapter + ":" + item.start + ":" + item.end} className="flex-row items-center">
                     <DrawerItem
