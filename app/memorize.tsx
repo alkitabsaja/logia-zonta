@@ -7,7 +7,6 @@ import { Text } from "@/components/ui/text";
 import { getScheduledVerse, parseDailyVerseLists, type DailyVerseList } from "@/lib/bible/dailyVerses";
 import { loadChapter, passageName } from "@/lib/bible/mySword";
 import { copyText } from "@/lib/bible/platform";
-import { readerHrefForVerse } from "@/lib/bible/deepLinks";
 import { useReader } from "@/lib/bible/readerStore";
 import LucideIcon from "@/lib/icons/LucideIcon";
 import { cn } from "@/lib/utils";
@@ -26,7 +25,7 @@ export default function MemorizeVerses() {
   const saveIndex = useReader((state) => state.setDailyVerseListIndex);
   const cacheSchedule = useReader((state) => state.cacheDailyVerseSchedule);
   const toggleMemorized = useReader((state) => state.completeDailyVerse);
-  const openPassage = useReader((state) => state.openPassage);
+  const openVerse = useReader((state) => state.openVerse);
   const [lists, setLists] = useState<DailyVerseList[]>(() => parseDailyVerseLists(savedIndex));
   const [listSource, setListSource] = useState("");
   const [loadingLists, setLoadingLists] = useState(!savedIndex);
@@ -175,7 +174,7 @@ export default function MemorizeVerses() {
                 <View className="mt-5 flex-row flex-wrap gap-2">
                   <Action icon={revealed ? "EyeOff" : "Eye"} label={revealed ? "Hide verse" : "Show verse"} variant="soft" onPress={() => setRevealed((value) => !value)} />
                   <Action icon="Copy" label="Copy verse" variant="outline" onPress={() => { void copyTodayVerse(); }} />
-                  <Action icon="BookOpen" label="Read in Bible" variant="outline" onPress={() => { if (scheduled) { openPassage(scheduled, true); router.replace(readerHrefForVerse(scheduled)); } }} />
+                  <Action icon="BookOpen" label="Read in Bible" variant="outline" onPress={() => { if (scheduled) { openVerse(scheduled, true); router.replace("/reading"); } }} />
                 </View>
               ) : null}
               {copyMessage ? <Text className="mt-3 text-caption text-muted-foreground">{copyMessage}</Text> : null}

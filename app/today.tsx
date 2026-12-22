@@ -7,7 +7,6 @@ import { Text } from "@/components/ui/text";
 import { getScheduledVerse, parseDailyVerseLists } from "@/lib/bible/dailyVerses";
 import { loadChapter, passageName } from "@/lib/bible/mySword";
 import { getDailyPlans } from "@/lib/bible/readingPlans";
-import { readerHrefForVerse } from "@/lib/bible/deepLinks";
 import { currentEdition, useReader } from "@/lib/bible/readerStore";
 
 const DAILY_VERSE_INDEX = "https://alkitabsaja.github.io/assets/dailyverse.list";
@@ -23,6 +22,7 @@ export default function Today() {
   const plans = useReader((state) => state.readingPlans);
   const progress = useReader((state) => state.readingPlanProgress);
   const openPassage = useReader((state) => state.openPassage);
+  const openVerse = useReader((state) => state.openVerse);
   const advanceReadingPlan = useReader((state) => state.advanceReadingPlan);
   const cacheSchedule = useReader((state) => state.cacheDailyVerseSchedule);
   const [schedule, setSchedule] = useState("");
@@ -119,7 +119,7 @@ export default function Today() {
             {verseText ? <Text className="mt-4 text-lg leading-8 text-card-foreground">“{verseText}”</Text> : null}
             {verseError ? <Text className="mt-3 text-sm leading-6 text-muted-foreground">{verseError}</Text> : null}
             {!loadingVerse && !verse && !verseError ? <Text className="text-sm leading-6 text-muted-foreground">A daily verse will appear here when a schedule is available.</Text> : null}
-            {verse ? <Action icon="BookOpen" label="Read this passage" variant="soft" className="mt-4 self-start" onPress={() => { openPassage(verse, true); router.replace(readerHrefForVerse(verse)); }} /> : null}
+            {verse ? <Action icon="BookOpen" label="Read this passage" variant="soft" className="mt-4 self-start" onPress={() => { openVerse(verse, true); router.replace("/reading"); }} /> : null}
             {!selectedUrl ? <Action icon="CalendarDays" label="Choose a verse schedule" variant="outline" className="mt-4 self-start" onPress={() => router.push("/memorize")} /> : null}
           </View>
         </View>

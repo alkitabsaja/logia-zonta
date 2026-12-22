@@ -31,6 +31,8 @@ export default function Reading() {
   const fontScale = useReader((state) => state.fontScale);
   const books = useReader((state) => state.books);
   const openPassage = useReader((state) => state.openPassage);
+  const verseTarget = useReader((state) => state.verseTarget);
+  const clearVerseTarget = useReader((state) => state.clearVerseTarget);
   const saveBookmark = useReader((state) => state.saveBookmark);
   const removeBookmark = useReader((state) => state.removeBookmark);
   const setFontScale = useReader((state) => state.setFontScale);
@@ -125,6 +127,20 @@ export default function Reading() {
       pendingVerse.current = null;
     }
   }, [linkedBook, linkedChapter, linkedVerse, linkedVerseEnd, linkedRequest, openPassage, passage.book, passage.chapter, status]);
+
+  useEffect(() => {
+    if (status !== "ready" || !verseTarget) return;
+    const { reference, request } = verseTarget;
+    verseScrollTarget.current = `${edition.id}:${reference.book}:${reference.chapter}:${reference.verse}`;
+    pendingVerse.current = reference;
+    if (passage.book === reference.book && passage.chapter === reference.chapter) {
+      setSelectedRange({ start: reference.verse, end: reference.verseEnd });
+      pendingVerse.current = null;
+    } else {
+      openPassage({ book: reference.book, chapter: reference.chapter });
+    }
+    clearVerseTarget(request);
+  }, [clearVerseTarget, edition.id, openPassage, passage.book, passage.chapter, status, verseTarget]);
 
   useEffect(() => {
     if (!chapter || !selectedRange) return;
