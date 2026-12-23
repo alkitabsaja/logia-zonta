@@ -154,7 +154,10 @@ export default function NameScramble() {
                 variant={checked ? "primary" : "outline"}
                 className="flex-1"
                 disabled={loading}
-                onPress={() => void loadRound(round.entry.code)}
+                onPress={() => {
+                  if (checked) void loadRound(round.entry.code);
+                  else setChecked(true);
+                }}
               />
             </View>
           </>
