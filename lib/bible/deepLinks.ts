@@ -49,18 +49,20 @@ export function readerRouteFromIncomingLink(path: string) {
 }
 
 export function readerRouteForVerse(verse: VerseReference) {
-  return `/reading?book=${verse.book}&chapter=${verse.chapter}&verse=${verse.verse}&verseEnd=${verse.verseEnd}&request=${nextReaderLinkRequest()}`;
+  const params = readerParamsForVerse(verse);
+  return `/reading?book=${params.book}&chapter=${params.chapter}&verse=${params.verse}&verseEnd=${params.verseEnd}&request=${params.request}`;
+}
+
+export function readerParamsForVerse(verse: VerseReference) {
+  return {
+    book: String(verse.book),
+    chapter: String(verse.chapter),
+    verse: String(verse.verse),
+    verseEnd: String(verse.verseEnd),
+    request: nextReaderLinkRequest(),
+  };
 }
 
 export function readerHrefForVerse(verse: VerseReference) {
-  return {
-    pathname: "/reading" as const,
-    params: {
-      book: String(verse.book),
-      chapter: String(verse.chapter),
-      verse: String(verse.verse),
-      verseEnd: String(verse.verseEnd),
-      request: nextReaderLinkRequest(),
-    },
-  };
+  return { pathname: "/reading" as const, params: readerParamsForVerse(verse) };
 }

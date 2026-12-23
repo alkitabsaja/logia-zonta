@@ -25,6 +25,6 @@ No account, backend, or environment variables are required.
 
 The bundled KSL module comes from the project owner’s [interlinear-bible repository](https://github.com/dennyhalim/interlinear-bible). See [the asset record](assets/bibles/SOURCES.md) for its source revision and metadata, and [MySword’s format documentation](https://www.mysword.info/modules-format) for the module format. Font licenses are in assets/fonts.
 
-Copying or sharing a selected verse includes a link such as `https://kitabsuci.alkitabiah.org/#JHN.3.16`; opening it in the web app selects that verse. Android declares the host as an App Link. For Android to verify the association and open links directly in an installed app, the host must serve the matching `/.well-known/assetlinks.json` for the published Android package and signing certificate.
+Copying or sharing a selected verse includes a link such as `https://kitabsuci.alkitabiah.org/#JHN.3.16`; opening it on the web or Android selects and scrolls to that verse. Search results, Today, Memorize, and saved verses also open their verse or range in the reader. Android declares the host as an App Link. For Android to verify the association and open links directly in an installed app, the host must serve the matching `/.well-known/assetlinks.json` for the published Android package and signing certificate.
 
 Use Draftbit Publishing to make native testing builds and submit to Google Play or the App Store.

@@ -12,3 +12,4 @@
 - Add a public privacy policy route for app store submission.
 - Add a public Terms of Service route for app store submission.
 - Generate a separate static web page for each app route.
+- Use one shared reader verse-target parameter builder for internal verse links, saved ranges, study references, and incoming links; unique request IDs prevent repeated targets from being skipped, and an already active chapter is never reopened.

@@ -15,7 +15,7 @@ import {
 } from "@/lib/bible/mySword";
 import { copyText, shareText } from "@/lib/bible/platform";
 import { currentEdition, useReader, type Bookmark } from "@/lib/bible/readerStore";
-import { makeVerseDeepLink, parseIncomingVerseLink, parseVerseDeepLink } from "@/lib/bible/deepLinks";
+import { makeVerseDeepLink, parseIncomingVerseLink, parseVerseDeepLink, readerParamsForVerse } from "@/lib/bible/deepLinks";
 import { useTheme } from "@/theming/ThemeProvider";
 
 export default function Reading() {
@@ -48,7 +48,6 @@ export default function Reading() {
     top?: number;
     lines?: readonly { text: string; y: number }[];
   }>>({});
-  const pendingBookmark = useRef<Bookmark | null>(null);
   const pendingVerse = useRef<{ book: number; chapter: number; verse: number; verseEnd: number } | null>(null);
   const pendingCrossReferenceVerse = useRef<number | null>(null);
   const handledDeepLink = useRef("");
@@ -65,18 +64,11 @@ export default function Reading() {
 
   useEffect(() => {
     paragraphMeasurements.current = {};
-    const bookmarkToRestore = pendingBookmark.current;
     const verseToRestore = pendingVerse.current;
     const crossReferenceToRestore = pendingCrossReferenceVerse.current;
     if (verseToRestore?.book === passage.book && verseToRestore.chapter === passage.chapter) {
       setSelectedRange({ start: verseToRestore.verse, end: verseToRestore.verseEnd });
       pendingVerse.current = null;
-    } else if (
-      bookmarkToRestore?.book === passage.book &&
-      bookmarkToRestore.chapter === passage.chapter
-    ) {
-      setSelectedRange({ start: bookmarkToRestore.start, end: bookmarkToRestore.end });
-      pendingBookmark.current = null;
     } else {
       setSelectedRange(null);
     }
@@ -121,6 +113,8 @@ export default function Reading() {
     pendingVerse.current = reference;
     if (passage.book === reference.book && passage.chapter === reference.chapter) {
       setSelectedRange({ start: reference.verse, end: reference.verseEnd });
+      setCrossReferenceVerse(pendingCrossReferenceVerse.current);
+      pendingCrossReferenceVerse.current = null;
       pendingVerse.current = null;
     } else {
       openPassage({ book: reference.book, chapter: reference.chapter });
@@ -158,19 +152,14 @@ export default function Reading() {
   }, [chapter, edition.id, passageKey, selectedRange]);
 
   function openCrossReference(reference: { book: number; chapter: number; verse: number }) {
-    const target = { book: reference.book, chapter: reference.chapter };
-    pendingVerse.current = { ...target, verse: reference.verse, verseEnd: reference.verse };
     pendingCrossReferenceVerse.current = reference.verse;
-    verseScrollTarget.current = `${edition.id}:${reference.book}:${reference.chapter}:${reference.verse}`;
     setWordSelection(null);
-    if (target.book === passage.book && target.chapter === passage.chapter) {
-      setSelectedRange({ start: reference.verse, end: reference.verse });
-      setCrossReferenceVerse(reference.verse);
-      pendingVerse.current = null;
-      pendingCrossReferenceVerse.current = null;
-      return;
-    }
-    openPassage(target);
+    router.setParams(readerParamsForVerse({
+      book: reference.book,
+      chapter: reference.chapter,
+      verse: reference.verse,
+      verseEnd: reference.verse,
+    }));
   }
 
   function scrollNativeVerseIntoView(
@@ -268,13 +257,12 @@ export default function Reading() {
   }
 
   function openBookmark(bookmark: Bookmark) {
-    if (bookmark.book === passage.book && bookmark.chapter === passage.chapter) {
-      pendingBookmark.current = null;
-      setSelectedRange({ start: bookmark.start, end: bookmark.end });
-      return;
-    }
-    pendingBookmark.current = bookmark;
-    openPassage({ book: bookmark.book, chapter: bookmark.chapter });
+    router.setParams(readerParamsForVerse({
+      book: bookmark.book,
+      chapter: bookmark.chapter,
+      verse: bookmark.start,
+      verseEnd: bookmark.end,
+    }));
   }
 
   const hasTags = useMemo(
