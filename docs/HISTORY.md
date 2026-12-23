@@ -19,3 +19,5 @@
 - Add Find reference with verse choices drawn from the selected daily verse list.
 - Add an offline Who is? multiple-choice game using curated Bible character clue data from alkitabsaja.github.io.
 - Add offline Name scramble using Indonesian name spellings from Strong dictionary entries.
+- Make correct, incorrect, and revealed results more visible across all Bible games with shared feedback styling.
+- Add a chapter-count quiz covering the fixed 66-book canon.

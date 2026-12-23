@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 
 import { Action, Masthead, ReaderScreen } from "@/components/reader/ReaderUI";
+import { GameFeedback } from "@/components/reader/GameFeedback";
 import { Text } from "@/components/ui/text";
 import { getAllScheduledVerses, getDailyVerseCount, parseDailyVerseLists, type DailyVerseReference } from "@/lib/bible/dailyVerses";
 import { loadChapter, passageName } from "@/lib/bible/mySword";
@@ -222,8 +223,7 @@ export default function VerseScramble() {
             </View>
 
             {feedback === "correct" || feedback === "give-up" ? (
-              <View className="gap-2 rounded-xl border border-border bg-card p-4">
-                <Text className="text-base text-foreground">{feedback === "correct" ? "That’s right!" : "The verse in order:"}</Text>
+              <GameFeedback tone={feedback === "correct" ? "success" : "reveal"} title={feedback === "correct" ? "Correct!" : "Verse revealed"}>
                 <Text className="text-base leading-7 text-card-foreground">“{challenge.text}”</Text>
                 <Text className="text-sm text-muted-foreground">
                   {passageName(challenge.reference)}:{challenge.reference.verse}
@@ -239,12 +239,12 @@ export default function VerseScramble() {
                     router.push(readerHrefForVerse(challenge.reference));
                   }}
                 />
-              </View>
+              </GameFeedback>
             ) : null}
             {feedback === "try-again" ? (
-              <Text accessibilityLiveRegion="polite" className="text-sm text-muted-foreground">
-                Not quite. Tap words in your answer to move them back, then try again.
-              </Text>
+              <GameFeedback tone="error" title="Not quite">
+                <Text className="text-sm text-foreground">Tap words in your answer to move them back, then try again.</Text>
+              </GameFeedback>
             ) : null}
 
             <View className="flex-row flex-wrap gap-2">

@@ -61,6 +61,7 @@ type ReaderMenuProps = {
   onFindReference: () => void;
   onWhoIs: () => void;
   onNameScramble: () => void;
+  onChapterCount: () => void;
 };
 
 type DrawerTab = "menu" | "history" | "bookmarks" | "games";
@@ -89,6 +90,7 @@ export function ReaderMenu({
   onFindReference,
   onWhoIs,
   onNameScramble,
+  onChapterCount,
 }: ReaderMenuProps) {
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
@@ -202,6 +204,7 @@ export function ReaderMenu({
                 <DrawerItem icon="SearchCheck" label="Find reference" detail="Match a verse to its location" onPress={() => run(onFindReference)} />
                 <DrawerItem icon="CircleQuestionMark" label="Who is?" detail="Guess the Bible person from a clue" onPress={() => run(onWhoIs)} />
                 <DrawerItem icon="Shuffle" label="Name scramble" detail="Unscramble an Indonesian Bible name" onPress={() => run(onNameScramble)} />
+                <DrawerItem icon="Hash" label="Chapter count" detail="Guess a book’s chapter count" onPress={() => run(onChapterCount)} />
               </View>
             ) : tab === "history" ? (
               history.length ? (

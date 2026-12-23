@@ -13,6 +13,8 @@ Quiet Verse is a small Bible reader for Android and iPhone. The bundled Kitab Su
 - Find reference shows a random playable verse from the selected daily list and asks readers to choose its reference.
 - Who is? is an offline multiple-choice game with Bible character clues, names, and references from the alkitabsaja NT names list. Ambiguous shared-name entries and the place entry for Ephraim are omitted.
 - Name scramble is an offline letter-tile game that uses Indonesian name spellings from the bundled Strong dictionary when available, with the NT names list as a fallback.
+- Game results use bold, high-contrast feedback panels, with answer choices highlighted after a correct response.
+- Chapter count is an offline game that asks how many chapters each book has, using the fixed 66-book canon and its standard chapter counts.
 - The reader uses the source file’s paragraph breaks and hides study annotations. The bundled KSL retains its original Strong’s tags.
 - Native builds use Expo SQLite and the app’s local documents directory. The web preview uses SQLite in WebAssembly and browser storage. The browser can read the bundled edition after loading the app and its assets.
 - The Linen and Ink theme uses bundled PT Serif and DM Sans fonts and follows the system’s light or dark appearance.

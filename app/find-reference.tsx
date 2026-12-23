@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 
 import { Action, Masthead, ReaderScreen } from "@/components/reader/ReaderUI";
+import { GameFeedback } from "@/components/reader/GameFeedback";
 import { Text } from "@/components/ui/text";
 import { getAllScheduledVerses, getDailyVerseCount, parseDailyVerseLists, type DailyVerseReference } from "@/lib/bible/dailyVerses";
 import { loadChapter, passageName } from "@/lib/bible/mySword";
@@ -187,12 +188,6 @@ export default function FindReference() {
                 {listCount} verses in this list{pool.length < listCount ? ` · ${pool.length} available in this Bible` : ""}
               </Text>
               <Text className="mt-3 text-lg leading-8 text-card-foreground">“{challenge.text}”</Text>
-              {correct ? (
-                <View className="mt-3 flex-row items-center gap-2">
-                  <Text className="text-sm text-success">Correct reference:</Text>
-                  <Text className="text-sm text-card-foreground">{referenceLabel(challenge.reference)}</Text>
-                </View>
-              ) : null}
             </View>
 
             <View className="gap-2">
@@ -212,20 +207,27 @@ export default function FindReference() {
                     }}
                     className={`min-h-12 flex-row items-center rounded-lg border px-4 ${
                       correct && isCorrect
-                        ? "border-success bg-success/10"
+                        ? "border-2 border-success bg-success/10"
                         : selected
                           ? "border-primary bg-secondary"
                           : "border-border bg-card"
                     }`}
                   >
-                    <Text className="flex-1 text-base text-card-foreground">{referenceLabel(option)}</Text>
-                    {correct && isCorrect ? <Text className="text-sm text-success">Correct</Text> : null}
+                    <Text className={`flex-1 text-base text-card-foreground ${correct && isCorrect ? "font-bold" : ""}`}>{referenceLabel(option)}</Text>
+                    {correct && isCorrect ? <Text className="text-sm font-bold text-success">Correct</Text> : null}
                   </Pressable>
                 );
               })}
             </View>
+            {correct ? (
+              <GameFeedback tone="success" title="Correct reference">
+                <Text className="text-base font-semibold text-foreground">{referenceLabel(challenge.reference)}</Text>
+              </GameFeedback>
+            ) : null}
             {answerFeedback === "try-again" ? (
-              <Text accessibilityLiveRegion="polite" className="text-sm text-muted-foreground">Not quite. Try another reference.</Text>
+              <GameFeedback tone="error" title="Not quite">
+                <Text className="text-sm text-foreground">Try another reference.</Text>
+              </GameFeedback>
             ) : null}
 
             <View className="flex-row gap-3">

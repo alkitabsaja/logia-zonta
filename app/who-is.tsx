@@ -3,6 +3,7 @@ import { Pressable, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 
 import { Action, Masthead, ReaderScreen } from "@/components/reader/ReaderUI";
+import { GameFeedback } from "@/components/reader/GameFeedback";
 import { Text } from "@/components/ui/text";
 import names from "@/lib/bible/whoIsData.json";
 
@@ -53,11 +54,6 @@ export default function WhoIs() {
         <View className="rounded-xl border border-border bg-card p-4">
           <Text className="text-caption text-muted-foreground">Bible character clue</Text>
           <Text className="mt-3 text-lg leading-8 text-card-foreground">{round.answer.clue}</Text>
-          {checked ? (
-            <Text className="mt-3 text-sm text-muted-foreground">
-              {round.answer.references}{correct ? " · Correct!" : ` · Answer: ${round.answer.name}`}
-            </Text>
-          ) : null}
         </View>
 
         <View className="gap-2">
@@ -71,18 +67,19 @@ export default function WhoIs() {
                 accessibilityState={{ selected: isSelected }}
                 disabled={checked}
                 onPress={() => setSelected(option.code)}
-                className={`min-h-12 flex-row items-center rounded-lg border px-4 ${checked && isAnswer ? "border-success bg-success/10" : isSelected ? "border-primary bg-secondary" : "border-border bg-card"}`}
+                className={`min-h-12 flex-row items-center rounded-lg border px-4 ${checked && isAnswer ? "border-2 border-success bg-success/10" : isSelected ? "border-primary bg-secondary" : "border-border bg-card"}`}
               >
-                <Text className="flex-1 text-base text-card-foreground">{option.name}</Text>
-                {checked && isAnswer ? <Text className="text-sm text-success">Answer</Text> : null}
+                <Text className={`flex-1 text-base text-card-foreground ${checked && isAnswer ? "font-bold" : ""}`}>{option.name}</Text>
+                {checked && isAnswer ? <Text className="text-sm font-bold text-success">Answer</Text> : null}
               </Pressable>
             );
           })}
         </View>
-        {checked && !correct ? (
-          <Text accessibilityLiveRegion="polite" className="text-sm text-muted-foreground">
-            {selected ? "Not quite. The answer is shown above." : "The answer is shown above."}
-          </Text>
+        {checked ? (
+          <GameFeedback tone={correct ? "success" : "reveal"} title={correct ? "Correct!" : selected ? "Not quite" : "Answer revealed"}>
+            <Text className="text-base font-semibold text-foreground">{round.answer.name}</Text>
+            <Text className="text-sm text-foreground">{round.answer.references}</Text>
+          </GameFeedback>
         ) : null}
         <View className="flex-row gap-3">
           {!checked ? (

@@ -301,6 +301,7 @@ export default function Reading() {
           onFindReference={() => router.push("/find-reference")}
           onWhoIs={() => router.push("/who-is")}
           onNameScramble={() => router.push("/name-scramble")}
+          onChapterCount={() => router.push("/chapter-count")}
           onStudyMode={() => {
             setSelectedRange(null);
             setWordSelection(null);

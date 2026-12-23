@@ -150,6 +150,7 @@ function RootContent() {
           <Stack.Screen name="find-reference" options={{ title: "Find reference" }} />
           <Stack.Screen name="who-is" options={{ title: "Who is?" }} />
           <Stack.Screen name="name-scramble" options={{ title: "Name scramble" }} />
+          <Stack.Screen name="chapter-count" options={{ title: "Chapter count" }} />
           <Stack.Screen name="privacy-policy" options={{ title: "Privacy policy" }} />
           <Stack.Screen name="terms-of-service" options={{ title: "Terms of Service" }} />
         </Stack>

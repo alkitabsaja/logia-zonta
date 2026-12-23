@@ -3,6 +3,7 @@ import { Animated, PanResponder, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 
 import { Action, Masthead, ReaderScreen } from "@/components/reader/ReaderUI";
+import { GameFeedback } from "@/components/reader/GameFeedback";
 import { Text } from "@/components/ui/text";
 import LucideIcon from "@/lib/icons/LucideIcon";
 import { canonicalBookNames } from "@/lib/bible/mySword";
@@ -183,9 +184,14 @@ export default function BookOrder() {
         </View>
 
         {result ? (
-          <Text accessibilityLiveRegion="polite" className="text-base text-foreground">
-            {result === "correct" ? "That’s right! The books are in canonical order." : "Not quite yet. Keep rearranging and try again."}
-          </Text>
+          <GameFeedback
+            tone={result === "correct" ? "success" : "error"}
+            title={result === "correct" ? "Correct!" : "Not quite yet"}
+          >
+            <Text className="text-base text-foreground">
+              {result === "correct" ? "The books are in canonical order." : "Keep rearranging and try again."}
+            </Text>
+          </GameFeedback>
         ) : null}
         <View className="flex-row gap-3">
           <Action label="Check order" variant="primary" className="flex-1" onPress={checkOrder} />

@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 
 import { Action, Masthead, ReaderScreen } from "@/components/reader/ReaderUI";
+import { GameFeedback } from "@/components/reader/GameFeedback";
 import { Text } from "@/components/ui/text";
 import names from "@/lib/bible/whoIsData.json";
 import { lookupTranslatedName, prepareDictionary } from "@/lib/bible/strongDictionary";
@@ -105,11 +106,6 @@ export default function NameScramble() {
             <View className="rounded-xl border border-border bg-card p-4">
               <Text className="text-caption text-muted-foreground">Who is this?</Text>
               <Text className="mt-3 text-lg leading-8 text-card-foreground">{round.entry.clue}</Text>
-              {checked ? (
-                <Text className="mt-3 text-sm text-muted-foreground">
-                  {round.entry.references} · {correct ? "Correct!" : `Answer: ${round.answer}`}
-                </Text>
-              ) : null}
             </View>
 
             <Text className="text-sm text-muted-foreground">Your answer · tap a letter to remove it</Text>
@@ -142,7 +138,12 @@ export default function NameScramble() {
                 </Pressable>
               ))}
             </View>
-            {checked && !correct ? <Text accessibilityLiveRegion="polite" className="text-sm text-muted-foreground">Not quite. The answer is shown above.</Text> : null}
+            {checked ? (
+              <GameFeedback tone={correct ? "success" : "reveal"} title={correct ? "Correct!" : "Answer revealed"}>
+                <Text className="text-base font-semibold text-foreground">{round.answer}</Text>
+                <Text className="text-sm text-foreground">{round.entry.references}</Text>
+              </GameFeedback>
+            ) : null}
 
             <View className="flex-row gap-3">
               {!checked ? (
