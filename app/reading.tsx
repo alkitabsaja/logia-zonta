@@ -295,6 +295,12 @@ export default function Reading() {
           onReadingPlans={() => router.push("/plans")}
           onMemorize={() => router.push("/memorize")}
           onToday={() => router.push("/today")}
+          onBookOrder={() => router.push("/book-order")}
+          onVerseScramble={() => router.push("/verse-scramble")}
+          onVerseCompletion={() => router.push("/verse-completion")}
+          onFindReference={() => router.push("/find-reference")}
+          onWhoIs={() => router.push("/who-is")}
+          onNameScramble={() => router.push("/name-scramble")}
           onStudyMode={() => {
             setSelectedRange(null);
             setWordSelection(null);

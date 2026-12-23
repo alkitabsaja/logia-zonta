@@ -55,9 +55,15 @@ type ReaderMenuProps = {
   onReadingPlans: () => void;
   onMemorize: () => void;
   onToday: () => void;
+  onBookOrder: () => void;
+  onVerseScramble: () => void;
+  onVerseCompletion: () => void;
+  onFindReference: () => void;
+  onWhoIs: () => void;
+  onNameScramble: () => void;
 };
 
-type DrawerTab = "menu" | "history" | "bookmarks";
+type DrawerTab = "menu" | "history" | "bookmarks" | "games";
 
 /** A compact reader-first navigation drawer. */
 export function ReaderMenu({
@@ -77,6 +83,12 @@ export function ReaderMenu({
   onReadingPlans,
   onMemorize,
   onToday,
+  onBookOrder,
+  onVerseScramble,
+  onVerseCompletion,
+  onFindReference,
+  onWhoIs,
+  onNameScramble,
 }: ReaderMenuProps) {
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
@@ -136,6 +148,12 @@ export function ReaderMenu({
                 label="Saved"
                 onPress={() => setTab("bookmarks")}
               />
+              <DrawerTabButton
+                active={tab === "games"}
+                icon="Gamepad2"
+                label="Games"
+                onPress={() => setTab("games")}
+              />
             </View>
 
             {tab === "menu" ? (
@@ -175,6 +193,16 @@ export function ReaderMenu({
                 </View>
               </View>
               </ScrollView>
+            ) : tab === "games" ? (
+              <View className="flex-1 gap-2">
+                <Text className="mb-2 text-sm leading-6 text-muted-foreground">Quick Bible games for reading and recall.</Text>
+                <DrawerItem icon="ListOrdered" label="Book order" detail="Arrange Bible books" onPress={() => run(onBookOrder)} />
+                <DrawerItem icon="Shuffle" label="Verse scramble" detail="Put a daily verse in order" onPress={() => run(onVerseScramble)} />
+                <DrawerItem icon="CircleQuestionMark" label="Verse completion" detail="Fill in a missing word" onPress={() => run(onVerseCompletion)} />
+                <DrawerItem icon="SearchCheck" label="Find reference" detail="Match a verse to its location" onPress={() => run(onFindReference)} />
+                <DrawerItem icon="CircleQuestionMark" label="Who is?" detail="Guess the Bible person from a clue" onPress={() => run(onWhoIs)} />
+                <DrawerItem icon="Shuffle" label="Name scramble" detail="Unscramble an Indonesian Bible name" onPress={() => run(onNameScramble)} />
+              </View>
             ) : tab === "history" ? (
               history.length ? (
                 <ScrollView className="-mx-2 flex-1" contentContainerClassName="gap-1 px-2 pb-3">

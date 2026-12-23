@@ -2,6 +2,7 @@ import type { Book, Passage } from "./mySword";
 
 export type DailyVerseList = { name: string; url: string };
 export type ScheduledVerse = Passage & { verse: number; verseEnd: number; theme: string; dateKey: string };
+export type DailyVerseReference = Passage & { verse: number; verseEnd: number; theme: string };
 
 export function parseDailyVerseLists(source: string): DailyVerseList[] {
   return source
@@ -38,26 +39,43 @@ function parseReference(reference: string, books: Book[]) {
   return null;
 }
 
-export function getScheduledVerse(source: string, books: Book[], date = new Date()): ScheduledVerse | null {
+function parseSchedule(source: string) {
   const lines = source.split(/\r?\n/);
-  const monthSections = new Map<number, Array<{ reference: string; theme: string }>>();
+  const rows: Array<{ month: number; day: number; reference: string; theme: string }> = [];
+  const monthDays = new Map<number, number>();
   let activeMonth = -1;
   for (const rawLine of lines) {
     const line = rawLine.trim();
     const header = line.match(/^#\s*([A-Za-z]+)\s*[—–-]/);
     if (header) {
       activeMonth = monthIndex(header[1]);
-      if (activeMonth >= 0 && !monthSections.has(activeMonth)) monthSections.set(activeMonth, []);
       continue;
     }
     if (!line || line.startsWith("#") || activeMonth < 0) continue;
     const unnumbered = line.replace(/^\d+[.)]\s*/, "");
     const row = unnumbered.match(/^(.+?\s+\d+:\d+(?:\s*[-–]\s*\d+)?)(?:\t+|\s+[—–]\s+)?(.*)$/);
     if (!row) continue;
-    monthSections.get(activeMonth)?.push({ reference: row[1].trim(), theme: row[2].trim() });
+    const day = (monthDays.get(activeMonth) ?? 0) + 1;
+    monthDays.set(activeMonth, day);
+    rows.push({ month: activeMonth, day, reference: row[1].trim(), theme: row[2].trim() });
   }
-  const section = monthSections.get(date.getMonth());
-  if (!section?.length) return null;
+  return rows;
+}
+
+export function getDailyVerseCount(source: string) {
+  return parseSchedule(source).length;
+}
+
+export function getAllScheduledVerses(source: string, books: Book[]): DailyVerseReference[] {
+  return parseSchedule(source).flatMap(({ reference, theme }) => {
+    const parsed = parseReference(reference, books);
+    return parsed ? [{ ...parsed, theme }] : [];
+  });
+}
+
+export function getScheduledVerse(source: string, books: Book[], date = new Date()): ScheduledVerse | null {
+  const section = parseSchedule(source).filter(({ month }) => month === date.getMonth());
+  if (!section.length) return null;
   const entry = section[Math.min(date.getDate() - 1, section.length - 1)];
   const parsed = parseReference(entry.reference, books);
   if (!parsed) return null;

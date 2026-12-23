@@ -13,3 +13,9 @@
 - Add a public Terms of Service route for app store submission.
 - Generate a separate static web page for each app route.
 - Use one shared reader verse-target parameter builder for internal verse links, saved ranges, study references, and incoming links; unique request IDs prevent repeated targets from being skipped, and an already active chapter is never reopened.
+- Add an offline canonical Bible book ordering game that works independently of the installed Bible edition.
+- Group Bible games in a dedicated reader menu tab and use selected daily verse schedules for verse scramble rounds.
+- Add Verse completion using a random verse from the selected daily schedule and the active Bible edition.
+- Add Find reference with verse choices drawn from the selected daily verse list.
+- Add an offline Who is? multiple-choice game using curated Bible character clue data from alkitabsaja.github.io.
+- Add offline Name scramble using Indonesian name spellings from Strong dictionary entries.

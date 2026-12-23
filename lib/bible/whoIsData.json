@@ -1,0 +1,1796 @@
+[
+  {
+    "code": "G768",
+    "name": "Asher / Aser",
+    "clue": "Patriarch's name used for the tribe of Asher.",
+    "references": "Luke 2:36"
+  },
+  {
+    "code": "G958",
+    "name": "Benjamin",
+    "clue": "Patriarch's name used for the tribe of Benjamin.",
+    "references": "Rom 11:1; Phil 3:5"
+  },
+  {
+    "code": "G1045",
+    "name": "Gad",
+    "clue": "Patriarch's name used for the tribe of Gad.",
+    "references": "Rev 7:5"
+  },
+  {
+    "code": "G2194",
+    "name": "Zebulun / Zabulon",
+    "clue": "Patriarch's name used for the tribe/region of Zebulun.",
+    "references": "Matt 4:13"
+  },
+  {
+    "code": "G2466",
+    "name": "Issachar",
+    "clue": "Patriarch's name used for the tribe of Issachar.",
+    "references": "Rev 7:7"
+  },
+  {
+    "code": "G3508",
+    "name": "Naphtali / Nephthalim",
+    "clue": "Patriarch's name used for the tribe of Naphtali.",
+    "references": "Rev 7:6"
+  },
+  {
+    "code": "G4502",
+    "name": "Reuben",
+    "clue": "Patriarch's name used for the tribe of Reuben.",
+    "references": "Rev 7:5"
+  },
+  {
+    "code": "G2",
+    "name": "Aaron",
+    "clue": "Brother of Moses; Israel's first high priest.",
+    "references": "Heb 5:4"
+  },
+  {
+    "code": "G6",
+    "name": "Abel",
+    "clue": "Son of Adam; murdered by Cain.",
+    "references": "Matt 23:35; Heb 11:4"
+  },
+  {
+    "code": "G7",
+    "name": "Abia / Abijah",
+    "clue": "King of Judah; also appears in Jesus' genealogy.",
+    "references": "Matt 1:7"
+  },
+  {
+    "code": "G8",
+    "name": "Abiathar",
+    "clue": "High priest in David's time.",
+    "references": "Mark 2:26"
+  },
+  {
+    "code": "G10",
+    "name": "Abiud",
+    "clue": "Descendant of Zerubbabel in Jesus' genealogy.",
+    "references": "Matt 1:13"
+  },
+  {
+    "code": "G11",
+    "name": "Abraham",
+    "clue": "Patriarch; father of Isaac.",
+    "references": "Matt 1:1; John 8:53"
+  },
+  {
+    "code": "G13",
+    "name": "Agabus",
+    "clue": "Christian prophet who foretold famine and Paul's arrest.",
+    "references": "Acts 11:28; 21:10"
+  },
+  {
+    "code": "G28",
+    "name": "Hagar",
+    "clue": "Sarah's servant; used in Paul's allegory.",
+    "references": "Gal 4:24"
+  },
+  {
+    "code": "G67",
+    "name": "Agrippa",
+    "clue": "Herodian ruler; the NT mentions Agrippa I and II.",
+    "references": "Acts 25:13; 26:1"
+  },
+  {
+    "code": "G76",
+    "name": "Adam",
+    "clue": "The first man.",
+    "references": "Luke 3:38; Rom 5:14"
+  },
+  {
+    "code": "G78",
+    "name": "Addi",
+    "clue": "Ancestor in Luke's genealogy of Jesus.",
+    "references": "Luke 3:28"
+  },
+  {
+    "code": "G107",
+    "name": "Azor",
+    "clue": "Ancestor in Matthew's genealogy of Jesus.",
+    "references": "Matt 1:13"
+  },
+  {
+    "code": "G132",
+    "name": "Aeneas",
+    "clue": "Paralysed man healed by Peter.",
+    "references": "Acts 9:33"
+  },
+  {
+    "code": "G207",
+    "name": "Aquila",
+    "clue": "Husband of Priscilla; Paul's fellow worker.",
+    "references": "Acts 18:2; Rom 16:3"
+  },
+  {
+    "code": "G256",
+    "name": "Alphaeus",
+    "clue": "Father of James the Less; also associated with Levi/Matthew in the Gospels.",
+    "references": "Matt 10:3; Mark 2:14"
+  },
+  {
+    "code": "G284",
+    "name": "Aminadab / Amminadab",
+    "clue": "Ancestor in the genealogy of Jesus.",
+    "references": "Matt 1:4; Luke 3:33"
+  },
+  {
+    "code": "G291",
+    "name": "Amplias",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:8"
+  },
+  {
+    "code": "G300",
+    "name": "Amon",
+    "clue": "King of Judah; father of Josiah.",
+    "references": "Matt 1:10"
+  },
+  {
+    "code": "G301",
+    "name": "Amos",
+    "clue": "Prophet named in Jesus' genealogy.",
+    "references": "Luke 3:25"
+  },
+  {
+    "code": "G406",
+    "name": "Andrew",
+    "clue": "Apostle; brother of Simon Peter.",
+    "references": "Matt 4:18"
+  },
+  {
+    "code": "G408",
+    "name": "Andronicus",
+    "clue": "Christian relative/fellow prisoner of Paul.",
+    "references": "Rom 16:7"
+  },
+  {
+    "code": "G451",
+    "name": "Anna",
+    "clue": "Prophetess who saw the infant Jesus in the temple.",
+    "references": "Luke 2:36"
+  },
+  {
+    "code": "G452",
+    "name": "Annas",
+    "clue": "Former high priest involved in Jesus' trial.",
+    "references": "Luke 3:2; John 18:13"
+  },
+  {
+    "code": "G493",
+    "name": "Antipas",
+    "clue": "Faithful witness at Pergamos.",
+    "references": "Rev 2:13"
+  },
+  {
+    "code": "G559",
+    "name": "Apelles",
+    "clue": "Approved Christian greeted by Paul.",
+    "references": "Rom 16:10"
+  },
+  {
+    "code": "G625",
+    "name": "Apollos",
+    "clue": "Jewish teacher from Alexandria; fellow worker with Paul.",
+    "references": "Acts 18:24; 1 Cor 3:6"
+  },
+  {
+    "code": "G682",
+    "name": "Apphia",
+    "clue": "Christian sister addressed in Philemon.",
+    "references": "Phlm 1:2"
+  },
+  {
+    "code": "G689",
+    "name": "Aram",
+    "clue": "Ancestor in Jesus' genealogy.",
+    "references": "Matt 1:3–4"
+  },
+  {
+    "code": "G702",
+    "name": "Aretas",
+    "clue": "Nabataean king during Paul's ministry.",
+    "references": "2 Cor 11:32"
+  },
+  {
+    "code": "G708",
+    "name": "Aristarchus",
+    "clue": "Macedonian Christian and Paul's companion.",
+    "references": "Acts 19:29; 20:4"
+  },
+  {
+    "code": "G711",
+    "name": "Aristobulus",
+    "clue": "Member of a household greeted by Paul.",
+    "references": "Rom 16:10"
+  },
+  {
+    "code": "G734",
+    "name": "Artemas",
+    "clue": "Co-worker whom Paul planned to send to Titus.",
+    "references": "Titus 3:12"
+  },
+  {
+    "code": "G742",
+    "name": "Arphaxad",
+    "clue": "Post-Flood patriarch named in Luke's genealogy.",
+    "references": "Luke 3:36"
+  },
+  {
+    "code": "G745",
+    "name": "Archelaus",
+    "clue": "Son of Herod the Great; ruler of Judea.",
+    "references": "Matt 2:22"
+  },
+  {
+    "code": "G751",
+    "name": "Archippus",
+    "clue": "Christian minister urged to fulfil his ministry.",
+    "references": "Col 4:17; Phlm 1:2"
+  },
+  {
+    "code": "G760",
+    "name": "Asa",
+    "clue": "King of Judah; appears in Jesus' genealogy.",
+    "references": "Matt 1:7"
+  },
+  {
+    "code": "G799",
+    "name": "Asyncritus",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:14"
+  },
+  {
+    "code": "G881",
+    "name": "Ahaz / Achaz",
+    "clue": "King of Judah in Jesus' genealogy.",
+    "references": "Matt 1:9"
+  },
+  {
+    "code": "G883",
+    "name": "Achaicus",
+    "clue": "Christian from Corinth who visited Paul.",
+    "references": "1 Cor 16:17"
+  },
+  {
+    "code": "G885",
+    "name": "Achim",
+    "clue": "Ancestor in Matthew's genealogy of Jesus.",
+    "references": "Matt 1:14"
+  },
+  {
+    "code": "G903",
+    "name": "Balaam",
+    "clue": "False prophet whose error is condemned.",
+    "references": "2 Pet 2:15; Jude 1:11; Rev 2:14"
+  },
+  {
+    "code": "G904",
+    "name": "Balak",
+    "clue": "King of Moab who hired Balaam.",
+    "references": "Rev 2:14"
+  },
+  {
+    "code": "G912",
+    "name": "Barabbas",
+    "clue": "Prisoner released instead of Jesus.",
+    "references": "Matt 27:16"
+  },
+  {
+    "code": "G913",
+    "name": "Barak",
+    "clue": "Judge of Israel, named among the faithful.",
+    "references": "Heb 11:32"
+  },
+  {
+    "code": "G914",
+    "name": "Barachias",
+    "clue": "Name given for the father of Zacharias in Jesus' rebuke.",
+    "references": "Matt 23:35"
+  },
+  {
+    "code": "G918",
+    "name": "Bartholomew",
+    "clue": "One of the twelve apostles.",
+    "references": "Matt 10:3"
+  },
+  {
+    "code": "G919",
+    "name": "Bar-Jesus",
+    "clue": "Jewish false prophet, also called Elymas.",
+    "references": "Acts 13:6"
+  },
+  {
+    "code": "G920",
+    "name": "Bar-Jonah",
+    "clue": "Patronymic of Simon Peter.",
+    "references": "Matt 16:17"
+  },
+  {
+    "code": "G921",
+    "name": "Barnabas",
+    "clue": "Levite from Cyprus; missionary companion of Paul.",
+    "references": "Acts 4:36; 13:2"
+  },
+  {
+    "code": "G923",
+    "name": "Barsabas",
+    "clue": "Name of Joseph Barsabas and Judas Barsabas.",
+    "references": "Acts 1:23; 15:22"
+  },
+  {
+    "code": "G924",
+    "name": "Bartimaeus",
+    "clue": "Blind man healed near Jericho; son of Timaeus.",
+    "references": "Mark 10:46"
+  },
+  {
+    "code": "G959",
+    "name": "Bernice",
+    "clue": "Sister of Agrippa II.",
+    "references": "Acts 25:13"
+  },
+  {
+    "code": "G986",
+    "name": "Blastus",
+    "clue": "Chamberlain of Herod Agrippa.",
+    "references": "Acts 12:20"
+  },
+  {
+    "code": "G1003",
+    "name": "Boaz",
+    "clue": "Ancestor of David; husband of Ruth.",
+    "references": "Matt 1:5"
+  },
+  {
+    "code": "G1007",
+    "name": "Bosor",
+    "clue": "Name-form used for Beor, Balaam's father.",
+    "references": "2 Pet 2:15"
+  },
+  {
+    "code": "G1058",
+    "name": "Gallio",
+    "clue": "Roman proconsul of Achaia.",
+    "references": "Acts 18:12"
+  },
+  {
+    "code": "G1059",
+    "name": "Gamaliel",
+    "clue": "Pharisee and teacher of the law.",
+    "references": "Acts 5:34; 22:3"
+  },
+  {
+    "code": "G1066",
+    "name": "Gideon",
+    "clue": "Judge of Israel; named among the faithful.",
+    "references": "Heb 11:32"
+  },
+  {
+    "code": "G1138",
+    "name": "David",
+    "clue": "King of Israel; ancestor of Christ.",
+    "references": "Matt 1:1; Acts 2:25"
+  },
+  {
+    "code": "G1152",
+    "name": "Damaris",
+    "clue": "Woman who believed Paul's preaching in Athens.",
+    "references": "Acts 17:34"
+  },
+  {
+    "code": "G1158",
+    "name": "Daniel",
+    "clue": "Prophet whose book Jesus refers to.",
+    "references": "Matt 24:15"
+  },
+  {
+    "code": "G1214",
+    "name": "Demas",
+    "clue": "Former fellow worker of Paul who later deserted him.",
+    "references": "Col 4:14; 2 Tim 4:10"
+  },
+  {
+    "code": "G1216",
+    "name": "Demetrius",
+    "clue": "Name of an Ephesian silversmith and a Christian commended by John.",
+    "references": "Acts 19:24; 3 John 1:12"
+  },
+  {
+    "code": "G1324",
+    "name": "Didymus",
+    "clue": "Name/title meaning 'Twin'; used of Thomas.",
+    "references": "John 11:16; 20:24"
+  },
+  {
+    "code": "G1354",
+    "name": "Dionysius",
+    "clue": "Athenian convert, member of the Areopagus.",
+    "references": "Acts 17:34"
+  },
+  {
+    "code": "G1361",
+    "name": "Diotrephes",
+    "clue": "Man rebuked by John for seeking pre-eminence.",
+    "references": "3 John 1:9"
+  },
+  {
+    "code": "G1409",
+    "name": "Drusilla",
+    "clue": "Wife of the governor Felix.",
+    "references": "Acts 24:24"
+  },
+  {
+    "code": "G1443",
+    "name": "Eber",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:35"
+  },
+  {
+    "code": "G1478",
+    "name": "Hezekiah / Ezekias",
+    "clue": "King of Judah; appears in Jesus' genealogy.",
+    "references": "Matt 1:9–10"
+  },
+  {
+    "code": "G1648",
+    "name": "Eleazar",
+    "clue": "Ancestor in Matthew's genealogy.",
+    "references": "Matt 1:15"
+  },
+  {
+    "code": "G1662",
+    "name": "Eliakim",
+    "clue": "Ancestor in Jesus' genealogy.",
+    "references": "Matt 1:13"
+  },
+  {
+    "code": "G1663",
+    "name": "Eliezer",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:29"
+  },
+  {
+    "code": "G1664",
+    "name": "Eliud",
+    "clue": "Ancestor in Matthew's genealogy.",
+    "references": "Matt 1:14"
+  },
+  {
+    "code": "G1665",
+    "name": "Elisabeth",
+    "clue": "Mother of John the Baptist.",
+    "references": "Luke 1:5"
+  },
+  {
+    "code": "G1666",
+    "name": "Elisha",
+    "clue": "Prophet mentioned by Jesus.",
+    "references": "Luke 4:27"
+  },
+  {
+    "code": "G1678",
+    "name": "Elmodam",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:28"
+  },
+  {
+    "code": "G1681",
+    "name": "Elymas",
+    "clue": "Sorcerer opposed to Paul; also called Bar-Jesus.",
+    "references": "Acts 13:8"
+  },
+  {
+    "code": "G1694",
+    "name": "Emmanuel / Immanuel",
+    "clue": "Prophetic name applied to Christ.",
+    "references": "Matt 1:23"
+  },
+  {
+    "code": "G1697",
+    "name": "Hamor",
+    "clue": "Father of Shechem; mentioned in Stephen's speech.",
+    "references": "Acts 7:16"
+  },
+  {
+    "code": "G1800",
+    "name": "Enos",
+    "clue": "Son of Seth; ancestor in Luke's genealogy.",
+    "references": "Luke 3:38"
+  },
+  {
+    "code": "G1802",
+    "name": "Enoch",
+    "clue": "Patriarch who walked with God.",
+    "references": "Luke 3:37; Heb 11:5"
+  },
+  {
+    "code": "G1866",
+    "name": "Epaenetus",
+    "clue": "Firstfruits of Achaia/Asia greeted by Paul.",
+    "references": "Rom 16:5"
+  },
+  {
+    "code": "G1889",
+    "name": "Epaphras",
+    "clue": "Christian minister associated with Colossae.",
+    "references": "Col 1:7; 4:12"
+  },
+  {
+    "code": "G1891",
+    "name": "Epaphroditus",
+    "clue": "Messenger from Philippi who served Paul.",
+    "references": "Phil 2:25"
+  },
+  {
+    "code": "G2037",
+    "name": "Erastus",
+    "clue": "Christian worker; city treasurer at Corinth.",
+    "references": "Acts 19:22; Rom 16:23"
+  },
+  {
+    "code": "G2057",
+    "name": "Hermas",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:14"
+  },
+  {
+    "code": "G2060",
+    "name": "Hermes",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:14"
+  },
+  {
+    "code": "G2061",
+    "name": "Hermogenes",
+    "clue": "Man in Asia who turned away from Paul.",
+    "references": "2 Tim 1:15"
+  },
+  {
+    "code": "G2069",
+    "name": "Esli",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:25"
+  },
+  {
+    "code": "G2074",
+    "name": "Hezron",
+    "clue": "Patriarch and ancestor in Jesus' genealogy.",
+    "references": "Matt 1:3; Luke 3:33"
+  },
+  {
+    "code": "G2096",
+    "name": "Eve",
+    "clue": "First woman; mentioned by Paul.",
+    "references": "2 Cor 11:3; 1 Tim 2:13"
+  },
+  {
+    "code": "G2103",
+    "name": "Eubulus",
+    "clue": "Christian who sends greetings to Timothy.",
+    "references": "2 Tim 4:21"
+  },
+  {
+    "code": "G2131",
+    "name": "Eunice",
+    "clue": "Mother of Timothy.",
+    "references": "2 Tim 1:5"
+  },
+  {
+    "code": "G2136",
+    "name": "Euodia",
+    "clue": "Christian woman at Philippi.",
+    "references": "Phil 4:2"
+  },
+  {
+    "code": "G2161",
+    "name": "Eutychus",
+    "clue": "Young man restored to life by Paul.",
+    "references": "Acts 20:9"
+  },
+  {
+    "code": "G2195",
+    "name": "Zacchaeus",
+    "clue": "Chief publican who received Jesus.",
+    "references": "Luke 19:2"
+  },
+  {
+    "code": "G2196",
+    "name": "Zara / Zerah",
+    "clue": "Son of Judah and Tamar; ancestor in Jesus' genealogy.",
+    "references": "Matt 1:3"
+  },
+  {
+    "code": "G2197",
+    "name": "Zacharias",
+    "clue": "Father of John the Baptist.",
+    "references": "Luke 1:5"
+  },
+  {
+    "code": "G2199",
+    "name": "Zebedee",
+    "clue": "Father of James and John.",
+    "references": "Matt 4:21"
+  },
+  {
+    "code": "G2211",
+    "name": "Zenas",
+    "clue": "Lawyer and Christian worker.",
+    "references": "Titus 3:13"
+  },
+  {
+    "code": "G2216",
+    "name": "Zerubbabel / Zorobabel",
+    "clue": "Leader after the exile; ancestor of Jesus.",
+    "references": "Matt 1:12; Luke 3:27"
+  },
+  {
+    "code": "G2242",
+    "name": "Heli",
+    "clue": "Name in Luke's genealogy of Jesus.",
+    "references": "Luke 3:23"
+  },
+  {
+    "code": "G2243",
+    "name": "Elijah / Elias",
+    "clue": "Prophet; John the Baptist came in his spirit and power.",
+    "references": "Matt 11:14; Luke 1:17"
+  },
+  {
+    "code": "G2262",
+    "name": "Er",
+    "clue": "Son of Judah; ancestor named in Luke's genealogy.",
+    "references": "Luke 3:28"
+  },
+  {
+    "code": "G2266",
+    "name": "Herodias",
+    "clue": "Woman involved in the death of John the Baptist.",
+    "references": "Matt 14:3"
+  },
+  {
+    "code": "G2267",
+    "name": "Herodion",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:11"
+  },
+  {
+    "code": "G2268",
+    "name": "Isaiah / Esaias",
+    "clue": "Prophet whose words are quoted in the NT.",
+    "references": "Matt 3:3; John 12:38"
+  },
+  {
+    "code": "G2269",
+    "name": "Esau",
+    "clue": "Son of Isaac; example in Paul's teaching.",
+    "references": "Rom 9:13; Heb 11:20"
+  },
+  {
+    "code": "G2280",
+    "name": "Thaddaeus",
+    "clue": "One of the twelve apostles.",
+    "references": "Matt 10:3"
+  },
+  {
+    "code": "G2291",
+    "name": "Thara",
+    "clue": "Father of Abraham; ancestor in Luke's genealogy.",
+    "references": "Luke 3:34"
+  },
+  {
+    "code": "G2321",
+    "name": "Theophilus",
+    "clue": "Recipient of Luke and Acts.",
+    "references": "Luke 1:3; Acts 1:1"
+  },
+  {
+    "code": "G2333",
+    "name": "Theudas",
+    "clue": "Leader of a failed uprising mentioned by Gamaliel.",
+    "references": "Acts 5:36"
+  },
+  {
+    "code": "G2381",
+    "name": "Thomas",
+    "clue": "One of the twelve; called Didymus.",
+    "references": "John 11:16; 20:24"
+  },
+  {
+    "code": "G2383",
+    "name": "Jairus",
+    "clue": "Ruler of the synagogue whose daughter Jesus raised.",
+    "references": "Mark 5:22"
+  },
+  {
+    "code": "G2384",
+    "name": "Jacob",
+    "clue": "Patriarch; father of the twelve tribes.",
+    "references": "Matt 1:2; Rom 9:13"
+  },
+  {
+    "code": "G2387",
+    "name": "Jambres",
+    "clue": "Egyptian opponent of Moses, named by Paul.",
+    "references": "2 Tim 3:8"
+  },
+  {
+    "code": "G2388",
+    "name": "Janna",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:24"
+  },
+  {
+    "code": "G2389",
+    "name": "Jannes",
+    "clue": "Egyptian opponent of Moses, named by Paul.",
+    "references": "2 Tim 3:8"
+  },
+  {
+    "code": "G2391",
+    "name": "Jared",
+    "clue": "Patriarch in Luke's genealogy.",
+    "references": "Luke 3:37"
+  },
+  {
+    "code": "G2403",
+    "name": "Jezebel",
+    "clue": "Woman at Thyatira rebuked for leading people into sin.",
+    "references": "Rev 2:20"
+  },
+  {
+    "code": "G2408",
+    "name": "Jeremiah / Jeremias",
+    "clue": "Prophet whose words are quoted in the NT.",
+    "references": "Matt 2:17; 27:9"
+  },
+  {
+    "code": "G2421",
+    "name": "Jesse",
+    "clue": "Father of David.",
+    "references": "Matt 1:5–6; Rom 15:12"
+  },
+  {
+    "code": "G2422",
+    "name": "Jephthah",
+    "clue": "Judge of Israel, named among the faithful.",
+    "references": "Heb 11:32"
+  },
+  {
+    "code": "G2423",
+    "name": "Jechonias",
+    "clue": "King/ancestor in Jesus' genealogy.",
+    "references": "Matt 1:11–12"
+  },
+  {
+    "code": "G2424",
+    "name": "Jesus",
+    "clue": "The Lord Jesus Christ; Strong's also notes other men bearing this name.",
+    "references": "Matt 1:1; Luke 2:11"
+  },
+  {
+    "code": "G2455",
+    "name": "Judah / Judas / Jude",
+    "clue": "Patriarch and name shared by several NT men, including Judas Iscariot.",
+    "references": "Matt 1:2; John 6:71; Jude 1:1"
+  },
+  {
+    "code": "G2456",
+    "name": "Julia",
+    "clue": "Christian woman greeted by Paul.",
+    "references": "Rom 16:15"
+  },
+  {
+    "code": "G2457",
+    "name": "Julius",
+    "clue": "Centurion who escorted Paul to Rome.",
+    "references": "Acts 27:1"
+  },
+  {
+    "code": "G2458",
+    "name": "Junias / Junia",
+    "clue": "Christian greeted by Paul; gender/reading is disputed.",
+    "references": "Rom 16:7"
+  },
+  {
+    "code": "G2464",
+    "name": "Isaac",
+    "clue": "Son of Abraham; patriarch.",
+    "references": "Matt 1:2; Rom 9:7"
+  },
+  {
+    "code": "G2488",
+    "name": "Joatham / Jotham",
+    "clue": "King of Judah in Jesus' genealogy.",
+    "references": "Matt 1:9"
+  },
+  {
+    "code": "G2489",
+    "name": "Joanna",
+    "clue": "Woman who followed Jesus and supported His ministry.",
+    "references": "Luke 8:3"
+  },
+  {
+    "code": "G2490",
+    "name": "Joannas",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:27"
+  },
+  {
+    "code": "G2492",
+    "name": "Job",
+    "clue": "Righteous man whose patience is cited by James.",
+    "references": "James 5:11"
+  },
+  {
+    "code": "G2493",
+    "name": "Joel",
+    "clue": "Prophet quoted by Peter at Pentecost.",
+    "references": "Acts 2:16"
+  },
+  {
+    "code": "G2494",
+    "name": "Jonan",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:30"
+  },
+  {
+    "code": "G2495",
+    "name": "Jonah / Jonas",
+    "clue": "Prophet whose sign Jesus mentions.",
+    "references": "Matt 12:39; 16:4"
+  },
+  {
+    "code": "G2496",
+    "name": "Joram",
+    "clue": "King of Judah in Jesus' genealogy.",
+    "references": "Matt 1:8"
+  },
+  {
+    "code": "G2497",
+    "name": "Jorim",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:29"
+  },
+  {
+    "code": "G2498",
+    "name": "Jehoshaphat / Josaphat",
+    "clue": "King of Judah in Jesus' genealogy.",
+    "references": "Matt 1:8"
+  },
+  {
+    "code": "G2499",
+    "name": "Jose",
+    "clue": "Name in Luke's genealogy.",
+    "references": "Luke 3:26"
+  },
+  {
+    "code": "G2502",
+    "name": "Josias / Josiah",
+    "clue": "King of Judah in Jesus' genealogy.",
+    "references": "Matt 1:10–11"
+  },
+  {
+    "code": "G2533",
+    "name": "Caiaphas",
+    "clue": "High priest involved in the plot against Jesus.",
+    "references": "John 11:49; 18:13"
+  },
+  {
+    "code": "G2535",
+    "name": "Cain",
+    "clue": "Son of Adam who murdered Abel.",
+    "references": "Heb 11:4; 1 John 3:12"
+  },
+  {
+    "code": "G2536",
+    "name": "Cainan",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:36"
+  },
+  {
+    "code": "G2591",
+    "name": "Carpus",
+    "clue": "Christian in Troas who kept Paul's cloak and books.",
+    "references": "2 Tim 4:13"
+  },
+  {
+    "code": "G2786",
+    "name": "Cephas",
+    "clue": "Name given to Simon Peter.",
+    "references": "John 1:42; 1 Cor 1:12"
+  },
+  {
+    "code": "G2797",
+    "name": "Kis / Kish",
+    "clue": "Father of Saul, Israel's first king.",
+    "references": "Acts 13:21"
+  },
+  {
+    "code": "G2803",
+    "name": "Claudia",
+    "clue": "Christian woman in Rome who sends greetings to Timothy.",
+    "references": "2 Tim 4:21"
+  },
+  {
+    "code": "G2804",
+    "name": "Claudius",
+    "clue": "Roman emperor during the famine and the expulsion of Jews from Rome.",
+    "references": "Acts 11:28; 18:2"
+  },
+  {
+    "code": "G2810",
+    "name": "Cleopas",
+    "clue": "One of the two disciples on the road to Emmaus.",
+    "references": "Luke 24:18"
+  },
+  {
+    "code": "G2815",
+    "name": "Clement",
+    "clue": "Christian fellow worker of Paul at Philippi.",
+    "references": "Phil 4:3"
+  },
+  {
+    "code": "G2832",
+    "name": "Clopas",
+    "clue": "Husband/family member associated with Mary at the cross.",
+    "references": "John 19:25"
+  },
+  {
+    "code": "G2879",
+    "name": "Core / Korah",
+    "clue": "Leader of the rebellion against Moses.",
+    "references": "Jude 1:11"
+  },
+  {
+    "code": "G2883",
+    "name": "Cornelius",
+    "clue": "Roman centurion who believed the gospel.",
+    "references": "Acts 10:1"
+  },
+  {
+    "code": "G2890",
+    "name": "Quartus",
+    "clue": "Christian brother greeted by Paul.",
+    "references": "Rom 16:23"
+  },
+  {
+    "code": "G2913",
+    "name": "Crescens",
+    "clue": "Co-worker who went to Galatia.",
+    "references": "2 Tim 4:10"
+  },
+  {
+    "code": "G2921",
+    "name": "Crispus",
+    "clue": "Ruler of the synagogue who believed in the Lord.",
+    "references": "Acts 18:8"
+  },
+  {
+    "code": "G2958",
+    "name": "Quirinius / Cyrenius",
+    "clue": "Roman governor of Syria at the time of the census.",
+    "references": "Luke 2:2"
+  },
+  {
+    "code": "G2973",
+    "name": "Cosam",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:28"
+  },
+  {
+    "code": "G2976",
+    "name": "Lazarus",
+    "clue": "Name of the man raised by Jesus and a man in Jesus' parable.",
+    "references": "Luke 16:20; John 11:1"
+  },
+  {
+    "code": "G2984",
+    "name": "Lamech",
+    "clue": "Patriarch in Luke's genealogy.",
+    "references": "Luke 3:36"
+  },
+  {
+    "code": "G3017",
+    "name": "Levi",
+    "clue": "Son of Jacob; also the tax collector called by Jesus.",
+    "references": "Mark 2:14; Luke 3:24"
+  },
+  {
+    "code": "G3018",
+    "name": "Leuis / Levi",
+    "clue": "Form used for an ancestor in Luke's genealogy.",
+    "references": "Luke 3:24"
+  },
+  {
+    "code": "G3044",
+    "name": "Linus",
+    "clue": "Christian in Rome who sends greetings through Paul.",
+    "references": "2 Tim 4:21"
+  },
+  {
+    "code": "G3065",
+    "name": "Luke",
+    "clue": "Beloved physician and fellow worker of Paul.",
+    "references": "Col 4:14; 2 Tim 4:11"
+  },
+  {
+    "code": "G3066",
+    "name": "Lucius",
+    "clue": "Christian teacher at Antioch; also a relative of Paul is named Lucius.",
+    "references": "Acts 13:1; Rom 16:21"
+  },
+  {
+    "code": "G3070",
+    "name": "Lydia",
+    "clue": "Seller of purple who believed Paul's preaching.",
+    "references": "Acts 16:14"
+  },
+  {
+    "code": "G3078",
+    "name": "Lysanias",
+    "clue": "Tetrarch of Abilene.",
+    "references": "Luke 3:1"
+  },
+  {
+    "code": "G3079",
+    "name": "Lysias",
+    "clue": "Chief captain in Jerusalem who dealt with Paul's case.",
+    "references": "Acts 23:26"
+  },
+  {
+    "code": "G3090",
+    "name": "Lois",
+    "clue": "Grandmother of Timothy.",
+    "references": "2 Tim 1:5"
+  },
+  {
+    "code": "G3091",
+    "name": "Lot",
+    "clue": "Nephew of Abraham; example used by Jesus and Peter.",
+    "references": "Luke 17:28; 2 Pet 2:7"
+  },
+  {
+    "code": "G3092",
+    "name": "Maath",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:26"
+  },
+  {
+    "code": "G3103",
+    "name": "Methuselah / Mathusala",
+    "clue": "Patriarch in Luke's genealogy.",
+    "references": "Luke 3:37"
+  },
+  {
+    "code": "G3104",
+    "name": "Mainan / Menan",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:31"
+  },
+  {
+    "code": "G3121",
+    "name": "Maleleel / Mahalaleel",
+    "clue": "Patriarch in Luke's genealogy.",
+    "references": "Luke 3:37"
+  },
+  {
+    "code": "G3124",
+    "name": "Malchus",
+    "clue": "Servant of the high priest whose ear Peter cut off.",
+    "references": "John 18:10"
+  },
+  {
+    "code": "G3127",
+    "name": "Manaen",
+    "clue": "Christian teacher at Antioch; foster-brother of Herod the tetrarch.",
+    "references": "Acts 13:1"
+  },
+  {
+    "code": "G3128",
+    "name": "Manasseh",
+    "clue": "King of Judah; appears in Jesus' genealogy.",
+    "references": "Matt 1:10"
+  },
+  {
+    "code": "G3136",
+    "name": "Martha",
+    "clue": "Sister of Mary and Lazarus.",
+    "references": "Luke 10:38; John 11:1"
+  },
+  {
+    "code": "G3138",
+    "name": "Mark / Marcus",
+    "clue": "John Mark, companion of Barnabas and Paul; author traditionally associated with Mark's Gospel.",
+    "references": "Acts 12:12; 15:37"
+  },
+  {
+    "code": "G3156",
+    "name": "Matthew",
+    "clue": "Apostle and former publican.",
+    "references": "Matt 9:9; 10:3"
+  },
+  {
+    "code": "G3157",
+    "name": "Matthan",
+    "clue": "Ancestor in Matthew's genealogy.",
+    "references": "Matt 1:15"
+  },
+  {
+    "code": "G3158",
+    "name": "Matthat",
+    "clue": "Name of two men in Luke's genealogy.",
+    "references": "Luke 3:24, 29"
+  },
+  {
+    "code": "G3159",
+    "name": "Matthias",
+    "clue": "Chosen to replace Judas among the apostles.",
+    "references": "Acts 1:23, 26"
+  },
+  {
+    "code": "G3160",
+    "name": "Mattatha",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:31"
+  },
+  {
+    "code": "G3161",
+    "name": "Mattathias",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:25"
+  },
+  {
+    "code": "G3190",
+    "name": "Melea",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:31"
+  },
+  {
+    "code": "G3197",
+    "name": "Melchi",
+    "clue": "Name of ancestors in Luke's genealogy.",
+    "references": "Luke 3:24, 28"
+  },
+  {
+    "code": "G3198",
+    "name": "Melchizedek",
+    "clue": "King of Salem and priest of the most high God.",
+    "references": "Heb 5:6; 7:1"
+  },
+  {
+    "code": "G3416",
+    "name": "Mnason",
+    "clue": "Early disciple from Cyprus who hosted Paul.",
+    "references": "Acts 21:16"
+  },
+  {
+    "code": "G3475",
+    "name": "Moses",
+    "clue": "Prophet and lawgiver of Israel.",
+    "references": "Matt 8:4; John 5:46"
+  },
+  {
+    "code": "G3476",
+    "name": "Naasson",
+    "clue": "Ancestor in Jesus' genealogy.",
+    "references": "Matt 1:4"
+  },
+  {
+    "code": "G3477",
+    "name": "Naggai / Nagge",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:25"
+  },
+  {
+    "code": "G3481",
+    "name": "Nathan",
+    "clue": "Prophet in the Old Testament; ancestor in Luke's genealogy.",
+    "references": "Luke 3:31"
+  },
+  {
+    "code": "G3482",
+    "name": "Nathanael",
+    "clue": "Disciple introduced to Jesus by Philip.",
+    "references": "John 1:45"
+  },
+  {
+    "code": "G3486",
+    "name": "Naum / Nahum",
+    "clue": "Prophet/ancestor named in Luke's genealogy.",
+    "references": "Luke 3:25"
+  },
+  {
+    "code": "G3488",
+    "name": "Narcissus",
+    "clue": "Roman whose household is greeted by Paul.",
+    "references": "Rom 16:11"
+  },
+  {
+    "code": "G3493",
+    "name": "Nachor / Nahor",
+    "clue": "Grandfather of Abraham; ancestor in Luke's genealogy.",
+    "references": "Luke 3:34"
+  },
+  {
+    "code": "G3497",
+    "name": "Neeman / Naaman",
+    "clue": "Syrian captain healed in the days of Elisha.",
+    "references": "Luke 4:27"
+  },
+  {
+    "code": "G3517",
+    "name": "Nereus",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:15"
+  },
+  {
+    "code": "G3518",
+    "name": "Neri",
+    "clue": "Ancestor in Jesus' genealogy.",
+    "references": "Luke 3:27"
+  },
+  {
+    "code": "G3526",
+    "name": "Niger",
+    "clue": "Simeon called Niger, a teacher at Antioch.",
+    "references": "Acts 13:1"
+  },
+  {
+    "code": "G3527",
+    "name": "Nicanor",
+    "clue": "One of the seven chosen to serve the church in Jerusalem.",
+    "references": "Acts 6:5"
+  },
+  {
+    "code": "G3530",
+    "name": "Nicodemus",
+    "clue": "Pharisee who came to Jesus by night.",
+    "references": "John 3:1"
+  },
+  {
+    "code": "G3532",
+    "name": "Nicolaus",
+    "clue": "Proselyte of Antioch; one of the seven.",
+    "references": "Acts 6:5"
+  },
+  {
+    "code": "G3564",
+    "name": "Nymphas / Nympha",
+    "clue": "Christian associated with the church meeting in a house.",
+    "references": "Col 4:15"
+  },
+  {
+    "code": "G3575",
+    "name": "Noah / Noe",
+    "clue": "Patriarch who built the ark.",
+    "references": "Matt 24:37; Heb 11:7"
+  },
+  {
+    "code": "G3604",
+    "name": "Ozias / Uzziah",
+    "clue": "King of Judah in Jesus' genealogy.",
+    "references": "Matt 1:8–9"
+  },
+  {
+    "code": "G3652",
+    "name": "Olympas",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:15"
+  },
+  {
+    "code": "G3682",
+    "name": "Onesimus",
+    "clue": "Runaway servant converted through Paul.",
+    "references": "Phlm 1:10; Col 4:9"
+  },
+  {
+    "code": "G3683",
+    "name": "Onesiphorus",
+    "clue": "Christian who often refreshed Paul.",
+    "references": "2 Tim 1:16"
+  },
+  {
+    "code": "G3773",
+    "name": "Urbanus",
+    "clue": "Fellow worker in Christ greeted by Paul.",
+    "references": "Rom 16:9"
+  },
+  {
+    "code": "G3774",
+    "name": "Urias / Uriah",
+    "clue": "Hittite whose wife was Bathsheba.",
+    "references": "Matt 1:6"
+  },
+  {
+    "code": "G3937",
+    "name": "Parmenas",
+    "clue": "One of the seven chosen to serve the church.",
+    "references": "Acts 6:5"
+  },
+  {
+    "code": "G3969",
+    "name": "Patrobas",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:14"
+  },
+  {
+    "code": "G3972",
+    "name": "Paul / Paulus",
+    "clue": "Apostle to the Gentiles; formerly called Saul.",
+    "references": "Acts 13:9; Rom 1:1"
+  },
+  {
+    "code": "G4069",
+    "name": "Persis",
+    "clue": "Beloved Christian woman who laboured much in the Lord.",
+    "references": "Rom 16:12"
+  },
+  {
+    "code": "G4074",
+    "name": "Peter / Petros",
+    "clue": "Apostle; also called Simon and Cephas.",
+    "references": "Matt 4:18; John 1:42"
+  },
+  {
+    "code": "G4091",
+    "name": "Pilate / Pilatos",
+    "clue": "Roman governor who sentenced Jesus to crucifixion.",
+    "references": "Matt 27:2"
+  },
+  {
+    "code": "G4194",
+    "name": "Pontius",
+    "clue": "Name element in Pontius Pilate.",
+    "references": "Matt 27:2; 1 Tim 6:13"
+  },
+  {
+    "code": "G4196",
+    "name": "Publius",
+    "clue": "Chief man of Malta who received Paul.",
+    "references": "Acts 28:7"
+  },
+  {
+    "code": "G4201",
+    "name": "Porcius",
+    "clue": "Name element in Porcius Festus.",
+    "references": "Acts 24:27"
+  },
+  {
+    "code": "G4227",
+    "name": "Pudens",
+    "clue": "Christian in Rome who sends greetings to Timothy.",
+    "references": "2 Tim 4:21"
+  },
+  {
+    "code": "G4251",
+    "name": "Prisca",
+    "clue": "Christian woman; wife of Aquila.",
+    "references": "Rom 16:3; 2 Tim 4:19"
+  },
+  {
+    "code": "G4252",
+    "name": "Priscilla",
+    "clue": "Christian woman; wife of Aquila.",
+    "references": "Acts 18:2; Rom 16:3"
+  },
+  {
+    "code": "G4402",
+    "name": "Prochorus",
+    "clue": "One of the seven chosen to serve the church.",
+    "references": "Acts 6:5"
+  },
+  {
+    "code": "G4460",
+    "name": "Rahab",
+    "clue": "Woman of Jericho who received the spies.",
+    "references": "Matt 1:5; Heb 11:31"
+  },
+  {
+    "code": "G4466",
+    "name": "Ragau",
+    "clue": "Patriarch in Luke's genealogy.",
+    "references": "Luke 3:35"
+  },
+  {
+    "code": "G4478",
+    "name": "Rachel",
+    "clue": "Wife of Jacob; cited in Matthew's account of Herod's slaughter.",
+    "references": "Matt 2:18"
+  },
+  {
+    "code": "G4479",
+    "name": "Rebecca / Rebekah",
+    "clue": "Wife of Isaac; cited by Paul.",
+    "references": "Rom 9:10"
+  },
+  {
+    "code": "G4488",
+    "name": "Rhesa",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:27"
+  },
+  {
+    "code": "G4497",
+    "name": "Rehoboam / Roboam",
+    "clue": "King of Judah in Jesus' genealogy.",
+    "references": "Matt 1:7"
+  },
+  {
+    "code": "G4498",
+    "name": "Rhoda",
+    "clue": "Servant girl who recognised Peter's voice.",
+    "references": "Acts 12:13"
+  },
+  {
+    "code": "G4503",
+    "name": "Ruth",
+    "clue": "Moabitess who became the wife of Boaz.",
+    "references": "Matt 1:5"
+  },
+  {
+    "code": "G4504",
+    "name": "Rufus",
+    "clue": "Son of Simon of Cyrene; greeted by Paul.",
+    "references": "Mark 15:21; Rom 16:13"
+  },
+  {
+    "code": "G4524",
+    "name": "Sadoc / Zadok",
+    "clue": "Ancestor in Matthew's genealogy.",
+    "references": "Matt 1:14"
+  },
+  {
+    "code": "G4527",
+    "name": "Sala",
+    "clue": "Patriarch in Luke's genealogy.",
+    "references": "Luke 3:35"
+  },
+  {
+    "code": "G4528",
+    "name": "Salathiel",
+    "clue": "Ancestor in Jesus' genealogy.",
+    "references": "Matt 1:12"
+  },
+  {
+    "code": "G4533",
+    "name": "Salmon",
+    "clue": "Ancestor of David and Jesus.",
+    "references": "Matt 1:4–5"
+  },
+  {
+    "code": "G4539",
+    "name": "Salome",
+    "clue": "Woman present at the crucifixion and tomb.",
+    "references": "Mark 15:40; 16:1"
+  },
+  {
+    "code": "G4545",
+    "name": "Samuel",
+    "clue": "Prophet and judge of Israel.",
+    "references": "Acts 3:24; 13:20"
+  },
+  {
+    "code": "G4546",
+    "name": "Samson",
+    "clue": "Judge of Israel, named among the faithful.",
+    "references": "Heb 11:32"
+  },
+  {
+    "code": "G4549",
+    "name": "Saul",
+    "clue": "King of Israel; also a name of Paul before his ministry.",
+    "references": "Acts 7:58; 13:9"
+  },
+  {
+    "code": "G4551",
+    "name": "Sapphira",
+    "clue": "Wife of Ananias.",
+    "references": "Acts 5:1"
+  },
+  {
+    "code": "G4562",
+    "name": "Saruch / Serug",
+    "clue": "Patriarch in Luke's genealogy.",
+    "references": "Luke 3:35"
+  },
+  {
+    "code": "G4564",
+    "name": "Sarra / Sarah",
+    "clue": "Wife of Abraham.",
+    "references": "Rom 4:19; Heb 11:11"
+  },
+  {
+    "code": "G4569",
+    "name": "Saulus",
+    "clue": "Greek form of Saul; the apostle Paul before/alongside his Roman name.",
+    "references": "Acts 9:1; 13:9"
+  },
+  {
+    "code": "G4580",
+    "name": "Secundus",
+    "clue": "Christian from Thessalonica who travelled with Paul.",
+    "references": "Acts 20:4"
+  },
+  {
+    "code": "G4584",
+    "name": "Semei / Shimei",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:26"
+  },
+  {
+    "code": "G4588",
+    "name": "Sergius",
+    "clue": "Sergius Paulus, proconsul of Cyprus.",
+    "references": "Acts 13:7"
+  },
+  {
+    "code": "G4589",
+    "name": "Seth",
+    "clue": "Son of Adam; ancestor in Luke's genealogy.",
+    "references": "Luke 3:38"
+  },
+  {
+    "code": "G4590",
+    "name": "Shem / Sem",
+    "clue": "Son of Noah; ancestor in Luke's genealogy.",
+    "references": "Luke 3:36"
+  },
+  {
+    "code": "G4609",
+    "name": "Silas",
+    "clue": "Missionary companion of Paul; also called Silvanus.",
+    "references": "Acts 15:22; 16:19"
+  },
+  {
+    "code": "G4610",
+    "name": "Silvanus",
+    "clue": "Christian worker; another form/name associated with Silas.",
+    "references": "1 Pet 5:12; 2 Cor 1:19"
+  },
+  {
+    "code": "G4630",
+    "name": "Sceva",
+    "clue": "Jewish chief priest whose sons attempted an exorcism.",
+    "references": "Acts 19:14"
+  },
+  {
+    "code": "G4672",
+    "name": "Solomon",
+    "clue": "King of Israel; son of David.",
+    "references": "Matt 1:6; 6:29"
+  },
+  {
+    "code": "G4677",
+    "name": "Susanna",
+    "clue": "Woman who supported Jesus' ministry.",
+    "references": "Luke 8:3"
+  },
+  {
+    "code": "G4720",
+    "name": "Stachys",
+    "clue": "Beloved Christian greeted by Paul.",
+    "references": "Rom 16:9"
+  },
+  {
+    "code": "G4734",
+    "name": "Stephanas",
+    "clue": "Christian of Corinth; his household was among Paul's first converts in Achaia.",
+    "references": "1 Cor 1:16; 16:15"
+  },
+  {
+    "code": "G4736",
+    "name": "Stephen",
+    "clue": "One of the seven; first Christian martyr recorded in Acts.",
+    "references": "Acts 6:5; 7:59"
+  },
+  {
+    "code": "G4941",
+    "name": "Syntyche",
+    "clue": "Christian woman at Philippi.",
+    "references": "Phil 4:2"
+  },
+  {
+    "code": "G4986",
+    "name": "Sopater",
+    "clue": "Christian from Berea who travelled with Paul.",
+    "references": "Acts 20:4"
+  },
+  {
+    "code": "G4988",
+    "name": "Sosthenes",
+    "clue": "Ruler of the synagogue at Corinth; also named with Paul in 1 Corinthians.",
+    "references": "Acts 18:17; 1 Cor 1:1"
+  },
+  {
+    "code": "G4989",
+    "name": "Sosipater",
+    "clue": "Christian relative of Paul.",
+    "references": "Rom 16:21"
+  },
+  {
+    "code": "G5000",
+    "name": "Tabitha",
+    "clue": "Disciple raised from the dead by Peter; also called Dorcas.",
+    "references": "Acts 9:36"
+  },
+  {
+    "code": "G5060",
+    "name": "Tertius",
+    "clue": "Scribe who wrote down Romans.",
+    "references": "Rom 16:22"
+  },
+  {
+    "code": "G5061",
+    "name": "Tertullus",
+    "clue": "Orator who accused Paul before Felix.",
+    "references": "Acts 24:1"
+  },
+  {
+    "code": "G5086",
+    "name": "Tiberius",
+    "clue": "Roman emperor during the ministry of John the Baptist.",
+    "references": "Luke 3:1"
+  },
+  {
+    "code": "G5095",
+    "name": "Timothy",
+    "clue": "Young co-worker and son in the faith of Paul.",
+    "references": "Acts 16:1; 1 Tim 1:2"
+  },
+  {
+    "code": "G5096",
+    "name": "Timon",
+    "clue": "One of the seven chosen to serve the church.",
+    "references": "Acts 6:5"
+  },
+  {
+    "code": "G5103",
+    "name": "Titus",
+    "clue": "Co-worker of Paul and recipient of the epistle to Titus.",
+    "references": "2 Cor 2:13; Titus 1:4"
+  },
+  {
+    "code": "G5161",
+    "name": "Trophimus",
+    "clue": "Ephesian Christian who travelled with Paul.",
+    "references": "Acts 20:4; 21:29"
+  },
+  {
+    "code": "G5170",
+    "name": "Tryphaena",
+    "clue": "Christian woman who laboured in the Lord.",
+    "references": "Rom 16:12"
+  },
+  {
+    "code": "G5173",
+    "name": "Tryphosa",
+    "clue": "Christian woman who laboured in the Lord.",
+    "references": "Rom 16:12"
+  },
+  {
+    "code": "G5181",
+    "name": "Tyrannus",
+    "clue": "Owner/teacher associated with the lecture hall in Ephesus.",
+    "references": "Acts 19:9"
+  },
+  {
+    "code": "G5211",
+    "name": "Hymenaeus",
+    "clue": "False teacher named by Paul.",
+    "references": "1 Tim 1:20; 2 Tim 2:17"
+  },
+  {
+    "code": "G5317",
+    "name": "Peleg / Phalek",
+    "clue": "Ancestor in Luke's genealogy.",
+    "references": "Luke 3:35"
+  },
+  {
+    "code": "G5323",
+    "name": "Phanuel",
+    "clue": "Father of Anna the prophetess.",
+    "references": "Luke 2:36"
+  },
+  {
+    "code": "G5344",
+    "name": "Felix",
+    "clue": "Roman governor before whom Paul defended himself.",
+    "references": "Acts 23:24; 24:24"
+  },
+  {
+    "code": "G5347",
+    "name": "Festus",
+    "clue": "Roman governor who succeeded Felix.",
+    "references": "Acts 24:27"
+  },
+  {
+    "code": "G5371",
+    "name": "Philemon",
+    "clue": "Christian addressed in Paul's letter.",
+    "references": "Phlm 1:1"
+  },
+  {
+    "code": "G5372",
+    "name": "Philetus",
+    "clue": "False teacher associated with Hymenaeus.",
+    "references": "2 Tim 2:17"
+  },
+  {
+    "code": "G5378",
+    "name": "Philologus",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:15"
+  },
+  {
+    "code": "G5393",
+    "name": "Phlegon",
+    "clue": "Christian greeted by Paul.",
+    "references": "Rom 16:14"
+  },
+  {
+    "code": "G5402",
+    "name": "Phebe / Phoebe",
+    "clue": "Servant of the church at Cenchrea.",
+    "references": "Rom 16:1"
+  },
+  {
+    "code": "G5415",
+    "name": "Fortunatus",
+    "clue": "Christian from Corinth who visited Paul.",
+    "references": "1 Cor 16:17"
+  },
+  {
+    "code": "G5436",
+    "name": "Phygellus",
+    "clue": "Man in Asia who turned away from Paul.",
+    "references": "2 Tim 1:15"
+  },
+  {
+    "code": "G5514",
+    "name": "Chloe",
+    "clue": "Christian woman whose household reported divisions at Corinth.",
+    "references": "1 Cor 1:11"
+  },
+  {
+    "code": "G5529",
+    "name": "Chuza",
+    "clue": "Steward of Herod; Joanna was his wife.",
+    "references": "Luke 8:3"
+  },
+  {
+    "code": "G5601",
+    "name": "Obed",
+    "clue": "Son of Boaz and Ruth; ancestor of David.",
+    "references": "Matt 1:5"
+  },
+  {
+    "code": "G5617",
+    "name": "Hosea / Osee",
+    "clue": "Prophet whose words Paul quotes.",
+    "references": "Rom 9:25"
+  }
+]

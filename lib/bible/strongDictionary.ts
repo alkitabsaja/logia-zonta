@@ -135,3 +135,17 @@ export async function lookupDefinitions(codes: string[]): Promise<Definition[]> 
     )
   ).filter((entry): entry is Definition => entry !== null);
 }
+
+export async function lookupTranslatedName(code: string): Promise<string | null> {
+  const db = database;
+  if (!db) throw new Error("The dictionary is unavailable.");
+  const [row] = await db.all<{ data: string }>(
+    "SELECT Data AS data FROM Dictionary WHERE Word = ?",
+    [code],
+  );
+  if (typeof row?.data !== "string") return null;
+  const match = row.data.match(/<p>Arti:\s*<strong>([\s\S]*?)<\/strong>/i);
+  if (!match?.[1]) return null;
+  const name = plainText(match[1]);
+  return /^[\p{L}\p{M}'’-]+$/u.test(name) ? name : null;
+}

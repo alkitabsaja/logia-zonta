@@ -41,7 +41,7 @@ export async function inspectBundledBible(): Promise<Edition> {
   };
 }
 
-const bookNames = [
+export const canonicalBookNames = [
   "Genesis",
   "Exodus",
   "Leviticus",
@@ -111,7 +111,7 @@ const bookNames = [
 ];
 
 function bookName(id: number) {
-  return bookNames[id - 1] ?? "Book " + id;
+  return canonicalBookNames[id - 1] ?? "Book " + id;
 }
 
 export function passageName({ book, chapter }: Passage) {
