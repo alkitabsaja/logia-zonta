@@ -114,12 +114,12 @@ export default function NameScramble() {
                 <Pressable
                   key={tile.id}
                   accessibilityRole="button"
-                  accessibilityLabel={`Remove ${tile.letter}`}
+                  accessibilityLabel={`Remove letter ${tile.letter.toLocaleUpperCase()}`}
                   disabled={checked}
                   onPress={() => removeTile(tile)}
                   className="h-10 min-w-9 items-center justify-center rounded-md bg-secondary px-2"
                 >
-                  <Text className="text-base font-semibold text-secondary-foreground">{tile.letter}</Text>
+                  <Text className="font-tile text-xl text-secondary-foreground">{tile.letter.toLocaleUpperCase()}</Text>
                 </Pressable>
               ))}
             </View>
@@ -129,12 +129,12 @@ export default function NameScramble() {
                 <Pressable
                   key={tile.id}
                   accessibilityRole="button"
-                  accessibilityLabel={`Add ${tile.letter}`}
+                  accessibilityLabel={`Add letter ${tile.letter.toLocaleUpperCase()}`}
                   disabled={checked}
                   onPress={() => selectTile(tile)}
                   className="h-11 min-w-10 items-center justify-center rounded-md border border-border bg-card px-3"
                 >
-                  <Text className="text-base font-semibold text-card-foreground">{tile.letter}</Text>
+                  <Text className="font-tile text-xl text-card-foreground">{tile.letter.toLocaleUpperCase()}</Text>
                 </Pressable>
               ))}
             </View>

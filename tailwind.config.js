@@ -7,6 +7,9 @@ module.exports = {
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
+      fontFamily: {
+        tile: ['PTSerif_Bold'],
+      },
       colors: {
         border: {
           DEFAULT: 'hsl(var(--border) / <alpha-value>)',
