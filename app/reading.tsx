@@ -370,7 +370,7 @@ export default function Reading() {
             </Text>
           ) : null}
           {chapter?.title ? (
-            <Text className="text-subtitle text-muted-foreground">{chapter.title}</Text>
+            <Text className="text-subtitle text-muted-foreground" style={{ fontFamily: "DMSans_Regular" }}>{chapter.title}</Text>
           ) : null}
           {chapter?.paragraphs.map((paragraph, paragraphIndex) => (
             <Text
@@ -381,7 +381,7 @@ export default function Reading() {
               )}
               style={[
                 edition.rightToLeft ? styles.rightToLeft : undefined,
-                { fontSize: 19 * fontScale, lineHeight: 30 * fontScale },
+                { fontFamily: "DMSans_Regular", fontSize: 19 * fontScale, lineHeight: 30 * fontScale },
               ]}
               onLayout={(event) => {
                 const measurement = paragraphMeasurements.current[paragraphIndex] ?? {};
