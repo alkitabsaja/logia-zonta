@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { Action, Masthead, ReaderScreen } from "@/components/reader/ReaderUI";
 import { GameFeedback } from "@/components/reader/GameFeedback";
 import { Text } from "@/components/ui/text";
-import { getAllScheduledVerses, getDailyVerseCount, parseDailyVerseLists, type DailyVerseReference } from "@/lib/bible/dailyVerses";
+import { getAllCachedScheduledVerses, parseDailyVerseLists, type DailyVerseReference } from "@/lib/bible/dailyVerses";
 import { loadChapter, passageName } from "@/lib/bible/mySword";
 import { readerHrefForVerse } from "@/lib/bible/deepLinks";
 import { useReader } from "@/lib/bible/readerStore";
@@ -47,7 +47,6 @@ export default function VerseScramble() {
   const openPassage = useReader((state) => state.openPassage);
   const challengeRequest = useRef(0);
   const [pool, setPool] = useState<DailyVerseReference[]>([]);
-  const [listCount, setListCount] = useState(0);
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [available, setAvailable] = useState<WordToken[]>([]);
   const [placed, setPlaced] = useState<WordToken[]>([]);
@@ -102,7 +101,15 @@ export default function VerseScramble() {
       setLoadingSchedule(true);
       setScheduleMessage("");
       try {
-        let url = selectedUrl;
+        const cachedSchedules = savedSchedulesRef.current;
+        const cachedPool = getAllCachedScheduledVerses(cachedSchedules, books);
+        if (active && cachedPool.length) {
+          setPool(cachedPool);
+          setLoadingSchedule(false);
+          setScheduleMessage(`Using ${cachedPool.length} verses from downloaded lists.`);
+          void chooseVerse(cachedPool);
+        }
+        let url = selectedUrl || Object.keys(cachedSchedules)[0] || "";
         let index = savedIndex;
         if (!url) {
           if (!index) {
@@ -116,15 +123,7 @@ export default function VerseScramble() {
           if (active) setSelectedUrl(url);
         }
 
-        let source = savedSchedulesRef.current[url] ?? "";
-        if (source && active) {
-          const cachedPool = getAllScheduledVerses(source, books);
-          setPool(cachedPool);
-          setListCount(getDailyVerseCount(source));
-          setLoadingSchedule(false);
-          setScheduleMessage(cachedPool.length ? "Offline: using your downloaded daily verse list." : "This list has no verses in the active Bible edition.");
-          if (cachedPool.length) void chooseVerse(cachedPool);
-        }
+        let source = cachedSchedules[url] ?? "";
 
         try {
           const response = await fetch(url);
@@ -132,17 +131,23 @@ export default function VerseScramble() {
           source = await response.text();
           if (!active) return;
           cacheSchedule(url, source);
-          const references = getAllScheduledVerses(source, books);
+          const updatedSchedules = Object.fromEntries(Object.entries({ ...cachedSchedules, [url]: source }).slice(-8));
+          const references = getAllCachedScheduledVerses(updatedSchedules, books);
           setPool(references);
-          setListCount(getDailyVerseCount(source));
           setLoadingSchedule(false);
-          setScheduleMessage(references.length ? "" : "This list has no verses in the active Bible edition.");
+          setScheduleMessage(`Using ${references.length} verses from downloaded lists.`);
           if (references.length) void chooseVerse(references);
         } catch (error) {
           if (!active) return;
-          if (source) {
-            setScheduleMessage("Offline: using your downloaded daily verse list.");
+          if (cachedPool.length) {
+            setScheduleMessage(`Offline: using ${cachedPool.length} verses from downloaded lists.`);
             setLoadingSchedule(false);
+          } else if (source) {
+            const offlinePool = getAllCachedScheduledVerses(cachedSchedules, books);
+            setPool(offlinePool);
+            setScheduleMessage(`Offline: using ${offlinePool.length} verses from downloaded lists.`);
+            setLoadingSchedule(false);
+            if (offlinePool.length) void chooseVerse(offlinePool);
           } else {
             setScheduleMessage(error instanceof Error ? error.message : "The daily verse list could not be opened.");
             setLoadingSchedule(false);
@@ -190,7 +195,7 @@ export default function VerseScramble() {
         <View>
           <Text className="text-h2 text-foreground">Put the verse in order</Text>
           <Text className="mt-2 text-base leading-7 text-muted-foreground">
-            Tap the words in order. Each round uses a random verse from your daily verse list.
+            Tap the words in order. Each round uses a random verse from your downloaded daily verse lists.
           </Text>
         </View>
 
@@ -201,7 +206,7 @@ export default function VerseScramble() {
           <>
             <View className="rounded-xl border border-border bg-card px-4 py-4">
               <Text className="text-caption text-muted-foreground">
-                {listCount} verses in this list{pool.length < listCount ? ` · ${pool.length} available in this Bible` : ""}
+                {pool.length} verses available from downloaded lists
               </Text>
               <Text className="mt-1 text-h4 text-card-foreground">{challenge.reference.theme || "Daily verse"}</Text>
               <Text className="mt-2 text-sm text-muted-foreground">{placed.length} of {challenge.words.length} words placed</Text>

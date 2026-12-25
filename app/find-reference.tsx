@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { Action, Masthead, ReaderScreen } from "@/components/reader/ReaderUI";
 import { GameFeedback } from "@/components/reader/GameFeedback";
 import { Text } from "@/components/ui/text";
-import { getAllScheduledVerses, getDailyVerseCount, parseDailyVerseLists, type DailyVerseReference } from "@/lib/bible/dailyVerses";
+import { getAllCachedScheduledVerses, parseDailyVerseLists, type DailyVerseReference } from "@/lib/bible/dailyVerses";
 import { loadChapter, passageName } from "@/lib/bible/mySword";
 import { readerHrefForVerse } from "@/lib/bible/deepLinks";
 import { useReader } from "@/lib/bible/readerStore";
@@ -51,7 +51,6 @@ export default function FindReference() {
   const openPassage = useReader((state) => state.openPassage);
   const requestId = useRef(0);
   const [pool, setPool] = useState<DailyVerseReference[]>([]);
-  const [listCount, setListCount] = useState(0);
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [selectedAnswer, setSelectedAnswer] = useState("");
   const [answerFeedback, setAnswerFeedback] = useState<"correct" | "try-again" | null>(null);
@@ -102,7 +101,15 @@ export default function FindReference() {
       setLoadingSchedule(true);
       setMessage("");
       try {
-        let url = selectedUrl;
+        const cachedSchedules = savedSchedulesRef.current;
+        const cachedPool = getAllCachedScheduledVerses(cachedSchedules, books);
+        if (active && cachedPool.length) {
+          setPool(cachedPool);
+          setLoadingSchedule(false);
+          setMessage(`Using ${cachedPool.length} verses from downloaded lists.`);
+          void chooseVerse(cachedPool);
+        }
+        let url = selectedUrl || Object.keys(cachedSchedules)[0] || "";
         let index = savedIndex;
         if (!url) {
           if (!index) {
@@ -116,16 +123,7 @@ export default function FindReference() {
           if (active) setSelectedUrl(url);
         }
 
-        let source = savedSchedulesRef.current[url] ?? "";
-        if (source && active) {
-          const cachedPool = getAllScheduledVerses(source, books);
-          const total = getDailyVerseCount(source);
-          setPool(cachedPool);
-          setListCount(total);
-          setLoadingSchedule(false);
-          setMessage(cachedPool.length < total ? `Offline: ${cachedPool.length} verses are available in this Bible edition.` : "Offline: using your downloaded daily verse list.");
-          void chooseVerse(cachedPool);
-        }
+        let source = cachedSchedules[url] ?? "";
 
         try {
           const response = await fetch(url);
@@ -133,18 +131,23 @@ export default function FindReference() {
           source = await response.text();
           if (!active) return;
           cacheSchedule(url, source);
-          const references = getAllScheduledVerses(source, books);
-          const total = getDailyVerseCount(source);
+          const updatedSchedules = Object.fromEntries(Object.entries({ ...cachedSchedules, [url]: source }).slice(-8));
+          const references = getAllCachedScheduledVerses(updatedSchedules, books);
           setPool(references);
-          setListCount(total);
           setLoadingSchedule(false);
-          setMessage(references.length < total ? `${references.length} verses are available in this Bible edition.` : "");
+          setMessage(`Using ${references.length} verses from downloaded lists.`);
           void chooseVerse(references);
         } catch (error) {
           if (!active) return;
-          if (source) {
-            setMessage(`Offline: ${getAllScheduledVerses(source, books).length} verses are available in this Bible edition.`);
+          if (cachedPool.length) {
+            setMessage(`Offline: using ${cachedPool.length} verses from downloaded lists.`);
             setLoadingSchedule(false);
+          } else if (source) {
+            const offlinePool = getAllCachedScheduledVerses(cachedSchedules, books);
+            setPool(offlinePool);
+            setMessage(`Offline: using ${offlinePool.length} verses from downloaded lists.`);
+            setLoadingSchedule(false);
+            if (offlinePool.length) void chooseVerse(offlinePool);
           } else {
             setMessage(error instanceof Error ? error.message : "The daily verse list could not be opened.");
             setLoadingSchedule(false);
@@ -175,7 +178,7 @@ export default function FindReference() {
         <View>
           <Text className="text-h2 text-foreground">Where is this verse?</Text>
           <Text className="mt-2 text-base leading-7 text-muted-foreground">
-            Read the verse and choose its reference from your daily verse list.
+            Read the verse and choose its reference from your downloaded daily verse lists.
           </Text>
         </View>
 
@@ -185,7 +188,7 @@ export default function FindReference() {
           <>
             <View className="rounded-xl border border-border bg-card p-4">
               <Text className="text-caption text-muted-foreground">
-                {listCount} verses in this list{pool.length < listCount ? ` · ${pool.length} available in this Bible` : ""}
+                {pool.length} verses available from downloaded lists
               </Text>
               <Text className="mt-3 text-lg leading-8 text-card-foreground">“{challenge.text}”</Text>
             </View>

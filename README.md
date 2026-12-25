@@ -8,9 +8,7 @@ Quiet Verse is a small Bible reader for Android and iPhone. The bundled Kitab Su
 - The public privacy policy is available at /privacy-policy for sharing with app store listings.
 - The public Terms of Service is available at /terms-of-service.
 - /book-order is an offline game that asks readers to drag ten books by a dedicated grip into canonical order, with whole Bible, Old Testament, and New Testament rounds.
-- The reader menu’s Games tab also includes Verse scramble, which draws random references from the selected daily verse list and checks against the active Bible edition, using cached schedules offline.
-- Verse completion is another Games tab option; choose the missing word from a random verse in the selected daily list.
-- Find reference shows a random playable verse from the selected daily list and asks readers to choose its reference.
+- The reader menu’s Games tab also includes Verse scramble, Verse completion, and Find reference. They draw from all cached daily verse lists and use the active Bible edition, so downloaded lists remain playable offline.
 - Who is? is an offline multiple-choice game with Bible character clues, names, and references from the alkitabsaja NT names list. Ambiguous shared-name entries and the place entry for Ephraim are omitted.
 - Name scramble is an offline letter-tile game that uses Indonesian name spellings from the bundled Strong dictionary when available, with the NT names list as a fallback.
 - Game results use bold, high-contrast feedback panels, with answer choices highlighted after a correct response.
@@ -25,7 +23,7 @@ Study mode underlines tagged words in the full chapter. Tap a word for a definit
 
 Reading plans are available from the reader menu. Choose one or combine the New Testament, Old Testament, and whole-Bible presets. Whole-Bible plans start in the New Testament and continue into the Old Testament. Marking a reading done advances to the next assigned chapter or chapters, and progress is saved on the device. Whole-Bible plans can show New Testament readings from the bundled edition; a full Bible edition is needed to continue into the Old Testament. The Today screen in the reader menu brings the active daily verse and current plan chapters together.
 
-Verse memorization is available from the reader menu. The first themed schedule loads by default; readers can choose another list, copy or practice the date’s verse using the active Bible edition, and save learned marks on the device. The schedule index and selected schedule are saved for offline use; the screen checks the online index when opened so newly added lists appear.
+Verse memorization is available from the reader menu. The first themed schedule loads by default; readers can select multiple lists, copy or practice each date’s verse using the active Bible edition, and save learned marks on the device. The schedule index and selected schedules are saved for offline use; the screen checks the online index when opened so newly added lists appear.
 
 No account, backend, or environment variables are required.
 

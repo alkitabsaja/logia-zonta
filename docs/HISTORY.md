@@ -8,7 +8,7 @@
 - Bundle the newer KSL New Testament export and check its GitHub file revision for updates in the Bible library.
 - Let readers load MySword Bible downloads from a user-provided online catalog and switch editions after import.
 - Add offline composable reading plans with saved chapter progress and New Testament-first whole-Bible schedules.
-- Add daily verse memorization with a default schedule, verse copying, offline schedule downloads, and on-device progress.
+- Add multi-list daily verse memorization with a default schedule, verse copying, offline schedule downloads, and on-device progress.
 - Add a public privacy policy route for app store submission.
 - Add a public Terms of Service route for app store submission.
 - Generate a separate static web page for each app route.
@@ -22,3 +22,4 @@
 - Make correct, incorrect, and revealed results more visible across all Bible games with shared feedback styling.
 - Use uppercase PT Serif letter tiles in Name scramble so similar letters are easier to distinguish.
 - Add a chapter-count quiz covering the fixed 66-book canon.
+- Let all verse games draw from every locally cached daily verse list.

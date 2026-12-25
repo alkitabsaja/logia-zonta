@@ -73,6 +73,14 @@ export function getAllScheduledVerses(source: string, books: Book[]): DailyVerse
   });
 }
 
+export function getAllCachedScheduledVerses(schedules: Record<string, string>, books: Book[]): DailyVerseReference[] {
+  const references = Object.values(schedules).flatMap((source) => getAllScheduledVerses(source, books));
+  return [...new Map(references.map((reference) => [
+    `${reference.book}:${reference.chapter}:${reference.verse}:${reference.verseEnd}`,
+    reference,
+  ])).values()];
+}
+
 export function getScheduledVerse(source: string, books: Book[], date = new Date()): ScheduledVerse | null {
   const section = parseSchedule(source).filter(({ month }) => month === date.getMonth());
   if (!section.length) return null;
