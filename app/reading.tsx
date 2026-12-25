@@ -315,21 +315,24 @@ export default function Reading() {
           accessibilityHint="Opens the passage picker"
           trail="ChevronDown"
           className="min-w-0 flex-1 justify-start px-0"
+          style={{ flex: 1, minWidth: 0, justifyContent: "flex-start", paddingHorizontal: 0 }}
           textClassName="shrink text-h2 text-foreground"
           onPress={() => router.push("/passage")}
         />
-        <Action
-          icon="ChevronLeft"
-          accessibilityLabel="Previous chapter"
-          disabled={!previous}
-          onPress={() => previous && openPassage(previous)}
-        />
-        <Action
-          icon="ChevronRight"
-          accessibilityLabel="Next chapter"
-          disabled={!next}
-          onPress={() => next && openPassage(next)}
-        />
+        <View className="flex-row items-center" style={{ flexShrink: 0, marginLeft: "auto" }}>
+          <Action
+            icon="ChevronLeft"
+            accessibilityLabel="Previous chapter"
+            disabled={!previous}
+            onPress={() => previous && openPassage(previous)}
+          />
+          <Action
+            icon="ChevronRight"
+            accessibilityLabel="Next chapter"
+            disabled={!next}
+            onPress={() => next && openPassage(next)}
+          />
+        </View>
       </Masthead>
       {status === "loading" || (status === "ready" && chapter === undefined) ? (
         <View className="flex-1 items-center justify-center gap-3 px-7">
