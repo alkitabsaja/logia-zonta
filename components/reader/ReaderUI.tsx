@@ -158,8 +158,8 @@ export function ReaderMenu({
               />
             </View>
 
+            <ScrollView className="flex-1" contentContainerClassName="gap-2 pb-4" showsVerticalScrollIndicator>
             {tab === "menu" ? (
-              <ScrollView className="flex-1" contentContainerClassName="gap-2 pb-4" showsVerticalScrollIndicator>
               <View className="gap-2">
                 <DrawerItem icon="Sun" label="Today" detail="Verse and reading" onPress={() => run(onToday)} />
                 <DrawerItem icon="Library" label="Bible library" onPress={() => run(onLibrary)} />
@@ -194,9 +194,8 @@ export function ReaderMenu({
                   </View>
                 </View>
               </View>
-              </ScrollView>
             ) : tab === "games" ? (
-              <View className="flex-1 gap-2">
+              <View className="gap-2">
                 <Text className="mb-2 text-sm leading-6 text-muted-foreground">Quick Bible games for reading and recall.</Text>
                 <DrawerItem icon="ListOrdered" label="Book order" detail="Arrange Bible books" onPress={() => run(onBookOrder)} />
                 <DrawerItem icon="Shuffle" label="Verse scramble" detail="Put a daily verse in order" onPress={() => run(onVerseScramble)} />
@@ -208,7 +207,7 @@ export function ReaderMenu({
               </View>
             ) : tab === "history" ? (
               history.length ? (
-                <ScrollView className="-mx-2 flex-1" contentContainerClassName="gap-1 px-2 pb-3">
+                <View className="-mx-2 gap-1 px-2">
                   {history.map((item) => (
                     <DrawerItem
                       key={item.book + ":" + item.chapter}
@@ -217,7 +216,7 @@ export function ReaderMenu({
                       onPress={() => run(() => onOpenHistoryPassage(item))}
                     />
                   ))}
-                </ScrollView>
+                </View>
               ) : (
                 <DrawerEmptyState
                   icon="History"
@@ -226,7 +225,7 @@ export function ReaderMenu({
                 />
               )
             ) : bookmarks.length ? (
-              <ScrollView className="-mx-2 flex-1" contentContainerClassName="gap-1 px-2 pb-3">
+              <View className="-mx-2 gap-1 px-2">
                 {bookmarks.map((item) => (
                   <View key={item.book + ":" + item.chapter + ":" + item.start + ":" + item.end} className="flex-row items-center">
                     <DrawerItem
@@ -242,7 +241,7 @@ export function ReaderMenu({
                     />
                   </View>
                 ))}
-              </ScrollView>
+              </View>
             ) : (
               <DrawerEmptyState
                 icon="Bookmark"
@@ -250,6 +249,7 @@ export function ReaderMenu({
                 message="Select a verse while reading and tap Save to keep it here."
               />
             )}
+            </ScrollView>
 
             <View className="mt-auto border-t border-border pt-4">
               <View className="flex-row items-center gap-2 px-1">

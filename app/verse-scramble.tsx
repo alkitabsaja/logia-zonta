@@ -224,6 +224,15 @@ export default function VerseScramble() {
 
             {feedback === "correct" || feedback === "give-up" ? (
               <GameFeedback tone={feedback === "correct" ? "success" : "reveal"} title={feedback === "correct" ? "Correct!" : "Verse revealed"}>
+                {feedback === "give-up" ? (
+                  <View className="gap-1">
+                    <Text className="text-sm font-semibold text-card-foreground">Your arrangement</Text>
+                    <Text className="text-base leading-7 text-card-foreground">
+                      {placed.length ? placed.map(({ text }) => text).join(" ") : "You hadn’t arranged any words yet."}
+                    </Text>
+                  </View>
+                ) : null}
+                {feedback === "give-up" ? <Text className="mt-2 text-sm font-semibold text-card-foreground">Correct verse</Text> : null}
                 <Text className="text-base leading-7 text-card-foreground">“{challenge.text}”</Text>
                 <Text className="text-sm text-muted-foreground">
                   {passageName(challenge.reference)}:{challenge.reference.verse}
@@ -283,8 +292,6 @@ export default function VerseScramble() {
               className="self-center"
               disabled={loadingVerse || feedback === "correct" || feedback === "give-up"}
               onPress={() => {
-                setPlaced(challenge.words);
-                setAvailable([]);
                 setFeedback("give-up");
               }}
             />
