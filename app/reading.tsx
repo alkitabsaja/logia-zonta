@@ -315,8 +315,13 @@ export default function Reading() {
           accessibilityHint="Opens the passage picker"
           trail="ChevronDown"
           className="min-w-0 flex-1 justify-start px-0"
+          textClassName="shrink text-foreground"
           style={{ flex: 1, minWidth: 0, justifyContent: "flex-start", paddingHorizontal: 0 }}
-          textClassName="shrink text-h2 text-foreground"
+          textStyle={{
+            fontFamily: theme.typography.h2?.fontFamily,
+            fontSize: Number.parseFloat(theme.typography.h2?.fontSize ?? "21"),
+            fontWeight: theme.typography.h2?.fontWeight as "700" | undefined,
+          }}
           onPress={() => router.push("/passage")}
         />
         <View className="flex-row items-center" style={{ flexShrink: 0, marginLeft: "auto" }}>

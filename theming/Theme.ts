@@ -7,6 +7,7 @@ interface Typography {
 
 export interface Theme {
   name: string;
+  readerHighlight?: string;
   colors: {
     background?: string;
     foreground?: string;

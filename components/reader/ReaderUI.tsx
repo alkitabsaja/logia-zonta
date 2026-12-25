@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, View, type PressableProps, type StyleProp, type ViewStyle } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Constants from "expo-constants";
 
@@ -327,6 +327,7 @@ type ActionProps = Omit<PressableProps, "children" | "style"> & {
   variant?: "plain" | "soft" | "primary" | "outline";
   className?: string;
   textClassName?: string;
+  textStyle?: StyleProp<TextStyle>;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -337,6 +338,7 @@ export function Action({
   variant = "plain",
   className,
   textClassName,
+  textStyle,
   disabled,
   style,
   ...props
@@ -377,7 +379,7 @@ export function Action({
     >
       {icon ? <LucideIcon name={icon} className={cn("h-[18px] w-[18px]", color)} /> : null}
       {label ? (
-        <Text className={cn("text-button", color, textClassName)} numberOfLines={1}>
+        <Text className={cn("text-button", color, textClassName)} style={textStyle} numberOfLines={1}>
           {label}
         </Text>
       ) : null}

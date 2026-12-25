@@ -1,12 +1,13 @@
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FlatList, Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 
 import { Action, Masthead, ReaderScreen } from "@/components/reader/ReaderUI";
 import { Text } from "@/components/ui/text";
 import LucideIcon from "@/lib/icons/LucideIcon";
-import { passageName } from "@/lib/bible/mySword";
+import { loadChapter, passageName } from "@/lib/bible/mySword";
 import { currentEdition, useReader } from "@/lib/bible/readerStore";
+import { readerHrefForVerse } from "@/lib/bible/deepLinks";
 import { cn } from "@/lib/utils";
 
 export default function PassagePicker() {
@@ -21,9 +22,23 @@ export default function PassagePicker() {
   const [bookChoice, setBookChoice] = useState<number>();
   const selectedBook = bookChoice ?? passage.book;
   const [choosingBook, setChoosingBook] = useState(false);
+  const [chapterChoice, setChapterChoice] = useState<number>();
+  const [verseNumbers, setVerseNumbers] = useState<number[]>([]);
   const book = books.find(({ id }) => id === selectedBook);
   const showBooks = choosingBook || !book;
   const chapters = book?.chapters ?? [];
+  const selectedChapter = chapterChoice ?? passage.chapter;
+  useEffect(() => {
+    let active = true;
+    setVerseNumbers([]);
+    if (chapterChoice === undefined) return () => { active = false; };
+    void loadChapter(edition.id, { book: selectedBook, chapter: chapterChoice }).then((result) => {
+      if (active) setVerseNumbers(result.verses.map(({ number }) => number));
+    }).catch(() => {
+      if (active) setVerseNumbers([]);
+    });
+    return () => { active = false; };
+  }, [chapterChoice, edition.id, selectedBook]);
   const sections = [
     { title: "Old Testament", data: books.filter(({ id }) => id <= 39) },
     { title: "New Testament", data: books.filter(({ id }) => id >= 40 && id <= 66) },
@@ -70,7 +85,11 @@ export default function PassagePicker() {
                 onPress={() => setChoosingBook(true)}
               />
               <LucideIcon name="ChevronRight" className="h-4 w-4 text-muted-foreground" />
-              <Text className="text-caption text-muted-foreground">Chapter</Text>
+              <Action label="Chapter" className="px-1.5" onPress={() => setChapterChoice(undefined)} />
+              {chapterChoice !== undefined ? <>
+                <LucideIcon name="ChevronRight" className="h-4 w-4 text-muted-foreground" />
+                <Text className="text-caption text-muted-foreground">Verse</Text>
+              </> : null}
             </>
           ) : null}
         </View>
@@ -110,6 +129,7 @@ export default function PassagePicker() {
                       )}
                       onPress={() => {
                         setBookChoice(item.id);
+                        setChapterChoice(undefined);
                         setChoosingBook(false);
                       }}
                     >
@@ -123,30 +143,37 @@ export default function PassagePicker() {
         </ScrollView>
       ) : (
         <FlatList
-          key={"chapters-" + selectedBook + "-" + columns}
+          key={(chapterChoice === undefined ? "chapters-" : "verses-") + selectedBook + "-" + (chapterChoice ?? "") + "-" + columns}
           className="flex-1"
           contentContainerClassName="px-6 pb-5 pt-5"
-          data={chapters}
+          data={chapterChoice === undefined ? chapters : verseNumbers}
           numColumns={columns}
           keyExtractor={(chapter) => String(chapter)}
           ListHeaderComponent={
             <Text accessibilityRole="header" className="mb-3 text-h2 text-foreground">
-              Choose a chapter
+              {chapterChoice === undefined ? "Choose a chapter" : "Choose a verse"}
             </Text>
           }
           renderItem={({ item }) => {
-            const isCurrent = selectedBook === passage.book && item === passage.chapter;
+            const isCurrent = chapterChoice === undefined
+              ? selectedBook === passage.book && item === passage.chapter
+              : false;
             return (
               <View className={cn("p-[3px]", columns === 5 ? "w-1/5" : "w-1/6")}>
                 <Action
                   label={String(item)}
-                  accessibilityLabel={passageName({ book: selectedBook, chapter: item })}
+                  accessibilityLabel={chapterChoice === undefined ? passageName({ book: selectedBook, chapter: item }) : `Verse ${item}`}
                   accessibilityState={{ selected: isCurrent }}
                   variant={isCurrent ? "soft" : "outline"}
                   className={cn("min-w-0 px-0", isCurrent && "border border-primary")}
                   onPress={() => {
-                    openPassage({ book: selectedBook, chapter: item }, true);
-                    backToReading();
+                    if (chapterChoice === undefined) {
+                      setChapterChoice(item);
+                    } else {
+                      const verse = { book: selectedBook, chapter: selectedChapter, verse: item, verseEnd: item };
+                      openPassage(verse, true);
+                      router.replace(readerHrefForVerse(verse));
+                    }
                   }}
                 />
               </View>
