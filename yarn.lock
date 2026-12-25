@@ -1738,10 +1738,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@expo-google-fonts/cormorant-garamond@npm:^0.4.1":
+  version: 0.4.1
+  resolution: "@expo-google-fonts/cormorant-garamond@npm:0.4.1"
+  checksum: 10c0/c6125d72b62fad04b6837cd3c020f1604b6eb74d0a5228ff6240e10505211c052365fbefcd8fd9bdc1c46c38bf74190f6654d54e11015bf8ddd3b4c4d9e05121
+  languageName: node
+  linkType: hard
+
 "@expo-google-fonts/dev@npm:^0.4.94":
   version: 0.4.94
   resolution: "@expo-google-fonts/dev@npm:0.4.94"
   checksum: 10c0/69e87ef3bdbcccdc1a33d6584ef9253449bc3105ebe214138ad1aade8bdc7bba6bf76be9085ffa3d03b86450bf253656802c53ffa5692a8d04a0d59ca683935b
+  languageName: node
+  linkType: hard
+
+"@expo-google-fonts/dm-serif-text@npm:^0.4.1":
+  version: 0.4.1
+  resolution: "@expo-google-fonts/dm-serif-text@npm:0.4.1"
+  checksum: 10c0/62c8f7a804300e7f54f4e74bc8e3bebe2752a3c348d24c55eb8a5fae57cb6c2226b5e79cbec5ae65380f250597709846a34379e6ed6cc3600756a6e487901239
   languageName: node
   linkType: hard
 
@@ -11371,7 +11385,9 @@ __metadata:
     "@babel/core": "npm:^7.29.0"
     "@eslint/compat": "npm:^1.4.1"
     "@eslint/js": "npm:^8.57.0"
+    "@expo-google-fonts/cormorant-garamond": "npm:^0.4.1"
     "@expo-google-fonts/dev": "npm:^0.4.94"
+    "@expo-google-fonts/dm-serif-text": "npm:^0.4.1"
     "@expo-google-fonts/inter": "npm:^0.4.1"
     "@expo/metro-runtime": "npm:~56.0.21"
     "@expo/vector-icons": "npm:^15.0.3"

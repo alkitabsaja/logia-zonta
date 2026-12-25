@@ -34,11 +34,13 @@ const lightTheme: Theme = {
   typography: {
     h1: {
       fontSize: "24px",
-      fontFamily: "PTSerif_Bold",
+      fontFamily: "DMSerifText_400Regular",
+      fontWeight: "700",
     },
     h2: {
       fontSize: "21px",
-      fontFamily: "PTSerif_Bold",
+      fontFamily: "DMSerifText_400Regular",
+      fontWeight: "700",
     },
     h3: {
       fontSize: "20px",
@@ -58,7 +60,7 @@ const lightTheme: Theme = {
     },
     body: {
       fontSize: "19px",
-      fontFamily: "PTSerif_Regular",
+      fontFamily: "DMSerifText_400Regular",
     },
     caption: {
       fontSize: "13px",
@@ -70,7 +72,7 @@ const lightTheme: Theme = {
     },
     subtitle: {
       fontSize: "14px",
-      fontFamily: "PTSerif_Italic",
+      fontFamily: "DMSerifText_400Regular_Italic",
     },
   },
 };

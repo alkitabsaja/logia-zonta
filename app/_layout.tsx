@@ -15,6 +15,7 @@ import { useColorScheme } from "@/lib/useColorScheme";
 import { ThemeProvider, useTheme } from "@/theming/ThemeProvider";
 import darkTheme from "@/theming/themes/dark";
 import lightTheme from "@/theming/themes/light";
+import { colorProfileTheme, colorProfileThemes } from "@/theming/colorProfiles";
 import { useFonts } from "expo-font";
 import { readerFonts } from "@/theming/reader-fonts";
 import { useReader } from "@/lib/bible/readerStore";
@@ -41,10 +42,18 @@ function RootContent() {
   const [portalContainer, setPortalContainer] = React.useState<View | null>(null);
   const { isDarkColorScheme } = useColorScheme();
   const { theme, setTheme } = useTheme();
+  const colorProfile = useReader((state) => state.colorProfile);
+  const appearance = useReader((state) => state.appearance);
   const [isColorSchemeLoaded, setIsColorSchemeLoaded] = React.useState(false);
 
   const [fontsLoaded, fontError] = useFonts(readerFonts);
   const isLoadingFonts = !fontsLoaded && !fontError;
+
+  React.useEffect(() => {
+    const isDarkAppearance = appearance === "dark" || (appearance === "system" && isDarkColorScheme);
+    const profileTheme = colorProfileTheme(colorProfile, isDarkAppearance);
+    setTheme(profileTheme?.name ?? (isDarkAppearance ? "dark" : "light"));
+  }, [appearance, colorProfile, isDarkColorScheme, setTheme]);
 
   React.useEffect(() => {
     if (
@@ -97,15 +106,6 @@ function RootContent() {
   }, [theme, isDarkColorScheme]);
 
   React.useEffect(() => {
-    if (isDarkColorScheme && theme.name !== "dark") {
-      setTheme("dark");
-    }
-    if (!isDarkColorScheme && theme.name !== "light") {
-      setTheme("light");
-    }
-  }, [isDarkColorScheme]);
-
-  React.useEffect(() => {
     if (hasMounted.current) {
       return;
     }
@@ -134,10 +134,11 @@ function RootContent() {
       value={{ container: portalContainer as unknown as HTMLElement | null }}
     >
       <NavigationThemeProvider value={navigationTheme}>
-        <StatusBar style={isDarkColorScheme ? "light" : "dark"} />
+        <StatusBar style={theme.name === "dark" || theme.name.endsWith("-dark") ? "light" : "dark"} />
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="index" options={{ title: "Quiet Verse Mobile" }} />
           <Stack.Screen name="reading" options={{ title: "Reading" }} />
+          <Stack.Screen name="display-settings" options={{ title: "Display settings" }} />
           <Stack.Screen name="passage" options={{ title: "Choose passage" }} />
           <Stack.Screen name="library" options={{ title: "Bible library" }} />
           <Stack.Screen name="search" options={{ title: "Search the Bible" }} />
@@ -196,9 +197,10 @@ export default function RootLayout() {
   return (
     <ThemeProvider
       initialThemeName={isDarkColorScheme ? "dark" : "light"}
-      themes={[lightTheme, darkTheme]}
+      themes={[lightTheme, darkTheme, ...colorProfileThemes]}
     >
       <RootContent />
     </ThemeProvider>
   );
 }
+

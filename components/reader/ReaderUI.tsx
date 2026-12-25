@@ -40,8 +40,6 @@ export function Masthead({ children }: { children: ReactNode }) {
 
 type ReaderMenuProps = {
   studying: boolean;
-  fontScale: number;
-  onFontScaleChange: (fontScale: number) => void;
   history: Passage[];
   bookmarks: Bookmark[];
   passageLabel: (passage: Passage) => string;
@@ -55,6 +53,7 @@ type ReaderMenuProps = {
   onReadingPlans: () => void;
   onMemorize: () => void;
   onToday: () => void;
+  onDisplaySettings: () => void;
   onBookOrder: () => void;
   onVerseScramble: () => void;
   onVerseCompletion: () => void;
@@ -69,8 +68,6 @@ type DrawerTab = "menu" | "history" | "bookmarks" | "games";
 /** A compact reader-first navigation drawer. */
 export function ReaderMenu({
   studying,
-  fontScale,
-  onFontScaleChange,
   history,
   bookmarks,
   passageLabel,
@@ -84,6 +81,7 @@ export function ReaderMenu({
   onReadingPlans,
   onMemorize,
   onToday,
+  onDisplaySettings,
   onBookOrder,
   onVerseScramble,
   onVerseCompletion,
@@ -172,27 +170,7 @@ export function ReaderMenu({
                   detail={studying ? "On" : "Tap tagged words for definitions"}
                   onPress={() => run(onStudyMode)}
                 />
-                <View className="my-3 h-px bg-border" />
-                <View className="flex-row items-center justify-between rounded-lg bg-muted/50 px-3 py-2">
-                  <View>
-                    <Text className="text-button text-foreground">Text size</Text>
-                    <Text className="mt-0.5 text-caption text-muted-foreground">{Math.round(fontScale * 100)}%</Text>
-                  </View>
-                  <View className="flex-row items-center gap-1">
-                    <Action
-                      icon="Minus"
-                      accessibilityLabel="Make text smaller"
-                      disabled={fontScale <= 0.8}
-                      onPress={() => onFontScaleChange(fontScale - 0.1)}
-                    />
-                    <Action
-                      icon="Plus"
-                      accessibilityLabel="Make text larger"
-                      disabled={fontScale >= 1.6}
-                      onPress={() => onFontScaleChange(fontScale + 0.1)}
-                    />
-                  </View>
-                </View>
+                <DrawerItem icon="SlidersHorizontal" label="Display settings" detail="Text size and colors" onPress={() => run(onDisplaySettings)} />
               </View>
             ) : tab === "games" ? (
               <View className="gap-2">

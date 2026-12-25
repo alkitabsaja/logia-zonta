@@ -15,7 +15,8 @@ Quiet Verse is a small Bible reader for Android and iPhone. The bundled Kitab Su
 - Chapter count is an offline game that asks how many chapters each book has, using the fixed 66-book canon and its standard chapter counts.
 - The reader uses the source file’s paragraph breaks and hides study annotations. The bundled KSL retains its original Strong’s tags.
 - Native builds use Expo SQLite and the app’s local documents directory. The web preview uses SQLite in WebAssembly and browser storage. The browser can read the bundled edition after loading the app and its assets.
-- The Linen and Ink theme uses bundled PT Serif and DM Sans fonts and follows the system’s light or dark appearance.
+- The Linen and Ink theme bundles DM Serif Text, DM Sans, Inter, and Cormorant Garamond for offline reading. Display Settings lets readers choose the Bible text family and standard or semibold weight.
+- Display settings are available from the reader menu. Text size, appearance, and color profile are saved on the device; each color profile has light and dark treatments, alongside System, Light, and Dark appearance choices. Fonts are bundled for offline use.
 - The web export generates a static HTML page for each route, including the privacy policy and Terms of Service. The published web app can be installed as a PWA. It caches the app shell and files as they load, so previously opened content remains available offline. While open, it checks the server for a newer build every six hours and offers a refresh when one is ready. Install and offline support require the published HTTPS web app; the development preview does not register the service worker.
 - Vercel builds the web export from the repository root and serves the generated dist directory with clean URLs, so routes such as /privacy-policy and /terms-of-service resolve directly.
 

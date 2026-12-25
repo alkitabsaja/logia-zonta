@@ -14,6 +14,8 @@ import {
 } from "./mySword";
 import type { PickedBible } from "./platform.types";
 import { DEFAULT_READING_PLAN_IDS, localDateKey } from "./readingPlans";
+import { COLOR_PROFILE_IDS } from "@/theming/colorProfiles";
+import type { ReadingFont, ReadingFontWeight } from "@/theming/reader-fonts";
 import {
   pickBible,
   readBible,
@@ -37,6 +39,10 @@ type Preferences = {
   history: Passage[];
   bookmarks: Bookmark[];
   fontScale: number;
+  readingFont: ReadingFont;
+  readingFontWeight: ReadingFontWeight;
+  colorProfile: string;
+  appearance: string;
   readingPlans: string[];
   readingPlanStartDate: string;
   readingPlanStarts: Record<string, string>;
@@ -58,6 +64,10 @@ type ReaderState = Preferences & {
   initialize: () => Promise<void>;
   openPassage: (passage: Passage, recordHistory?: boolean) => void;
   setFontScale: (fontScale: number) => void;
+  setReadingFont: (font: ReadingFont) => void;
+  setReadingFontWeight: (weight: ReadingFontWeight) => void;
+  setColorProfile: (colorProfile: string) => void;
+  setAppearance: (appearance: string) => void;
   setReadingPlans: (readingPlans: string[]) => void;
   advanceReadingPlan: (planId: string, chapterCount: number) => void;
   setDailyVerseListUrl: (url: string) => void;
@@ -87,8 +97,8 @@ function findPassage(books: Book[], preferred: Passage): Passage {
   return { book: first.id, chapter: first.chapters[0] };
 }
 
-function preferencesOf({ editions, editionId, passage, history, bookmarks, fontScale, readingPlans, readingPlanStartDate, readingPlanStarts, readingPlanProgress, dailyVerseListUrl, dailyVerseListUrls, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory }: Preferences): Preferences {
-  return { editions, editionId, passage, history, bookmarks, fontScale, readingPlans, readingPlanStartDate, readingPlanStarts, readingPlanProgress, dailyVerseListUrl, dailyVerseListUrls, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory };
+function preferencesOf({ editions, editionId, passage, history, bookmarks, fontScale, readingFont, readingFontWeight, colorProfile, appearance, readingPlans, readingPlanStartDate, readingPlanStarts, readingPlanProgress, dailyVerseListUrl, dailyVerseListUrls, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory }: Preferences): Preferences {
+  return { editions, editionId, passage, history, bookmarks, fontScale, readingFont, readingFontWeight, colorProfile, appearance, readingPlans, readingPlanStartDate, readingPlanStarts, readingPlanProgress, dailyVerseListUrl, dailyVerseListUrls, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory };
 }
 
 export const MIN_READER_FONT_SCALE = 0.8;
@@ -150,6 +160,10 @@ export const useReader = create<ReaderState>((set, get) => ({
   history: [],
   bookmarks: [],
   fontScale: 1,
+  readingFont: "dm-serif",
+  readingFontWeight: "standard",
+  colorProfile: "paper",
+  appearance: "system",
   readingPlans: DEFAULT_READING_PLAN_IDS,
   readingPlanStartDate: localDateKey(),
   readingPlanStarts: {},
@@ -178,6 +192,10 @@ export const useReader = create<ReaderState>((set, get) => ({
     let history: Passage[] = [];
     let bookmarks: Bookmark[] = [];
     let fontScale = 1;
+    let readingFont: ReadingFont = "dm-serif";
+    let readingFontWeight: ReadingFontWeight = "standard";
+    let colorProfile = "paper";
+    let appearance = "system";
     let readingPlans: string[] = [...DEFAULT_READING_PLAN_IDS];
     let readingPlanStartDate = localDateKey();
     let readingPlanStarts: Record<string, string> = {};
@@ -194,6 +212,13 @@ export const useReader = create<ReaderState>((set, get) => ({
         const saved = JSON.parse(raw) as Partial<Preferences>;
         if (typeof saved.fontScale === "number" && Number.isFinite(saved.fontScale)) {
           fontScale = Math.min(MAX_READER_FONT_SCALE, Math.max(MIN_READER_FONT_SCALE, saved.fontScale));
+        }
+        if (["dm-serif", "cormorant-garamond", "dm-sans", "inter"].includes(saved.readingFont ?? "")) readingFont = saved.readingFont as ReadingFont;
+        if (["standard", "semibold"].includes(saved.readingFontWeight ?? "")) readingFontWeight = saved.readingFontWeight as ReadingFontWeight;
+        if (COLOR_PROFILE_IDS.includes(saved.colorProfile as typeof COLOR_PROFILE_IDS[number])) colorProfile = saved.colorProfile!;
+        if (["system", "light", "dark"].includes(saved.appearance ?? "")) appearance = saved.appearance!;
+        else if (saved.colorProfile === "light" || saved.colorProfile === "dark" || saved.colorProfile === "system") {
+          appearance = saved.colorProfile;
         }
         if (Array.isArray(saved.readingPlans)) readingPlans = saved.readingPlans.filter((id): id is string => typeof id === "string");
         if (typeof saved.readingPlanStartDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(saved.readingPlanStartDate)) readingPlanStartDate = saved.readingPlanStartDate;
@@ -273,7 +298,7 @@ export const useReader = create<ReaderState>((set, get) => ({
     for (const id of readingPlans) readingPlanStarts[id] ??= readingPlanStartDate;
     try {
       const books = await loadBooks(editionId);
-      set({ editions, editionId, passage: findPassage(books, passage), history, bookmarks, fontScale, readingPlans, readingPlanStartDate, readingPlanStarts, readingPlanProgress, dailyVerseListUrl, dailyVerseListUrls, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory, books, status: "ready" });
+      set({ editions, editionId, passage: findPassage(books, passage), history, bookmarks, fontScale, readingFont, readingFontWeight, colorProfile, appearance, readingPlans, readingPlanStartDate, readingPlanStarts, readingPlanProgress, dailyVerseListUrl, dailyVerseListUrls, memorizedDailyVerses, dailyVerseListIndex, dailyVerseScheduleCache, searchHistory, books, status: "ready" });
     } catch {
       if (editionId !== bundledBible.id) {
         try {
@@ -284,6 +309,10 @@ export const useReader = create<ReaderState>((set, get) => ({
             history,
             bookmarks,
             fontScale,
+            readingFont,
+            readingFontWeight,
+            colorProfile,
+            appearance,
             passage: findPassage(books, passage),
             editionId: bundledBible.id,
             status: "ready",
@@ -301,6 +330,28 @@ export const useReader = create<ReaderState>((set, get) => ({
   setFontScale(fontScale) {
     const bounded = Math.min(MAX_READER_FONT_SCALE, Math.max(MIN_READER_FONT_SCALE, fontScale));
     set({ fontScale: bounded });
+    void persist(get()).catch(() => undefined);
+  },
+
+  setReadingFont(readingFont) {
+    set({ readingFont });
+    void persist(get()).catch(() => undefined);
+  },
+
+  setReadingFontWeight(readingFontWeight) {
+    set({ readingFontWeight });
+    void persist(get()).catch(() => undefined);
+  },
+
+  setColorProfile(colorProfile) {
+    if (!COLOR_PROFILE_IDS.includes(colorProfile as typeof COLOR_PROFILE_IDS[number])) return;
+    set({ colorProfile });
+    void persist(get()).catch(() => undefined);
+  },
+
+  setAppearance(appearance) {
+    if (!["system", "light", "dark"].includes(appearance)) return;
+    set({ appearance });
     void persist(get()).catch(() => undefined);
   },
 
@@ -451,6 +502,10 @@ export const useReader = create<ReaderState>((set, get) => ({
         history: state.history,
         bookmarks: state.bookmarks,
         fontScale: state.fontScale,
+        readingFont: state.readingFont,
+        readingFontWeight: state.readingFontWeight,
+        colorProfile: state.colorProfile,
+        appearance: state.appearance,
         readingPlans: state.readingPlans,
         readingPlanStartDate: state.readingPlanStartDate,
         readingPlanStarts: state.readingPlanStarts,
@@ -486,7 +541,7 @@ export const useReader = create<ReaderState>((set, get) => ({
     const books = deletingCurrent ? await loadBooks(bundledBible.id) : state.books;
     const editionId = deletingCurrent ? bundledBible.id : state.editionId;
     const passage = deletingCurrent ? findPassage(books, state.passage) : state.passage;
-    const next = { editions, editionId, passage, history: state.history, bookmarks: state.bookmarks, fontScale: state.fontScale, readingPlans: state.readingPlans, readingPlanStartDate: state.readingPlanStartDate, readingPlanStarts: state.readingPlanStarts, readingPlanProgress: state.readingPlanProgress, dailyVerseListUrl: state.dailyVerseListUrl, dailyVerseListUrls: state.dailyVerseListUrls, memorizedDailyVerses: state.memorizedDailyVerses, dailyVerseListIndex: state.dailyVerseListIndex, dailyVerseScheduleCache: state.dailyVerseScheduleCache, searchHistory: state.searchHistory };
+    const next = { editions, editionId, passage, history: state.history, bookmarks: state.bookmarks, fontScale: state.fontScale, readingFont: state.readingFont, readingFontWeight: state.readingFontWeight, colorProfile: state.colorProfile, appearance: state.appearance, readingPlans: state.readingPlans, readingPlanStartDate: state.readingPlanStartDate, readingPlanStarts: state.readingPlanStarts, readingPlanProgress: state.readingPlanProgress, dailyVerseListUrl: state.dailyVerseListUrl, dailyVerseListUrls: state.dailyVerseListUrls, memorizedDailyVerses: state.memorizedDailyVerses, dailyVerseListIndex: state.dailyVerseListIndex, dailyVerseScheduleCache: state.dailyVerseScheduleCache, searchHistory: state.searchHistory };
     const bytes = await readBible(edition.id);
     await removeBible(edition.id);
     try {

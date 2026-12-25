@@ -8,7 +8,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        tile: ['PTSerif_Bold'],
+        tile: ['DMSerifText_400Regular'],
       },
       colors: {
         border: {

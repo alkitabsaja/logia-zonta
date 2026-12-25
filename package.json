@@ -18,7 +18,9 @@
     "test:native": "playwright test --config playwright.native.config.ts"
   },
   "dependencies": {
+    "@expo-google-fonts/cormorant-garamond": "^0.4.1",
     "@expo-google-fonts/dev": "^0.4.94",
+    "@expo-google-fonts/dm-serif-text": "^0.4.1",
     "@expo-google-fonts/inter": "^0.4.1",
     "@expo/metro-runtime": "~56.0.21",
     "@expo/vector-icons": "^15.0.3",

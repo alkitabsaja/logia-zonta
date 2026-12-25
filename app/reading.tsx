@@ -17,6 +17,7 @@ import { copyText, shareText } from "@/lib/bible/platform";
 import { currentEdition, useReader, type Bookmark } from "@/lib/bible/readerStore";
 import { makeVerseDeepLink, parseIncomingVerseLink, parseVerseDeepLink, readerParamsForVerse } from "@/lib/bible/deepLinks";
 import { useTheme } from "@/theming/ThemeProvider";
+import { readingFontStyle } from "@/theming/reader-fonts";
 
 export default function Reading() {
   const router = useRouter();
@@ -29,11 +30,12 @@ export default function Reading() {
   const history = useReader((state) => state.history);
   const bookmarks = useReader((state) => state.bookmarks);
   const fontScale = useReader((state) => state.fontScale);
+  const readingFont = useReader((state) => state.readingFont);
+  const readingFontWeight = useReader((state) => state.readingFontWeight);
   const books = useReader((state) => state.books);
   const openPassage = useReader((state) => state.openPassage);
   const saveBookmark = useReader((state) => state.saveBookmark);
   const removeBookmark = useReader((state) => state.removeBookmark);
-  const setFontScale = useReader((state) => state.setFontScale);
   const status = useReader((state) => state.status);
   const message = useReader((state) => state.message);
   const initialize = useReader((state) => state.initialize);
@@ -279,8 +281,6 @@ export default function Reading() {
       <Masthead>
         <ReaderMenu
           studying={studying}
-          fontScale={fontScale}
-          onFontScaleChange={setFontScale}
           history={history}
           bookmarks={bookmarks}
           passageLabel={passageName}
@@ -295,6 +295,7 @@ export default function Reading() {
           onReadingPlans={() => router.push("/plans")}
           onMemorize={() => router.push("/memorize")}
           onToday={() => router.push("/today")}
+          onDisplaySettings={() => router.push("/display-settings")}
           onBookOrder={() => router.push("/book-order")}
           onVerseScramble={() => router.push("/verse-scramble")}
           onVerseCompletion={() => router.push("/verse-completion")}
@@ -381,7 +382,7 @@ export default function Reading() {
               )}
               style={[
                 edition.rightToLeft ? styles.rightToLeft : undefined,
-                { fontFamily: "DMSans_Regular", fontSize: 19 * fontScale, lineHeight: 30 * fontScale },
+                { ...readingFontStyle(readingFont, readingFontWeight), fontSize: 19 * fontScale, lineHeight: 30 * fontScale },
               ]}
               onLayout={(event) => {
                 const measurement = paragraphMeasurements.current[paragraphIndex] ?? {};
